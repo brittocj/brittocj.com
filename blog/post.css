@@ -86,6 +86,13 @@
   font-size: 1.05rem;
 }
 
+.blog-content h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 24px 0 10px;
+  color: var(--text-primary);
+}
+
 .blog-content strong {
   color: var(--text-primary);
   font-weight: 600;
