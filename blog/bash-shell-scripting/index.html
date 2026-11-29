@@ -59,6 +59,7 @@
             <li><a href="#choosing-bash-perl-python">When should you choose Bash, Perl or Python?</a></li>
             <li><a href="#best-practices">Practical Bash scripting best practices</a></li>
             <li><a href="#everyday-automation">A quick reference for everyday automation</a></li>
+            <li><a href="#recent-developments">Recent Developments (Late 2026)</a></li>
           </ol>
         </nav>
 
@@ -461,6 +462,9 @@ except OSError as exc:
         <p>Start with small scripts, validate them using ShellCheck, test failure scenarios and gradually introduce logging, input validation and reusable functions. For cross-platform environments, understand the differences between Bash, POSIX sh and PowerShell before choosing an implementation.</p>
 
         <div class="cheat-callout"><strong>Key takeaway:</strong> A good shell script does more than execute commands. It validates inputs, handles failures, records useful information and produces predictable results.</div>
+
+        <h2 id="recent-developments"><span>🔄</span> Recent Developments (Late 2026)</h2>
+        <p>While Bash fundamentals remain stable, the surrounding ecosystem has evolved. <strong>AI coding assistants</strong> (GitHub Copilot, Amazon Q Developer, Cursor) now generate and debug shell scripts from natural language descriptions, though output should still be validated with ShellCheck and tested in isolation. <strong>BATS (Bash Automated Testing System)</strong> has become the de facto standard for unit-testing shell scripts, enabling CI/CD pipelines to validate script behavior before deployment. <strong>Nushell</strong> offers a modern shell alternative with structured data pipelines (tables instead of text streams), worth evaluating for data-heavy automation. <strong>Dev containers</strong> standardize shell environments across team members, eliminating "works on my machine" issues. Finally, CI/CD platforms increasingly favor YAML-based workflow configuration over inline shell scripts, though shell remains the glue for custom steps and entrypoint scripts.</p>
 
         <div class="blog-tags">
           <div class="blog-tags-title">Topics &amp; Tags</div>

@@ -59,6 +59,7 @@
             <li><a href="#section9">Govern AI-Generated APIs and Agent Workflows</a></li>
             <li><a href="#section10">Governance Metrics That Demonstrate Value</a></li>
             <li><a href="#section11">A Pragmatic Implementation Roadmap</a></li>
+            <li><a href="#recent-developments">Recent Developments (Late 2026)</a></li>
           </ol>
         </nav>
 
@@ -610,6 +611,11 @@ Authorization: Bearer &lt;token&gt;</code></pre>
         <div class="cheat-callout"><strong>Final note:</strong> Start with a small set of enforceable rules, integrate them into the existing workflow, measure the outcomes, and expand based on evidence. Good governance should reduce integration friction and production risk while allowing teams to deliver APIs faster and more consistently.</div>
 
         <p>API governance at scale is not about enforcing standards through documentation alone. It is about turning those standards into repeatable engineering controls that work across people, services, tools, and AI-assisted development workflows.</p>
+
+        <h2 id="recent-developments"><span>🔄</span> Recent Developments (Late 2026)</h2>
+        <p>Since early 2025, three trends have sharpened API governance priorities. First, <strong>OpenAPI 3.1</strong> has seen broader adoption, aligning more closely with JSON Schema 2020-12 and making it easier to generate contracts from JSON Schema-first workflows — useful when AI assistants emit schemas directly. Second, the <strong>Model Context Protocol (MCP)</strong> has become the standard way for AI agents to discover and call APIs, shifting governance from "human-readable docs" to "machine-discoverable tools" — every published API now needs an MCP surface alongside its OpenAPI contract. Third, <strong>A2A (Agent-to-Agent) protocol</strong> is emerging for direct agent-to-agent communication, meaning governance must now cover not just human-to-API and AI-to-API calls, but also autonomous agent-to-agent invocation with its own authorization and audit requirements.</p>
+        <p>These developments reinforce the core principle of this post: AI accelerates API production, but governed contracts, automated evidence, security controls, and accountable decisions determine what reaches production.</p>
+
         <p>OpenAPI provides the contract. Swagger improves documentation and exploration. Postman and Insomnia support interactive development and testing. AI coding assistants accelerate implementation. CI/CD enforces quality and security gates. Observability validates how the system behaves in production.</p>
         <p>The critical architectural principle is that <strong>AI accelerates the work, but governed contracts, automated evidence, security controls, and accountable engineering decisions determine what reaches production</strong>.</p>
         <p>Start with a small set of enforceable rules, integrate them into the existing workflow, measure the outcomes, and expand based on evidence. Good governance should reduce integration friction and production risk while allowing teams to deliver APIs faster and more consistently.</p>

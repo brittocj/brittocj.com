@@ -191,7 +191,7 @@
       }
 
       if (!hasQuery) {
-        searchStatus.textContent = '';
+        searchStatus.textContent = `Showing ${cards.length} articles`;
       } else if (visibleCount === 0) {
         searchStatus.textContent = 'No matching articles';
       } else if (visibleCount === 1) {
@@ -236,6 +236,8 @@
     const initialQuery = new URLSearchParams(window.location.search).get('q');
     if (initialQuery) {
       setQuery(initialQuery, { updateUrl: false });
+    } else {
+      filterCards('');
     }
   }
 

@@ -68,6 +68,9 @@
         <p>Deploy a test cluster with your candidate CNI. Run network policy tests between namespaces. Measure pod-to-pod latency under load. Document the debugging workflow for DNS failures and connection timeouts before going to production.</p>
 
 
+        <h2><span>🔄</span> Recent Developments (Late 2026)</h2>
+        <p>Kubernetes networking has evolved beyond basic CNI plugins. <strong>Cilium/eBPF</strong> is now the default CNI for many production clusters, replacing kube-proxy with efficient packet processing and enabling network policies at L3-L7. <strong>Kubernetes Gateway API</strong> has graduated to GA, replacing Ingress with a more expressive, role-based routing model. <strong>Multi-cluster networking</strong> (Cilium ClusterMesh, Istio multi-primary) enables service-to-service communication across clusters without complex VPN mesh. <strong>Service mesh</strong> (Istio, Linkerd) is now optional rather than mandatory — use it when you need mTLS, observability, or traffic splitting, not just because everyone else does. <strong>IPv6 dual-stack</strong> is production-ready in most cloud Kubernetes services.</p>
+
         <div class="blog-tags">
           <div class="blog-tags-title">Topics &amp; Tags</div>
           <div class="blog-tags-list">

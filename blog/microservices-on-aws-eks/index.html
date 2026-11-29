@@ -79,6 +79,12 @@
         <p>Deploy CloudWatch Container Insights or Prometheus with AMP (Amazon Managed Prometheus) for metrics. Ship logs to CloudWatch Logs with structured JSON. Enable X-Ray tracing on ingress and critical services. Correlate traces with logs using shared trace IDs. Dashboards should show golden signals per service: latency, traffic, errors, and saturation.</p>
 
 
+        <h2><span>🔄</span> Recent Developments (Late 2026)</h2>
+        <p>EKS has matured significantly. <strong>EKS managed add-ons</strong> (CoreDNS, kube-proxy, VPC CNI) are now maintained by AWS, reducing operational overhead. <strong>Karpenter</strong> has replaced the cluster autoscaler for many workloads — faster scaling, better bin-packing, and native support for Spot instances. <strong>Bottlerocket</strong> (AWS's purpose-built container OS) is the default EKS node OS for security and minimal patching. <strong>IRSA (IAM Roles for Service Accounts)</strong> is now the standard for pod-level AWS permissions — no more storing AWS keys in Kubernetes secrets. <strong>Gateway API</strong> has replaced Ingress for advanced traffic routing. EKS Anywhere and EKS Fargate expand deployment options beyond EC2-managed nodes.</p>
+
+        <h2><span>🔄</span> Recent Developments (Late 2026)</h2>
+        <p>EKS has matured significantly since 2018. <strong>EKS managed add-ons</strong> (CoreDNS, kube-proxy, VPC CNI) are maintained by AWS. <strong>Karpenter</strong> replaces the cluster autoscaler for faster scaling and Spot instance optimization. <strong>Bottlerocket</strong> is the default EKS node OS. <strong>IRSA (IAM Roles for Service Accounts)</strong> is standard for pod-level AWS permissions. <strong>Gateway API</strong> replaces Ingress for advanced routing. EKS Anywhere and EKS Fargate expand deployment options beyond EC2-managed nodes.</p>
+
         <div class="blog-tags">
           <div class="blog-tags-title">Topics &amp; Tags</div>
           <div class="blog-tags-list">

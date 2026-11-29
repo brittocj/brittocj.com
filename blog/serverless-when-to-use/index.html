@@ -58,6 +58,7 @@
             <li><a href="#section8">Event Sources and Trigger Integration</a></li>
             <li><a href="#section9">Vendor Lock-in and Portability</a></li>
             <li><a href="#section10">Pitfalls and Best Practices</a></li>
+            <li><a href="#recent-developments">Recent Developments (Late 2026)</a></li>
           </ol>
         </nav>
 
@@ -365,6 +366,9 @@
         </table>
 
         <div class="cheat-callout"><strong>Final guidance:</strong> Serverless removes server management and scales to zero. It is excellent for event-driven workloads, APIs with variable traffic, and glue logic between services. It is a poor default for steady high-throughput systems or workloads with strict latency requirements at cold start. Always model your expected invocation count, duration, and memory before choosing serverless over containers.</div>
+
+        <h2 id="recent-developments"><span>🔄</span> Recent Developments (Late 2026)</h2>
+        <p>Serverless has evolved beyond functions-as-a-service. <strong>Container-native serverless</strong> (AWS Lambda container images, GCP Cloud Run, Azure Container Apps) lets you deploy Docker images without managing servers. <strong>Provisioned concurrency</strong> and <strong>snap-start</strong> have largely eliminated cold starts for latency-sensitive workloads. <strong>Edge functions</strong> (Cloudflare Workers, Vercel Edge, AWS Lambda@Edge) run code closer to users, reducing latency for global applications. <strong>Serverless databases</strong> (Aurora Serverless v2, DynamoDB, Firestore) scale to zero and integrate with event-driven architectures. The decision framework remains: serverless for event-driven, variable-traffic workloads; containers for steady, high-throughput systems.</p>
 
         <div class="blog-tags">
           <div class="blog-tags-title">Topics &amp; Tags</div>

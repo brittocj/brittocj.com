@@ -76,6 +76,7 @@
             <li><a href="#cheat-sheet">Database Selection Cheat Sheet</a></li>
             <li><a href="#modern-architecture">The Modern Database Architecture</a></li>
             <li><a href="#future">The Future: Database + AI</a></li>
+            <li><a href="#recent-developments">Recent Developments (Late 2026)</a></li>
           </ol>
         </nav>
 
@@ -648,6 +649,9 @@ Customer 103 → Shard 1</code></pre>
         <p>For a modern enterprise platform, <strong>PostgreSQL</strong> might remain the system of record, <strong>Redis</strong> might handle caching, <strong>object storage</strong> might hold documents, <strong>OpenSearch</strong> might provide search, a <strong>vector database</strong> might power RAG, and a <strong>data warehouse</strong> might handle analytics.</p>
 
         <p>There is no single database for every problem. The skill of modern database architecture is <strong>knowing where each technology fits</strong> - and designing them to work together.</p>
+
+        <h2 id="recent-developments"><span>🔄</span> Recent Developments (Late 2026)</h2>
+        <p>Vector databases and RAG have matured significantly. <strong>Hybrid search</strong> (keyword + vector + reranking) is now the default for production RAG, with pgvector, Redis, and OpenSearch adding native vector search alongside traditional databases. <strong>Multimodal embeddings</strong> handle images, audio, and video — not just text — expanding vector search beyond documents. <strong>Graph RAG</strong> combines knowledge graphs with vector retrieval for more accurate, explainable answers. <strong>Vector databases</strong> (Pinecone, Milvus, Weaviate, Qdrant) now offer managed serverless tiers, reducing operational overhead. Traditional databases (PostgreSQL with pgvector, MongoDB Atlas Vector Search) have closed the gap, making dedicated vector databases optional for many use cases. The question is no longer "should we use vector search?" but "where does it fit in our data architecture?"</p>
 
         <div class="blog-tags">
           <div class="blog-tags-title">Topics & Tags</div>
