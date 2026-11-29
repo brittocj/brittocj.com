@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Software engineering interview preparation guide covering coding proficiency, security concepts (CWE, CVE, OWASP), security tools (CodeQL, Semgrep, fuzzers, sanitizers), Git, Linux, Bash, Docker, and leadership experience.">
+  <meta name="author" content="Antony Britto C J">
+  <title>Software Engineering Interview Prep: Security, Coding & Leadership | Antony Britto C J</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../post.css">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="../../index.html" class="nav__logo">AB<span class="nav__logo-accent">.</span></a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="../../index.html#about">About</a></li>
+        <li><a href="../../index.html#expertise">Expertise</a></li>
+        <li><a href="../../index.html#experience">Experience</a></li>
+        <li><a href="../../index.html#projects">Projects</a></li>
+        <li><a href="../../index.html#certifications">Certifications</a></li>
+        <li><a href="../index.html">Blog</a></li>
+        <li><a href="../../index.html#contact" class="nav__cta">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <section class="blog-post">
+    <div class="container">
+      <article class="blog-content">
+        <div class="blog-header">
+          <h1 class="blog-title">Software Engineering Interview Prep: Security, Coding & Leadership</h1>
+          <div class="blog-meta">
+            <div class="blog-meta-item">📅 November 29, 2026</div>
+            <div class="blog-meta-item">⏱️ 25 min read</div>
+          </div>
+        </div>
+        <p class="blog-lead">A comprehensive interview preparation guide for senior software engineering roles with a security focus. Covers coding proficiency, security concepts (CWE, CVE, OWASP Top 10), hands-on security tools (CodeQL, Semgrep, fuzzers, sanitizers), Git, Linux, Bash, Docker, and leadership experience.</p>
+        <p>Interviewing for senior software engineering roles with a security focus requires demonstrating both deep technical expertise and leadership capability. This guide maps each requirement to concrete preparation strategies, study resources, and example answers you can use to showcase your qualifications.</p>
+        <nav class="reckoner-toc" id="reckoner-contents" aria-label="Table of contents">
+          <h2>Contents</h2>
+          <ol>
+            <li><a href="#experience">6+ Years Professional Experience</a></li>
+            <li><a href="#coding">Expert-Level Coding Proficiency</a></li>
+            <li><a href="#security-concepts">Security Concepts: CWE, CVE, OWASP</a></li>
+            <li><a href="#security-tools">Hands-On Security Tools</a></li>
+            <li><a href="#devops-tools">Git, Linux, Bash, and Docker</a></li>
+            <li><a href="#security-datasets">Security Datasets & Vulnerability Research</a></li>
+            <li><a href="#leadership">Leadership & Project Delivery</a></li>
+            <li><a href="#interview-tips">Interview Day Tips</a></li>
+          </ol>
+        </nav>
+        <h2 id="experience">6+ Years Professional Experience</h2>
+        <p>Interviewers look for a trajectory of increasing responsibility and impact. Structure your experience narrative around three pillars: technical depth, scope of ownership, and measurable impact.</p>
+        <h3>How to Frame Your Experience</h3>
+        <ul>
+          <li><strong>Quantify impact:</strong> "Reduced security vulnerabilities by 40% across 12 microservices" beats "worked on security."</li>
+          <li><strong>Show progression:</strong> Junior → Mid → Senior → Lead. Highlight promotions and expanded scope.</li>
+          <li><strong>Highlight ownership:</strong> Systems you designed, teams you led, incidents you resolved.</li>
+          <li><strong>Connect to requirements:</strong> Map each year to specific skills gained (e.g., "Year 3: introduced CodeQL to CI/CD pipeline").</li>
+        </ul>
+        <h3>Experience Checklist</h3>
+        <table class="cheat-table">
+          <thead><tr><th>Requirement</th><th>Evidence to Prepare</th></tr></thead>
+          <tbody>
+            <tr><td>6+ years experience</td><td>Timeline of roles with dates, promotions, scope growth</td></tr>
+            <tr><td>Security focus</td><td>Security projects, vulnerability fixes, threat modeling</td></tr>
+            <tr><td>Production systems</td><td>Systems you built/maintained serving real users</td></tr>
+            <tr><td>Scale experience</td><td>User counts, request rates, data volumes handled</td></tr>
+          </tbody>
+        </table>
+        <div class="cheat-callout"><strong>Interview tip:</strong> Prepare 3-4 STAR stories (Situation, Task, Action, Result) that span different requirements. Each story should demonstrate multiple competencies.</div>
+        <h2 id="coding">Expert-Level Coding Proficiency</h2>
+        <p>Expert-level means you can write production-quality code under pressure, reason about complexity, and debug efficiently. Focus on one primary language deeply, with working knowledge of others.</p>
+        <h3>Language Deep Dive (Python Example)</h3>
+        <pre><code># Key areas to master for Python
+# 1. Data structures and algorithms
+from collections import defaultdict, deque
+from heapq import heappush, heappop
+
+# 2. Concurrency
+import asyncio
+import threading
+from concurrent.futures import ThreadPoolExecutor
+
+# 3. Security-relevant patterns
+import hashlib, secrets, hmac
+from cryptography.fernet import Fernet
+
+# 4. Type hints and modern Python
+from typing import Protocol, TypeVar, Generic
+from dataclasses import dataclass, field
+from enum import Enum, auto
+
+        </pre>
+
+        <h3>Coding Interview Preparation</h3>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Topic</th><th>Practice Focus</th><th>Resources</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Arrays & Hashing</td><td>Two pointers, sliding window, prefix sums</td><td>LeetCode 150, NeetCode 150</td></tr>
+            <tr><td>Trees & Graphs</td><td>BFS/DFS, topological sort, union-find</td><td>LeetCode 150</td></tr>
+            <tr><td>Dynamic Programming</td><td>Memoization, tabulation, state transitions</td><td>LeetCode DP tag</td></tr>
+            <tr><td>System Design</td><td>Scalability, caching, databases, messaging</td><td>System Design Primer</td></tr>
+            <tr><td>Security Coding</td><td>Input validation, safe deserialization, crypto</td><td>OWASP Cheat Sheets</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cheat-callout"><strong>Coding rule:</strong> Write code that is correct first, then optimize. Communicate your thought process — interviewers value reasoning over perfect solutions.</div>
+
+        <h2 id="security-concepts">Security Concepts: CWE, CVE, OWASP</h2>
+        <p>Security knowledge is a key differentiator. You must understand vulnerability classification, tracking, and mitigation.</p>
+
+        <h3>CWE (Common Weakness Enumeration)</h3>
+        <p>CWE is a community-developed list of software weakness types. It serves as a common language for describing security flaws.</p>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>CWE ID</th><th>Name</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CWE-79</td><td>Cross-site Scripting (XSS)</td><td>Improper neutralization of input during web page generation</td></tr>
+            <tr><td>CWE-89</td><td>SQL Injection</td><td>Improper neutralization of special elements in SQL commands</td></tr>
+            <tr><td>CWE-78</td><td>OS Command Injection</td><td>Improper neutralization of special elements in OS commands</td></tr>
+            <tr><td>CWE-22</td><td>Path Traversal</td><td>Improper limitation of pathname to restricted directory</td></tr>
+            <tr><td>CWE-352</td><td>CSRF</td><td>Cross-Site Request Forgery</td></tr>
+            <tr><td>CWE-918</td><td>SSRF</td><td>Server-Side Request Forgery</td></tr>
+            <tr><td>CWE-502</td><td>Deserialization of Untrusted Data</td><td>Unsafe deserialization leading to RCE</td></tr>
+            <tr><td>CWE-798</td><td>Hard-coded Credentials</td><td>Embedded credentials in source code</td></tr>
+          </tbody>
+        </table>
+
+        <h3>CVE (Common Vulnerabilities and Exposures)</h3>
+        <p>CVE is a list of publicly disclosed security vulnerabilities, each with a unique identifier (e.g., CVE-2021-44228 for Log4Shell).</p>
+        <ul>
+          <li><strong>CVSS Score:</strong> 0.0-10.0 severity rating (Critical: 9.0-10.0, High: 7.0-8.9, Medium: 4.0-6.9, Low: 0.1-3.9)</li>
+          <li><strong>NVD (National Vulnerability Database):</strong> Enriches CVEs with CWE mappings, CPE (affected products), and CVSS scores</li>
+          <li><strong>KEV (Known Exploited Vulnerabilities):</strong> CISA's catalog of actively exploited CVEs — prioritize these</li>
+        </ul>
+
+        <h3>OWASP Top 10 (2021)</h3>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Rank</th><th>Category</th><th>Key Mitigation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A01</td><td>Broken Access Control</td><td>Deny by default, enforce server-side, test authorization</td></tr>
+            <tr><td>A02</td><td>Cryptographic Failures</td><td>Use strong algorithms, manage keys, encrypt in transit & at rest</td></tr>
+            <tr><td>A03</td><td>Injection</td><td>Parameterized queries, input validation, output encoding</td></tr>
+            <tr><td>A04</td><td>Insecure Design</td><td>Threat modeling, secure design patterns, reference architectures</td></tr>
+            <tr><td>A05</td><td>Security Misconfiguration</td><td>Hardening, minimal features, automated config checks</td></tr>
+            <tr><td>A06</td><td>Vulnerable Components</td><td>SBOM, dependency scanning, patching cadence</td></tr>
+            <tr><td>A07</td><td>Auth Failures</td><td>MFA, strong passwords, session management, rate limiting</td></tr>
+            <tr><td>A08</td><td>Software/Data Integrity</td><td>Code signing, CI/CD security, integrity checks</td></tr>
+            <tr><td>A09</td><td>Logging/Monitoring Failures</td><td>Centralized logging, alerting, incident response</td></tr>
+            <tr><td>A10</td><td>SSRF</td><td>Input validation, allowlists, network segmentation</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cheat-callout"><strong>Security rule:</strong> Security is not a feature — it's a property of the entire system. Every design decision has security implications.</div>
+
+        <h2 id="security-tools">Hands-On Security Tools</h2>
+        <p>Interviewers want evidence that you've used security tools in practice, not just read about them.</p>
+
+        <h3>Sanitizers (AddressSanitizer, UBSan, MSan)</h3>
+        <pre><code># Compile with AddressSanitizer
+clang -fsanitize=address -g -O1 program.c -o program
+
+# Run — detects buffer overflows, use-after-free, etc.
+./program
+
+# UndefinedBehaviorSanitizer
+clang -fsanitize=undefined -g program.c -o program
+
+# MemorySanitizer (uninitialized reads)
+clang -fsanitize=memory -g program.c -o program
+
+        </pre>
+
+        <h3>Fuzzers (libFuzzer, AFL++, Honggfuzz)</h3>
+        <p>Fuzzers generate random inputs to find crashes and memory corruption bugs.</p>
+        <pre><code># libFuzzer target
+clang -fsanitize=fuzzer,address -g fuzz_target.c -o fuzz_target
+
+# Run fuzzer
+./fuzz_target -max_total_time=300 corpus/
+
+# AFL++ persistent mode
+afl-clang-fast -o target target.c
+afl-fuzz -i input/ -o output/ -- ./target @@
+
+        </pre>
+
+        <h3>CodeQL</h3>
+        <p>CodeQL is a semantic code analysis engine. You write queries in QL to find vulnerabilities.</p>
+        <pre><code># Create CodeQL database
+codeql database create my-db --language=python --source-root=.
+
+# Run security queries
+codeql database analyze my-db codeql/python-queries:codeql-suites/python-security-extended.qls --format=sarif-latest --output=results.sarif
+
+# QL query example
+import python
+
+from DataFlow::PathNode source, DataFlow::PathNode sink
+where
+  source.getNode().asExpr() instanceof StrConst and
+  sink.getNode().asExpr() instanceof Call
+select sink, source, sink, "Potential injection"
+
+        </pre>
+
+        <h3>Semgrep</h3>
+        <p>Semgrep is a fast static analysis tool for finding bugs and enforcing code standards.</p>
+        <pre><code># Run Semgrep with security rules
+semgrep --config p/security-audit --config p/owasp-top-ten --config p/secrets -q .
+
+# Custom Semgrep rule
+rules:
+  - id: hardcoded-password
+    patterns:
+      - pattern: $PASSWORD = "..."
+    message: Hardcoded password detected
+    severity: ERROR
+
+        </pre>
+
+        <h2 id="devops-tools">Git, Linux, Bash, and Docker</h2>
+        <p>Strong proficiency in Git, Linux, Bash, and Docker is expected. These are your daily tools — you should use them fluently under pressure.</p>
+
+        <h3>Git</h3>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Task</th><th>Command</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Create branch</td><td>`git checkout -b feature/name`</td></tr>
+            <tr><td>Rebase interactively</td><td>`git rebase -i HEAD~n`</td></tr>
+            <tr><td>Stash changes</td><td>`git stash push -m "message"`</td></tr>
+            <tr><td>Find bug-introducing commit</td><td>`git bisect start`</td></tr>
+            <tr><td>Sign commits</td><td>`git commit -S -m "signed commit"`</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Linux</h3>
+        <ul>
+          <li><strong>Process management:</strong> ps, top, htop, kill, nice, renice</li>
+          <li><strong>File permissions:</strong> chmod, chown, chgrp, umask, ACLs</li>
+          <li><strong>Systemd:</strong> systemctl, journalctl, systemd-analyze</li>
+          <li><strong>Networking:</strong> ss, ip, curl, dig, traceroute, nc</li>
+          <li><strong>Security:</strong> fail2ban, UFW/iptables, SELinux/AppArmor, auditd</li>
+        </ul>
+
+        <h3>Bash</h3>
+        <pre><code># Safe scripting practices
+set -euo pipefail
+IFS=\n\t'
+
+# Example: secure backup script
+BACKUP_DIR="/secure/backups"
+find "$SOURCE" -type f -name "*.log" -exec gzip {} \; \
+  | xargs -I{} cp {} "$BACKUP_DIR/"
+
+# Verify checksums
+sha256sum file.tar.gz | sha256sum -c -
+        </pre>
+
+        <h3>Docker</h3>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Task</th><th>Command</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Build image</td><td>`docker build -t app:1.0 .`</td></tr>
+            <tr><td>Run container</td><td>`docker run -d --name app -p 8080:80 app:1.0`</td></tr>
+            <tr><td>Multi-stage build</td><td>Multiple `FROM` stages to minimize final image size</td></tr>
+            <tr><td>Non-root user</td><td>`USER appuser` in Dockerfile</td></tr>
+            <tr><td>Image scanning</td><td>`trivy image app:1.0` or `docker scout cves`</td></tr>
+            <tr><td>Compose</td><td>`docker-compose up -d` with secrets and named volumes</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cheat-callout"><strong>Docker rule:</strong> Run containers as non-root, scan images for vulnerabilities, and never embed secrets in image layers.</div>
+
+        <h2 id="security-datasets">Security Datasets & Vulnerability Research</h2>
+        <p>Staying current with public vulnerability research shows you understand real-world exploit patterns and can apply lessons to your own systems.</p>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Resource</th><th>What It Covers</th><th>How to Use It</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>NVD / CVE</td><td>Public vulnerability database with CVSS scores</td><td>Search CVEs affecting your stack; check the KEV list for active exploitation</td></tr>
+            <tr><td>CWE</td><td>Software weakness taxonomy</td><td>Map findings to CWE IDs in reports and threat models</td></tr>
+            <tr><td>OWASP Top 10 / ASVS</td><td>Web and application security standards</td><td>Baseline for secure design and code review checklists</td></tr>
+            <tr><td>Exploit-DB</td><td>Public exploits and proof-of-concepts</td><td>Understand exploit mechanics; build detections, not exploits</td></tr>
+            <tr><td>GitHub Security Advisories</td><td>Ecosystem-specific advisories (npm, PyPI, Maven, etc.)</td><td>Monitor dependencies you use; subscribe to Dependabot alerts</td></tr>
+            <tr><td>CISA KEV</td><td>Known exploited vulnerabilities</td><td>Prioritize patching for actively exploited flaws</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cheat-callout"><strong>Research rule:</strong> Study how vulnerabilities are exploited so you can design defenses — never reproduce exploits in production environments.</div>
+
+        <div class="leadership-section">
+          <h2 id="leadership">Leadership & Project Delivery</h2>
+          <p>Senior roles require technical leadership: mentoring, cross-functional collaboration, and delivering secure systems on time.</p>
+          <h3>Leadership Competencies</h3>
+          <ul>
+            <li><strong>Technical strategy:</strong> Align security initiatives with business goals and risk appetite.</li>
+            <li><strong>Mentorship:</strong> Level up engineers through code reviews, pair programming, and security champions programs.</li>
+            <li><strong>Incident response:</strong> Lead blameless postmortems and track remediation to closure.</li>
+            <li><strong>Stakeholder management:</strong> Communicate risk to non-technical leadership; balance security with delivery timelines.</li>
+            <li><strong>Delivery:</strong> Own SDLC security — threat modeling, SAST/DAST in CI/CD, gated releases.</li>
+          </ul>
+
+          <h3>Example Leadership Answers</h3>
+          <table class="cheat-table">
+            <thead>
+              <tr><th>Question</th><th>Strong Answer Structure</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>"Tell me about a time you led a security initiative."</td><td>STAR: identified gap → built business case → led cross-functional rollout → measured vulnerability reduction.</td></tr>
+              <tr><td>"How do you handle disagreement on security vs. speed?"</td><td>Risk-based prioritization: quantify risk, propose compensating controls, escalate only when residual risk exceeds appetite.</td></tr>
+              <tr><td>"How do you mentor junior engineers?"</td><td>Code reviews with explanations, security champions, blameless learning culture, paired remediation.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="cheat-callout"><strong>Leadership rule:</strong> Security leadership means making risk visible, decisions explicit, and remediation measurable.</div>
+        </div>
+
+        <div class="interview-tips-section">
+          <h2 id="interview-tips">Interview Day Tips</h2>
+          <ul>
+            <li><strong>Clarify first:</strong> Repeat requirements, ask about constraints, and confirm assumptions before coding.</li>
+            <li><strong>Think out loud:</strong> Narrate your approach; interviewers hire reasoning, not just correct answers.</li>
+            <li><strong>Lead with security:</strong> Mention input validation, authentication, and logging in every design answer.</li>
+            <li><strong>Bring data:</strong> Prepare metrics — vulnerabilities fixed, incidents reduced, deployment frequency improved.</li>
+            <li><strong>Ask questions:</strong> Ask about their threat modeling process, incident response, and security tooling.</li>
+          </ul>
+
+          <div class="cheat-callout"><strong>Final tip:</strong> Treat the interview like a design review. Be the engineer who ships secure, observable, maintainable systems under pressure.</div>
+        </div>
+
+        <div class="blog-tags">
+          <div class="blog-tags-title">Topics & Tags</div>
+          <div class="blog-tags-list">
+            <span class="blog-tag">Interview Prep</span>
+            <span class="blog-tag">Application Security</span>
+            <span class="blog-tag">Coding</span>
+            <span class="blog-tag">Leadership</span>
+            <span class="blog-tag">DevSecOps</span>
+            <span class="blog-tag">OWASP</span>
+            <span class="blog-tag">Career</span>
+          </div>
+        </div>
+
+        <div class="blog-nav">
+          <a href="../index.html">â† Back to All Posts</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script src="../../script.js"></script>
+</body>
+</html>

@@ -301,6 +301,22 @@
   line-height: 1.7;
 }
 
+.leadership-section,
+.interview-tips-section {
+  font-size: 1.15rem;
+  line-height: 1.85;
+}
+.leadership-section h2,
+.interview-tips-section h2 {
+  font-size: 2rem;
+  margin: 48px 0 20px;
+}
+.leadership-section h3,
+.interview-tips-section h3 {
+  font-size: 1.35rem;
+  margin: 32px 0 12px;
+}
+
 .blog-architecture {
   margin: 32px 0 40px;
   padding: 16px;
