@@ -168,33 +168,100 @@ from enum import Enum, auto
         <p>Interviewers want evidence that you've used security tools in practice, not just read about them.</p>
 
         <h3>Sanitizers (AddressSanitizer, UBSan, MSan)</h3>
+        <p>Sanitizers are compiler-instrumented runtime checks for <strong>C/C++</strong> that catch memory safety and undefined behavior bugs. AddressSanitizer detects buffer overflows and use-after-free; UBSan catches undefined behavior; MSan finds uses of uninitialized memory. Compile with the sanitizer flag and run normally — crashes point directly at the offending line.</p>
         <pre><code># Compile with AddressSanitizer
+# -fsanitize=address enables heap/stack/global buffer overflow and use-after-free detection
 clang -fsanitize=address -g -O1 program.c -o program
 
-# Run — detects buffer overflows, use-after-free, etc.
+# Run — ASan instruments every memory access; crashes on first violation
 ./program
 
-# UndefinedBehaviorSanitizer
+# UndefinedBehaviorSanitizer catches signed overflow, null deref, misaligned access, etc.
 clang -fsanitize=undefined -g program.c -o program
 
-# MemorySanitizer (uninitialized reads)
+# MemorySanitizer (uninitialized reads) — requires instrumenting all linked libraries
 clang -fsanitize=memory -g program.c -o program
 
-        </pre>
+</pre>
+        <h4>Python equivalent</h4>
+        <p>Python does not have memory-sanitizer equivalents for native buffer overflows (memory is managed), but you can detect uninitialized reads and trace allocation:</p>
+        <pre><code># Detect use of uninitialized variables / trace memory allocations
+import faulthandler, tracemalloc
+
+faulthandler.enable()  # dump traceback on crash / timeout
+tracemalloc.start()    # track memory allocations; snapshots show growth
+
+snapshot1 = tracemalloc.take_snapshot()
+# ... run code ...
+snapshot2 = tracemalloc.take_snapshot()
+top_stats = snapshot2.compare_to(snapshot1, 'lineno')
+for stat in top_stats[:5]:
+    print(stat)
+</pre>
+        <h4>Java equivalent</h4>
+        <p>Java's JVM provides similar runtime checks via flags; memory safety is enforced by the VM, but you can detect leaks and undefined behavior:</p>
+        <pre><code># Enable heap dump on OutOfMemoryError
+java -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=./heapdump.hprof -jar app.jar
+
+# Enable GC logging to track memory behavior
+java -Xlog:gc*:file=gc.log:time,uptime,level,tags -jar app.jar
+
+# Use JVMTI / Java Flight Recorder for deep runtime inspection
+java -XX:StartFlightRecording=filename=recording.jfr,duration=60s -jar app.jar
+</pre>
 
         <h3>Fuzzers (libFuzzer, AFL++, Honggfuzz)</h3>
-        <p>Fuzzers generate random inputs to find crashes and memory corruption bugs.</p>
-        <pre><code># libFuzzer target
+        <p>Fuzzers for <strong>C/C++</strong> generate random/semi-structured inputs and feed them to a target function to find crashes, memory corruption, and assertion failures. libFuzzer is in-process (fast, iterative); AFL++ is out-of-process (slower but finds deeper paths); Honggfuzz adds per-thread feedback. A fuzz target exposes an entry point that the fuzzer calls repeatedly with mutated data.</p>
+        <pre><code># libFuzzer target — LLVM_LINK_IN_OPT mode links fuzzer into binary
+# LLVMFuzzerTestOneInput is the entry point the fuzzer calls with mutated bytes
 clang -fsanitize=fuzzer,address -g fuzz_target.c -o fuzz_target
 
-# Run fuzzer
+# Run fuzzer against a corpus directory for 5 minutes
 ./fuzz_target -max_total_time=300 corpus/
 
-# AFL++ persistent mode
+# AFL++ persistent mode — fork server + persistent target for speed
 afl-clang-fast -o target target.c
 afl-fuzz -i input/ -o output/ -- ./target @@
 
-        </pre>
+</pre>
+        <h4>Python equivalent</h4>
+        <p>Python fuzzing is done with Atheris (Google's coverage-guided fuzzer for Python). It instruments Python bytecode and native extensions:</p>
+        <pre><code>import atheris
+import sys
+
+def TestOneInput(data):
+    # data is a bytes object; parse it as your API expects
+    if len(data) < 1:
+        return
+    try:
+        value = int(data[:4].decode('utf-8', errors='ignore'))
+        if value < 0:
+            raise ValueError("negative value")
+    except (ValueError, UnicodeDecodeError):
+        pass  # expected for malformed input
+
+atheris.Setup(sys.argv, TestOneInput)
+atheris.Fuzz()
+</pre>
+        <h4>Java equivalent</h4>
+        <p>Java fuzzing is done with Jazzer (JVM coverage-guided fuzzer). It instruments JVM bytecode and generates inputs for Java methods:</p>
+        <pre><code>import com.code_intelligence.jazzer.api.FuzzedDataProvider;
+import com.code_intelligence.jazzer.api.FuzzerSecurityIssueLow;
+
+public class MyFuzzer {
+    public static void fuzzerTestOneInput(FuzzedDataProvider data) {
+        String input = data.consumeRemainingAsString();
+        try {
+            int value = Integer.parseInt(input);
+            if (value < 0) {
+                throw new FuzzerSecurityIssueLow("negative value");
+            }
+        } catch (NumberFormatException e) {
+            // expected for malformed input
+        }
+    }
+}
+</pre>
 
         <h3>CodeQL</h3>
         <p>CodeQL is a semantic code analysis engine. You write queries in QL to find vulnerabilities.</p>
