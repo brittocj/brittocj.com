@@ -99,7 +99,7 @@
 }
 
 .blog-content code {
-  font-family: var(--font-mono);
+  font-family: var(--font);
   font-size: 0.9em;
   background: rgba(59, 130, 246, 0.1);
   color: var(--accent-light);
@@ -132,6 +132,11 @@
 
 .blog-content li {
   margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+
+.blog-content .linux-list li {
+  font-size: 1.1rem;
 }
 
 .reckoner-toc {
@@ -237,6 +242,7 @@
 
 .cheat-table td {
   color: var(--text-secondary);
+  font-size: 0.95rem;
 }
 
 .cloud-compare-wrap {
@@ -304,7 +310,7 @@
   border-left: 3px solid var(--accent);
   border-radius: 0 var(--radius) var(--radius) 0;
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.7;
 }
 
@@ -426,6 +432,7 @@
   align-items: center;
   gap: 8px;
   color: var(--accent-light);
+  font-size: 1rem;
   font-weight: 600;
   transition: all var(--transition);
 }

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -35,7 +35,7 @@
         <div class="blog-header">
           <h1 class="blog-title">Software Engineering Interview Prep: Security, Coding & Leadership</h1>
           <div class="blog-meta">
-            <div class="blog-meta-item">📅 November 29, 2026</div>
+            <div class="blog-meta-item">ðŸ“… November 29, 2026</div>
             <div class="blog-meta-item">⏱️ 25 min read</div>
           </div>
         </div>
@@ -96,7 +96,7 @@ from typing import Protocol, TypeVar, Generic
 from dataclasses import dataclass, field
 from enum import Enum, auto
 
-        </pre>
+        </code></pre>
 
         <h3>Coding Interview Preparation</h3>
         <table class="cheat-table">
@@ -182,7 +182,7 @@ clang -fsanitize=undefined -g program.c -o program
 # MemorySanitizer (uninitialized reads) — requires instrumenting all linked libraries
 clang -fsanitize=memory -g program.c -o program
 
-</pre>
+</code></pre>
         <h4>Python equivalent</h4>
         <p>Python does not have memory-sanitizer equivalents for native buffer overflows (memory is managed), but you can detect uninitialized reads and trace allocation:</p>
         <pre><code># Detect use of uninitialized variables / trace memory allocations
@@ -197,7 +197,7 @@ snapshot2 = tracemalloc.take_snapshot()
 top_stats = snapshot2.compare_to(snapshot1, 'lineno')
 for stat in top_stats[:5]:
     print(stat)
-</pre>
+</code></pre>
         <h4>Java equivalent</h4>
         <p>Java's JVM provides similar runtime checks via flags; memory safety is enforced by the VM, but you can detect leaks and undefined behavior:</p>
         <pre><code># Enable heap dump on OutOfMemoryError
@@ -208,7 +208,7 @@ java -Xlog:gc*:file=gc.log:time,uptime,level,tags -jar app.jar
 
 # Use JVMTI / Java Flight Recorder for deep runtime inspection
 java -XX:StartFlightRecording=filename=recording.jfr,duration=60s -jar app.jar
-</pre>
+</code></pre>
 
         <h3>Fuzzers (libFuzzer, AFL++, Honggfuzz)</h3>
         <p>Fuzzers for <strong>C/C++</strong> generate random/semi-structured inputs and feed them to a target function to find crashes, memory corruption, and assertion failures. libFuzzer is in-process (fast, iterative); AFL++ is out-of-process (slower but finds deeper paths); Honggfuzz adds per-thread feedback. A fuzz target exposes an entry point that the fuzzer calls repeatedly with mutated data.</p>
@@ -223,7 +223,7 @@ clang -fsanitize=fuzzer,address -g fuzz_target.c -o fuzz_target
 afl-clang-fast -o target target.c
 afl-fuzz -i input/ -o output/ -- ./target @@
 
-</pre>
+</code></pre>
         <h4>Python equivalent</h4>
         <p>Python fuzzing is done with Atheris (Google's coverage-guided fuzzer for Python). It instruments Python bytecode and native extensions:</p>
         <pre><code>import atheris
@@ -242,7 +242,7 @@ def TestOneInput(data):
 
 atheris.Setup(sys.argv, TestOneInput)
 atheris.Fuzz()
-</pre>
+</code></pre>
         <h4>Java equivalent</h4>
         <p>Java fuzzing is done with Jazzer (JVM coverage-guided fuzzer). It instruments JVM bytecode and generates inputs for Java methods:</p>
         <pre><code>import com.code_intelligence.jazzer.api.FuzzedDataProvider;
@@ -261,7 +261,7 @@ public class MyFuzzer {
         }
     }
 }
-</pre>
+</code></pre>
 
         <h3>CodeQL</h3>
         <p>CodeQL is a semantic code analysis engine. You write queries in QL to find vulnerabilities.</p>
@@ -280,7 +280,7 @@ where
   sink.getNode().asExpr() instanceof Call
 select sink, source, sink, "Potential injection"
 
-        </pre>
+        </code></pre>
 
         <h3>Semgrep</h3>
         <p>Semgrep is a fast static analysis tool for finding bugs and enforcing code standards.</p>
@@ -295,7 +295,7 @@ rules:
     message: Hardcoded password detected
     severity: ERROR
 
-        </pre>
+        </code></pre>
 
         <h2 id="devops-tools">Git, Linux, Bash, and Docker</h2>
         <p>Strong proficiency in Git, Linux, Bash, and Docker is expected. These are your daily tools — you should use them fluently under pressure.</p>
@@ -315,7 +315,7 @@ rules:
         </table>
 
         <h3>Linux</h3>
-        <ul>
+        <ul class="linux-list">
           <li><strong>Process management:</strong> ps, top, htop, kill, nice, renice</li>
           <li><strong>File permissions:</strong> chmod, chown, chgrp, umask, ACLs</li>
           <li><strong>Systemd:</strong> systemctl, journalctl, systemd-analyze</li>
@@ -335,7 +335,7 @@ find "$SOURCE" -type f -name "*.log" -exec gzip {} \; \
 
 # Verify checksums
 sha256sum file.tar.gz | sha256sum -c -
-        </pre>
+        </code></pre>
 
         <h3>Docker</h3>
         <table class="cheat-table">
@@ -426,7 +426,7 @@ sha256sum file.tar.gz | sha256sum -c -
         </div>
 
         <div class="blog-nav">
-          <a href="../index.html">â† Back to All Posts</a>
+          <a href="../index.html">← Back to All Posts</a>
         </div>
       </article>
     </div>
@@ -435,3 +435,4 @@ sha256sum file.tar.gz | sha256sum -c -
   <script src="../../script.js"></script>
 </body>
 </html>
+
