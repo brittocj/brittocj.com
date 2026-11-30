@@ -30,6 +30,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  justify-content: center;
+  text-align: center;
 }
 
 .blog-meta-views {
@@ -464,8 +466,8 @@
   }
 
   .blog-tags-list {
-    gap: 8px;
-  }
+  gap: 8px;
+}
 
   .blog-tag {
     font-size: 0.75rem;
@@ -496,7 +498,7 @@
   bottom: 84px;
   z-index: 950;
   max-width: 240px;
-  padding: 8px 12px;
+  padding: 8px 25px;
   background: var(--bg-card);
   border: 1px solid var(--border-hover);
   border-radius: 999px;
@@ -507,6 +509,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  justify-content: flex-end;
+  text-align: right;
 }
 .blog-contact-flag[hidden] { display: none; }
 .blog-contact-flag a { color: var(--accent-light); font-weight: 600; text-decoration: none; }
