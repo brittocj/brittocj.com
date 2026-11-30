@@ -24,7 +24,7 @@
       if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = 'Sending...'; }
 
       var controller = new AbortController();
-      var timer = setTimeout(function () { controller.abort(); }, 10000);
+      var timer = setTimeout(function () { controller.abort(); }, 120000);
 
       fetch('https://formsubmit.co/ajax/e91a6b67557e276576cf2b7d588d8fec', {
         method: 'POST',
@@ -43,7 +43,7 @@
       }).catch(function (err) {
         clearTimeout(timer);
         console.error('Contact flag error:', err);
-        if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'Failed'; setTimeout(function () { sendBtn.textContent = 'Send'; }, 2000); }
+        if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'Delayed'; setTimeout(function () { sendBtn.textContent = 'Send'; }, 3000); }
       });
     });
   }

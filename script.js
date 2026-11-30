@@ -623,7 +623,7 @@ let lastSent = 0;
     formData.set('_template', 'table');
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 10000);
+    const timer = setTimeout(() => controller.abort(), 120000);
 
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_KEY}`, {
