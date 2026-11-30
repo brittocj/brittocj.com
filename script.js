@@ -631,6 +631,7 @@ let lastSent = 0;
         body: formData,
         headers: { Accept: 'application/json' },
         signal: controller.signal,
+        keepalive: true,
       });
       const data = await response.json();
       if (!response.ok || !data.success) throw new Error('send failed');

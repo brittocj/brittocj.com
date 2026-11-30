@@ -31,6 +31,7 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ message: body, _captcha: 'false', _subject: 'Blog contact flag' }),
         signal: controller.signal,
+        keepalive: true,
       }).then(function (res) { return res.json(); }).then(function (data) {
         clearTimeout(timer);
         if (!data || data.success === false) throw new Error('send failed');
