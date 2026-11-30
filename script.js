@@ -297,7 +297,8 @@
 
   function initBlogJumpTop() {
     const blogPost = document.querySelector('.blog-post');
-    if (!blogPost) return;
+    const blogGrid = document.querySelector('.blog-grid');
+    if (!blogPost && !blogGrid) return;
 
     const jumpTop = document.createElement('a');
     jumpTop.href = '#';
