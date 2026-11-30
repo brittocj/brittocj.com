@@ -92,6 +92,29 @@
     </div>
   </section>
 
+  <div class="blog-contact-flag" id="blogContactFlag" hidden>
+    <span><span class="blog-contact-flag__label">Ideas or post requests?</span> <a href="mailto:hello@brittocj.com">hello@brittocj.com</a></span>
+    <button class="blog-contact-flag__close" id="blogContactFlagClose" aria-label="Dismiss">&times;</button>
+  </div>
+
   <script src="../../script.js"></script>
+  <script>
+    (function () {
+      var key = 'blog-contact-flag-dismissed-until';
+      var flag = document.getElementById('blogContactFlag');
+      var closeBtn = document.getElementById('blogContactFlagClose');
+      if (!flag) return;
+      var now = Date.now();
+      var until = parseInt(localStorage.getItem(key) || '0', 10);
+      if (now < until) return;
+      setTimeout(function () { flag.hidden = false; }, 4000);
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          flag.hidden = true;
+          localStorage.setItem(key, String(now + 7 * 24 * 60 * 60 * 1000));
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
