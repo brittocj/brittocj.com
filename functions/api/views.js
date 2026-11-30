@@ -1,6 +1,6 @@
 const SECURITY_HEADERS = {
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
-  'Content-Security-Policy': "default-src 'self'; frame-ancestors 'self'",
+  'Content-Security-Policy': "default-src 'none'; object-src 'none'; frame-ancestors 'self'",
   'X-Frame-Options': 'SAMEORIGIN',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
