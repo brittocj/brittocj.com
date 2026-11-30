@@ -642,7 +642,13 @@ Authorization: Bearer &lt;token&gt;</code></pre>
   </section>
 
   <div class="blog-contact-flag" id="blogContactFlag" hidden>
-    <span><span class="blog-contact-flag__label">Ideas or post requests?</span> <a href="mailto:hello@brittocj.com">hello@brittocj.com</a></span>
+    <div class="blog-contact-flag__body">
+      <span class="blog-contact-flag__label">Ideas or post requests?</span>
+      <form id="blogContactFlagForm">
+        <textarea class="blog-contact-flag__input" id="blogContactFlagMsg" name="message" rows="2" placeholder="Your message..." required></textarea>
+        <button class="blog-contact-flag__send" id="blogContactFlagSend" type="submit">Send</button>
+      </form>
+    </div>
     <button class="blog-contact-flag__close" id="blogContactFlagClose" aria-label="Dismiss">&times;</button>
   </div>
 
@@ -652,15 +658,40 @@ Authorization: Bearer &lt;token&gt;</code></pre>
       var key = 'blog-contact-flag-dismissed-until';
       var flag = document.getElementById('blogContactFlag');
       var closeBtn = document.getElementById('blogContactFlagClose');
+      var form = document.getElementById('blogContactFlagForm');
+      var msgInput = document.getElementById('blogContactFlagMsg');
+      var sendBtn = document.getElementById('blogContactFlagSend');
       if (!flag) return;
       var now = Date.now();
       var until = parseInt(localStorage.getItem(key) || '0', 10);
       if (now < until) return;
-      setTimeout(function () { flag.hidden = false; }, 4000);
+      setTimeout(function () { flag.hidden = false; }, 3000);
       if (closeBtn) {
         closeBtn.addEventListener('click', function () {
           flag.hidden = true;
           localStorage.setItem(key, String(now + 7 * 24 * 60 * 60 * 1000));
+        });
+      }
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var body = (msgInput && msgInput.value) ? msgInput.value.trim() : '';
+          if (!body) return;
+          if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = 'Sending...'; }
+          fetch('https://formsubmit.co/ajax/hello@brittocj.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ message: body, _captcha: 'false' })
+          }).then(function (res) { return res.json(); }).then(function () {
+            if (msgInput) msgInput.value = '';
+            if (sendBtn) sendBtn.textContent = 'Sent';
+            setTimeout(function () {
+              flag.hidden = true;
+              localStorage.setItem(key, String(Date.now() + 7 * 24 * 60 * 60 * 1000));
+            }, 1200);
+          }).catch(function () {
+            if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'Send'; }
+          });
         });
       }
     })();

@@ -525,3 +525,7 @@
   padding: 0 0 0 4px;
 }
 .blog-contact-flag__label { color: #ffcc00; font-weight: 600; }
+.blog-contact-flag__body { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.blog-contact-flag__input { width: 100%; resize: none; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 0.8rem; background: var(--bg-card); color: var(--text-primary); font-family: inherit; }
+.blog-contact-flag__send { align-self: flex-end; background: var(--accent); color: #ffffff; border: none; border-radius: 999px; padding: 4px 12px; font-size: 0.75rem; cursor: pointer; }
+.blog-contact-flag__send:disabled { opacity: 0.6; cursor: default; }
