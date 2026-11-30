@@ -586,49 +586,66 @@
       formStatus.hidden = true;
     };
 
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      clearFormStatus();
+const GENERIC_ERROR = 'Something went wrong. Please try again, or use the email link above.';
+const clean = (s, max) => s.replace(/[\u0000-\u001F\u007F]+/g, ' ').trim().slice(0, max);
+let lastSent = 0;
 
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const message = document.getElementById('message').value.trim();
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearFormStatus();
 
-      formSubmit.disabled = true;
-      formSubmit.textContent = 'Sending…';
+    if (Date.now() - lastSent < 30000) {
+      setFormStatus('Please wait a moment before sending another message.', 'error');
+      return;
+    }
 
-      const formData = new FormData(contactForm);
-      formData.set('name', name);
-      formData.set('email', email);
-      formData.set('message', message);
-      formData.set('_subject', `Portfolio Contact from ${name}`);
-      formData.set('_captcha', 'false');
-      formData.set('_template', 'table');
+    const formData = new FormData(contactForm);
 
-      try {
-        const response = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_KEY}`, {
-          method: 'POST',
-          body: formData,
-          headers: { Accept: 'application/json' },
-        });
+    // Bot filled the honeypot: pretend success, send nothing
+    if (formData.get('_honey')) {
+      contactForm.reset();
+      setFormStatus("Message sent! I'll get back to you soon.", 'success');
+      return;
+    }
 
-        const data = await response.json();
+    const name = clean(document.getElementById('name').value, 100);
+    const email = clean(document.getElementById('email').value, 254);
+    const message = document.getElementById('message').value.trim().slice(0, 2000);
 
-        if (!response.ok || !data.success) {
-          throw new Error(data.message || 'Failed to send message.');
-        }
+    formSubmit.disabled = true;
+    formSubmit.textContent = 'Sending…';
 
-        contactForm.reset();
-        setFormStatus('Message sent! I\'ll get back to you soon.', 'success');
-      } catch (err) {
-        setFormStatus(
-          err.message || 'Something went wrong. Please try again or email brits@brittocj.com directly.',
-          'error'
-        );
-      } finally {
-        formSubmit.disabled = false;
-        formSubmit.textContent = defaultButtonText;
-      }
-    });
+    formData.set('name', name);
+    formData.set('email', email);
+    formData.set('message', message);
+    formData.set('_subject', `Portfolio Contact from ${name}`);
+    formData.set('_captcha', 'false');
+    formData.set('_template', 'table');
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_KEY}`, {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error('send failed');
+
+      lastSent = Date.now();
+      contactForm.reset();
+      setFormStatus("Message sent! I'll get back to you soon.", 'success');
+    } catch (err) {
+      console.error('Contact form error:', err);
+      setFormStatus(GENERIC_ERROR, 'error');
+    } finally {
+      clearTimeout(timer);
+      formSubmit.disabled = false;
+      formSubmit.textContent = defaultButtonText;
+    }
+  });
   }
 })();
