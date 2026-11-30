@@ -1,3 +1,12 @@
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'Content-Security-Policy': "default-src 'self'; frame-ancestors 'self'",
+  'X-Frame-Options': 'SAMEORIGIN',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'geolocation=(), microphone=(), camera=(), payment=(), usb=()',
+};
+
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -12,6 +21,7 @@ function json(data, status = 200) {
     headers: {
       'Content-Type': 'application/json',
       ...CORS_HEADERS,
+      ...SECURITY_HEADERS,
     },
   });
 }
@@ -25,7 +35,7 @@ export async function onRequest(context) {
   const { request, env } = context;
 
   if (request.method === 'OPTIONS') {
-    return new Response(null, { headers: CORS_HEADERS });
+    return new Response(null, { headers: { ...CORS_HEADERS, ...SECURITY_HEADERS } });
   }
 
   if (!env.VIEWS) {
