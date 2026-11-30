@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive guide to Ethical Hacking and CEH: reconnaissance, scanning, system and web hacking, malware threats, social engineering, SQL injection, and cryptography across the 20 CEH security domains. Covers Kali, BlackArch, OS configuration, and security career roles.">
+  <meta name="author" content="Antony Britto C J">
+  <title>Ethical Hacking (CEH): Reconnaissance, Scanning, Exploitation & Cryptography | Antony Britto C J</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../post.css">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="../../index.html" class="nav__logo">AB<span class="nav__logo-accent">.</span></a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="../../index.html#about">About</a></li>
+        <li><a href="../../index.html#expertise">Expertise</a></li>
+        <li><a href="../../index.html#experience">Experience</a></li>
+        <li><a href="../../index.html#projects">Projects</a></li>
+        <li><a href="../../index.html#certifications">Certifications</a></li>
+        <li><a href="../index.html">Blog</a></li>
+        <li><a href="../../index.html#contact" class="nav__cta">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="blog-post">
+    <div class="container">
+      <article class="blog-content">
+        <div class="blog-header">
+          <h1 class="blog-title">Ethical Hacking (CEH): Reconnaissance, Scanning, Exploitation &amp; Cryptography</h1>
+          <div class="blog-meta">
+            <div class="blog-meta-item">📅 November 30, 2026</div>
+            <div class="blog-meta-item">⏱️ 40 min read</div>
+          </div>
+        </div>
+
+        <p class="blog-lead">A comprehensive, end-to-end reference for ethical hacking and the Certified Ethical Hacker (CEH) body of knowledge: the 20 security domains, reconnaissance and scanning methodology, system and web exploitation, malware and social engineering, SQL injection, cryptography, attacker operating systems, advanced OS configuration, and the security roles that defend organizations.</p>
+
+        <p>Ethical hacking is the practice of probing systems, networks, and applications with explicit authorization to find and fix weaknesses before malicious actors exploit them. The CEH framework organizes this discipline into 20 domains that span from initial footprinting to cryptography and cloud. This post walks through each domain, then goes deep on the techniques most commonly tested and used in real engagements.</p>
+
+        <nav class="reckoner-toc" id="reckoner-contents" aria-label="Table of contents">
+          <h2>Contents</h2>
+          <ol>
+            <li><a href="#what-is-ethical-hacking">What Is Ethical Hacking &amp; CEH</a></li>
+            <li><a href="#twenty-domains">The 20 Security Domains (CEH)</a></li>
+            <li><a href="#reconnaissance">Reconnaissance &amp; Footprinting</a></li>
+            <li><a href="#scanning">Scanning &amp; Enumeration</a></li>
+            <li><a href="#system-hacking">System Hacking</a></li>
+            <li><a href="#web-hacking">Web Hacking &amp; Web Servers</a></li>
+            <li><a href="#malware">Malware Threats</a></li>
+            <li><a href="#social-engineering">Social Engineering</a></li>
+            <li><a href="#sql-injection">SQL Injection</a></li>
+            <li><a href="#cryptography">Cryptography</a></li>
+            <li><a href="#os-platforms">Operating Systems for Ethical Hackers</a></li>
+            <li><a href="#os-config">OS Configuration &amp; Advanced Preferences</a></li>
+            <li><a href="#roles">Security Career Roles</a></li>
+            <li><a href="#recent">Recent Developments (Late 2026)</a></li>
+            <li><a href="#pitfalls">Common Pitfalls</a></li>
+            <li><a href="#getting-started">Getting Started</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="what-is-ethical-hacking">What Is Ethical Hacking &amp; CEH</h2>
+        <p>An ethical hacker (white-hat) uses the same tools and techniques as an attacker but operates under a signed scope, rules of engagement, and legal authorization. The Certified Ethical Hacker (CEH) credential validates knowledge of attack vectors and the methodology to assess and harden systems. The CEH methodology mirrors the attack lifecycle: reconnaissance, scanning, gaining access, maintaining access, and covering tracks, followed by reporting and remediation.</p>
+        <p>Core principles: get written authorization, define scope and out-of-scope assets, minimize impact, protect discovered data, and report findings with risk ratings and remediation guidance. Never test systems you do not own or have permission to assess.</p>
+
+        <h2 id="twenty-domains">The 20 Security Domains (CEH)</h2>
+        <p>CEH organizes offensive security into 20 modules. Each maps to a distinct attack surface or technique set. The table below is the canonical checklist for a full-scope assessment.</p>
+        <div class="cloud-compare-wrap">
+          <table class="cheat-table">
+            <thead>
+              <tr><th>#</th><th>Domain</th><th>Focus</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Introduction to Ethical Hacking</td><td>Terminology, laws, methodology, threat landscape</td></tr>
+              <tr><td>2</td><td>Footprinting &amp; Reconnaissance</td><td>Passive/active information gathering, OSINT</td></tr>
+              <tr><td>3</td><td>Scanning Networks</td><td>Host discovery, port/service scanning, OS fingerprinting</td></tr>
+              <tr><td>4</td><td>Enumeration</td><td>Extracting users, shares, services, SNMP, LDAP</td></tr>
+              <tr><td>5</td><td>Vulnerability Analysis</td><td>Scanning, scoring (CVSS), prioritization</td></tr>
+              <tr><td>6</td><td>System Hacking</td><td>Password cracking, privilege escalation, persistence</td></tr>
+              <tr><td>7</td><td>Malware Threats</td><td>Trojans, viruses, worms, ransomware, analysis</td></tr>
+              <tr><td>8</td><td>Sniffing</td><td>Packet capture, MITM, ARP spoofing</td></tr>
+              <tr><td>9</td><td>Social Engineering</td><td>Phishing, pretexting, baiting, vishing</td></tr>
+              <tr><td>10</td><td>Denial of Service</td><td>Volumetric, protocol, application-layer DoS/DDoS</td></tr>
+              <tr><td>11</td><td>Session Hijacking</td><td>Cookie/token theft, fixation, MITM</td></tr>
+              <tr><td>12</td><td>Evading IDS/Firewalls/Honeypots</td><td>Evasion, tunneling, fragmentation</td></tr>
+              <tr><td>13</td><td>Hacking Web Servers</td><td>Misconfig, banner grabbing, patching gaps</td></tr>
+              <tr><td>14</td><td>Hacking Web Applications</td><td>OWASP Top 10, XSS, CSRF, auth flaws</td></tr>
+              <tr><td>15</td><td>SQL Injection</td><td>In-band, blind, out-of-band, exploitation</td></tr>
+              <tr><td>16</td><td>Hacking Wireless Networks</td><td>WEP/WPA cracking, rogue AP, evil twin</td></tr>
+              <tr><td>17</td><td>Hacking Mobile Platforms</td><td>Android/iOS app and device attacks</td></tr>
+              <tr><td>18</td><td>IoT Hacking</td><td>Device firmware, protocols, physical access</td></tr>
+              <tr><td>19</td><td>Cloud Computing</td><td>Misconfig, IAM abuse, container escapes</td></tr>
+              <tr><td>20</td><td>Cryptography</td><td>Ciphers, PKI, hashing, TLS, crypto attacks</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="reconnaissance">Reconnaissance &amp; Footprinting</h2>
+        <p>Reconnaissance gathers intelligence before any packet touches the target. It is the highest-value, lowest-noise phase and often determines engagement success.</p>
+        <h3>Passive Reconnaissance (No Target Contact)</h3>
+        <ul>
+          <li><strong>OSINT:</strong> Search engines, social media, job postings, GitHub leaks, paste sites.</li>
+          <li><strong>DNS:</strong> WHOIS, NS records, MX, TXT, subdomain enumeration via certificate transparency (crt.sh).</li>
+          <li><strong>Metadata:</strong> Document metadata (EXIF, PDF author) revealing users, software, paths.</li>
+        </ul>
+        <h3>Active Reconnaissance (Direct Target Contact)</h3>
+        <ul>
+          <li><strong>Ping sweeps and traceroute</strong> to map live hosts and topology.</li>
+          <li><strong>DNS zone transfers</strong> (if misconfigured) to dump entire zones.</li>
+          <li><strong>Email harvesting</strong> and username enumeration from login portals.</li>
+        </ul>
+        <h3>Common Tools</h3>
+        <pre><code># Subdomain enumeration
+amass enum -d example.com
+subfinder -d example.com
+
+# DNS records
+dig example.com ANY +short
+whois example.com
+
+# OSINT framework
+theHarvester -d example.com -b all</code></pre>
+        <div class="cheat-callout"><strong>Key idea:</strong> Reconnaissance quality beats exploitation skill. A missed subdomain or leaked credential often wins the engagement.</div>
+
+        <h2 id="scanning">Scanning &amp; Enumeration</h2>
+        <p>Scanning discovers live hosts, open ports, services, and versions. Enumeration extracts actionable details (users, shares, SNMP community strings, LDAP objects) from those services.</p>
+        <h3>Host Discovery</h3>
+        <pre><code>nmap -sn 192.168.1.0/24          # Ping sweep
+nmap -Pn 192.168.1.10            # Skip host discovery</code></pre>
+        <h3>Port &amp; Service Scanning</h3>
+        <pre><code>nmap -sS -sV -O -p- 192.168.1.10   # SYN scan, versions, OS
+nmap -sU -p 53,161,500 192.168.1.10 # UDP scan
+masscan 10.0.0.0/8 -p 80,443 --rate 10000</code></pre>
+        <h3>Enumeration Examples</h3>
+        <ul>
+          <li><strong>SMB:</strong> <code>enum4linux -a target</code>, <code>smbclient -L //target</code></li>
+          <li><strong>SNMP:</strong> <code>snmpwalk -v2c -c public target</code></li>
+          <li><strong>LDAP:</strong> <code>ldapsearch -x -H ldap://target -b "dc=example,dc=com"</code></li>
+          <li><strong>NFS:</strong> <code>showmount -e target</code></li>
+        </ul>
+        <p>Scan timing matters: aggressive scans trigger IDS; use <code>-T2</code>/<code>-T3</code> and fragment packets (<code>-f</code>) when stealth is required. Always correlate scan results with service banners and version-specific CVEs.</p>
+
+        <h2 id="system-hacking">System Hacking</h2>
+        <p>System hacking targets endpoints to gain, escalate, and maintain access.</p>
+        <h3>Password Attacks</h3>
+        <ul>
+          <li><strong>Online:</strong> brute force, password spraying, credential stuffing.</li>
+          <li><strong>Offline:</strong> dictionary, hybrid, rainbow tables against captured hashes.</li>
+        </ul>
+        <pre><code>hydra -l admin -P rockyou.txt ssh://target
+john --wordlist=rockyou.txt hashes.txt
+hashcat -m 1000 -a 0 ntlm.txt rockyou.txt</code></pre>
+        <h3>Privilege Escalation</h3>
+        <ul>
+          <li><strong>Linux:</strong> sudo misconfig, SUID binaries, cron jobs, kernel exploits, PATH hijacking.</li>
+          <li><strong>Windows:</strong> unquoted service paths, weak service permissions, token impersonation, UAC bypass.</li>
+        </ul>
+        <pre><code># Linux enumeration
+linpeas.sh
+sudo -l
+find / -perm -4000 2>/dev/null
+
+# Windows enumeration
+winpeas.exe
+whoami /priv</code></pre>
+        <h3>Maintaining Access &amp; Covering Tracks</h3>
+        <p>Persistence via scheduled tasks, services, SSH keys, or registry run keys. Covering tracks (log tampering) is illegal outside authorized scope and should be documented, not performed, in most assessments. Focus on detection engineering instead.</p>
+
+        <h2 id="web-hacking">Web Hacking &amp; Web Servers</h2>
+        <p>Web applications are the most common attack surface. Combine server-level misconfigurations with application-level flaws.</p>
+        <h3>Web Server Attacks</h3>
+        <ul>
+          <li>Banner grabbing and version fingerprinting.</li>
+          <li>Directory traversal and LFI/RFI.</li>
+          <li>HTTP method abuse (PUT/DELETE), misconfigured CORS, exposed admin panels.</li>
+          <li>Outdated server modules (Apache, Nginx, IIS) with known CVEs.</li>
+        </ul>
+        <h3>Web Application Attacks (OWASP Top 10)</h3>
+        <ul>
+          <li>Injection (SQL, NoSQL, command, LDAP)</li>
+          <li>Broken authentication and session management</li>
+          <li>XSS (stored, reflected, DOM)</li>
+          <li>CSRF, SSRF, IDOR, security misconfiguration</li>
+          <li>Deserialization, XXE, file upload abuse</li>
+        </ul>
+        <pre><code># Directory brute force
+gobuster dir -u http://target -w /usr/share/wordlists/dirb/common.txt
+
+# Vulnerability scanning
+nikto -h http://target
+nuclei -u http://target -t cves/</code></pre>
+
+        <h2 id="malware">Malware Threats</h2>
+        <p>Malware analysis helps defenders detect and responders contain threats. CEH covers trojans, viruses, worms, ransomware, fileless malware, and rootkits.</p>
+        <h3>Types</h3>
+        <ul>
+          <li><strong>Trojan:</strong> disguised as legitimate software; often a backdoor or dropper.</li>
+          <li><strong>Virus:</strong> attaches to files and spreads on execution.</li>
+          <li><strong>Worm:</strong> self-replicating across networks without user action.</li>
+          <li><strong>Ransomware:</strong> encrypts data and demands payment.</li>
+          <li><strong>Rootkit:</strong> hides presence and maintains privileged access.</li>
+          <li><strong>Fileless:</strong> lives in memory/registry, evades disk-based detection.</li>
+        </ul>
+        <h3>Analysis Approach</h3>
+        <ul>
+          <li><strong>Static:</strong> strings, hashes, PE headers, YARA rules, disassembly.</li>
+          <li><strong>Dynamic:</strong> sandbox execution, behavioral monitoring, network capture.</li>
+        </ul>
+        <pre><code>strings sample.exe | grep -i "http"
+sha256sum sample.exe
+yara rules.yar sample.exe</code></pre>
+        <div class="cheat-callout"><strong>Defense:</strong> EDR, application allowlisting, patching, backups, and user awareness reduce malware impact more than signature AV alone.</div>
+
+        <h2 id="social-engineering">Social Engineering</h2>
+        <p>The human is the weakest link. Social engineering manipulates people into revealing information or performing actions.</p>
+        <h3>Common Techniques</h3>
+        <ul>
+          <li><strong>Phishing:</strong> deceptive emails with malicious links/attachments.</li>
+          <li><strong>Spear phishing:</strong> targeted, researched attacks on specific individuals.</li>
+          <li><strong>Whaling:</strong> targeting executives.</li>
+          <li><strong>Vishing/Smishing:</strong> voice and SMS-based deception.</li>
+          <li><strong>Pretexting:</strong> fabricated scenario to extract info.</li>
+          <li><strong>Baiting:</strong> enticing offers (USB drops, fake downloads).</li>
+          <li><strong>Tailgating:</strong> physical access by following authorized staff.</li>
+        </ul>
+        <h3>Defenses</h3>
+        <ul>
+          <li>Security awareness training and phishing simulations.</li>
+          <li>MFA and phishing-resistant auth (FIDO2/WebAuthn).</li>
+          <li>Email filtering, DMARC/DKIM/SPF, and link sandboxing.</li>
+          <li>Clear reporting channels for suspicious messages.</li>
+        </ul>
+
+        <h2 id="sql-injection">SQL Injection</h2>
+        <p>SQL injection (SQLi) occurs when untrusted input is concatenated into SQL queries, allowing attackers to read, modify, or delete data and sometimes execute OS commands.</p>
+        <h3>Types</h3>
+        <ul>
+          <li><strong>In-band (Error/Union):</strong> results returned in the response.</li>
+          <li><strong>Blind (Boolean/Time):</strong> no visible output; infer via true/false or delays.</li>
+          <li><strong>Out-of-band:</strong> exfiltration via DNS/HTTP when in-band is blocked.</li>
+        </ul>
+        <h3>Example Payloads</h3>
+        <pre><code>' OR 1=1 --
+' UNION SELECT username,password FROM users --
+'; WAITFOR DELAY '0:0:5' --
+' AND (SELECT SUBSTRING(password,1,1) FROM users)='a</code></pre>
+        <h3>Exploitation Workflow</h3>
+        <ol>
+          <li>Detect injection point (quote breaking, boolean differences).</li>
+          <li>Determine DBMS and version.</li>
+          <li>Enumerate schema (databases, tables, columns).</li>
+          <li>Extract data or achieve RCE where applicable.</li>
+        </ol>
+        <pre><code>sqlmap -u "http://target/page?id=1" --batch --dbs
+sqlmap -u "http://target/page?id=1" -D app -T users --dump</code></pre>
+        <h3>Prevention</h3>
+        <ul>
+          <li>Parameterized queries / prepared statements.</li>
+          <li>ORM with safe query builders; avoid string concatenation.</li>
+          <li>Input validation (allow-list), least-privilege DB accounts.</li>
+          <li>WAF as defense-in-depth, not primary control.</li>
+        </ul>
+
+        <h2 id="cryptography">Cryptography</h2>
+        <p>Cryptography protects confidentiality, integrity, and authenticity. Ethical hackers must identify weak crypto, misconfigurations, and implementation flaws.</p>
+        <h3>Foundations</h3>
+        <ul>
+          <li><strong>Symmetric:</strong> AES, ChaCha20 (fast, shared key).</li>
+          <li><strong>Asymmetric:</strong> RSA, ECC (key exchange, signatures).</li>
+          <li><strong>Hashing:</strong> SHA-256, SHA-3, bcrypt, Argon2 (integrity, passwords).</li>
+          <li><strong>PKI:</strong> certificates, CAs, trust chains, TLS.</li>
+        </ul>
+        <h3>Common Attacks</h3>
+        <ul>
+          <li>Weak/deprecated algorithms (MD5, SHA-1, DES, RC4).</li>
+          <li>Poor key management and hardcoded keys.</li>
+          <li>Padding oracle, BEAST, POODLE, CRIME, Lucky 13.</li>
+          <li>Certificate validation bypass and MITM.</li>
+        </ul>
+        <pre><code># TLS inspection
+openssl s_client -connect target:443 -servername target
+sslyze --regular target:443
+testssl.sh target:443</code></pre>
+        <div class="cheat-callout"><strong>Rule of thumb:</strong> Use modern TLS 1.2/1.3, strong cipher suites, HSTS, certificate pinning where appropriate, and rotate keys regularly.</div>
+
+        <h2 id="os-platforms">Operating Systems for Ethical Hackers</h2>
+        <p>Attacker/assessment platforms bundle tools and wordlists. Choice depends on hardware, workflow, and target environment.</p>
+        <div class="cloud-compare-wrap">
+          <table class="cheat-table">
+            <thead>
+              <tr><th>OS</th><th>Base</th><th>Strengths</th><th>Best For</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Kali Linux</td><td>Debian</td><td>Largest toolset, docs, community</td><td>General pentesting, CEH labs</td></tr>
+              <tr><td>Parrot Security</td><td>Debian</td><td>Lightweight, privacy-focused, cloud images</td><td>Laptops, OSINT, forensics</td></tr>
+              <tr><td>BlackArch</td><td>Arch</td><td>2800+ tools, rolling release</td><td>Advanced users, custom builds</td></tr>
+              <tr><td>Pentoo</td><td>Gentoo</td><td>Hardened, optimized builds</td><td>Performance-focused testing</td></tr>
+              <tr><td>REMnux</td><td>Ubuntu</td><td>Malware analysis tooling</td><td>Reverse engineering, DFIR</td></tr>
+              <tr><td>Commando VM</td><td>Windows</td><td>Windows-native attack tooling</td><td>AD/Windows enterprise testing</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Run these in isolated VMs (VirtualBox/VMware) or dedicated hardware. Never use your daily driver for live exploitation. Snapshot before each engagement.</p>
+        <div class="cheat-callout"><strong>Expert pick:</strong> BlackArch Linux is the best expert tool for seasoned testers — 2800+ tools on a rolling Arch base with fine-grained package control. Kali Linux remains the best default for general-purpose work, CEH labs, and documentation.</div>
+
+        <h2 id="os-config">OS Configuration &amp; Advanced User Preferences</h2>
+        <p>Optimizing the assessment OS improves speed, stability, and reproducibility.</p>
+        <h3>Kali/Debian Tuning</h3>
+        <ul>
+          <li>Update and upgrade: <code>sudo apt update && sudo apt full-upgrade -y</code></li>
+          <li>Install essentials: <code>sudo apt install -y git curl wget tmux zsh neovim python3-pip</code></li>
+          <li>Enable virtualization guest additions for shared folders and clipboard.</li>
+          <li>Configure static IP or NAT + host-only for lab isolation.</li>
+        </ul>
+        <h3>Shell &amp; Productivity</h3>
+        <pre><code># Zsh + Oh My Zsh
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+
+# Useful aliases
+alias ll='ls -lah'
+alias nse='ls /usr/share/nmap/scripts | grep'
+alias serve='python3 -m http.server 8000'</code></pre>
+        <h3>BlackArch Tuning</h3>
+        <ul>
+          <li>Install BlackArch repo on Arch: <code>curl -O https://blackarch.org/strap.sh && chmod +x strap.sh && sudo ./strap.sh</code></li>
+          <li>Install tool groups: <code>sudo pacman -S blackarch-scanner blackarch-webapp blackarch-exploitation</code></li>
+          <li>Keep rolling release updated: <code>sudo pacman -Syu</code></li>
+          <li>Use <code>blackman</code> for category-based installs and minimal footprints.</li>
+        </ul>
+        <ul>
+          <li>SecLists: <code>sudo apt install seclists</code> or clone from GitHub.</li>
+          <li>Rockyou: <code>gunzip /usr/share/wordlists/rockyou.txt.gz</code></li>
+          <li>Burp Suite: configure proxy (127.0.0.1:8080), install CA cert, scope targets.</li>
+          <li>Metasploit: <code>msfconsole -q</code>, keep <code>msfdb</code> initialized.</li>
+        </ul>
+        <h3>Advanced Preferences</h3>
+        <ul>
+          <li><strong>Proxychains:</strong> route tools through Tor/socks for anonymity in labs.</li>
+          <li><strong>tmux:</strong> split panes for scans, shells, and notes.</li>
+          <li><strong>Logging:</strong> <code>script -q engagement.log</code> to record sessions.</li>
+          <li><strong>Time sync:</strong> keep VM clock accurate for TLS/cert validation.</li>
+          <li><strong>Scope enforcement:</strong> configure Burp scope and nmap target files to avoid out-of-scope testing.</li>
+        </ul>
+
+        <h2 id="roles">Security Career Roles</h2>
+        <p>Offensive and defensive roles overlap in skills but differ in focus and deliverables.</p>
+        <div class="cloud-compare-wrap">
+          <table class="cheat-table">
+            <thead>
+              <tr><th>Role</th><th>Focus</th><th>Typical Output</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Penetration Tester</td><td>Authorized exploitation of systems/apps/networks</td><td>Pentest report with findings and PoCs</td></tr>
+              <tr><td>Security Analyst</td><td>Monitoring, triage, incident response</td><td>Alerts, detections, incident reports</td></tr>
+              <tr><td>Vulnerability Analyst</td><td>Scanning, scoring, prioritization, remediation tracking</td><td>Vulnerability reports, risk dashboards</td></tr>
+              <tr><td>Security Consultant</td><td>Advisory, architecture reviews, compliance</td><td>Roadmaps, policies, audit support</td></tr>
+              <tr><td>IT Security Auditor</td><td>Control testing against standards (ISO, SOC2, PCI)</td><td>Audit findings, compliance attestations</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Many professionals rotate across these roles; CEH knowledge supports all of them, with specialization driven by interest (red team, blue team, GRC, or research).</p>
+
+        <h2 id="recent">Recent Developments (Late 2026)</h2>
+        <p>Offensive security has shifted toward automation and AI-assisted workflows. <strong>AI-driven reconnaissance</strong> automates subdomain discovery and vulnerability triage. <strong>Continuous pentesting</strong> (PTaaS) replaces annual assessments. <strong>Cloud and identity attacks</strong> dominate breaches; IAM abuse and token theft are top vectors. <strong>Supply-chain attacks</strong> target build pipelines and dependencies. <strong>Zero-trust and EDR</strong> have raised the bar, pushing attackers toward social engineering and identity compromise. <strong>Bug bounty and VDP programs</strong> matured, with standardized disclosure and faster payouts. defenders increasingly use deception tech and canary tokens to detect intrusions early.</p>
+
+        <h2 id="pitfalls">Common Pitfalls</h2>
+        <ul>
+          <li>Testing without written authorization or exceeding scope.</li>
+          <li>Over-reliance on automated scanners without manual validation.</li>
+          <li>Ignoring low-severity findings that chain into critical impact.</li>
+          <li>Poor note-taking leading to unreproducible findings.</li>
+          <li>Weak reporting: no risk rating, no remediation, no evidence.</li>
+          <li>Using production systems for practice; always use labs (TryHackMe, Hack The Box, DVWA).</li>
+        </ul>
+
+        <h2 id="getting-started">Getting Started</h2>
+        <ol>
+          <li>Build a home lab: Kali VM + vulnerable targets (Metasploitable, DVWA, OWASP Juice Shop).</li>
+          <li>Learn networking, Linux, and web fundamentals before tools.</li>
+          <li>Practice on legal platforms (TryHackMe, Hack The Box, PortSwigger Academy).</li>
+          <li>Document every step; write reports even for practice.</li>
+          <li>Pursue CEH, then OSCP/PNPT for hands-on credibility.</li>
+          <li>Contribute to open-source security tools and read CVE write-ups.</li>
+        </ol>
+
+        <div class="cheat-callout"><strong>Ethics first:</strong> Permission, scope, and professionalism define a real ethical hacker. Skill without ethics is just a criminal with better tools.</div>
+
+        <div class="blog-tags">
+          <div class="blog-tags-title">Topics &amp; Tags</div>
+          <div class="blog-tags-list">
+            <span class="blog-tag">Ethical Hacking</span>
+            <span class="blog-tag">CEH</span>
+            <span class="blog-tag">Reconnaissance</span>
+            <span class="blog-tag">Scanning</span>
+            <span class="blog-tag">System Hacking</span>
+            <span class="blog-tag">Web Security</span>
+            <span class="blog-tag">Malware</span>
+            <span class="blog-tag">Social Engineering</span>
+            <span class="blog-tag">SQL Injection</span>
+            <span class="blog-tag">Cryptography</span>
+            <span class="blog-tag">Kali Linux</span>
+            <span class="blog-tag">Penetration Testing</span>
+          </div>
+        </div>
+
+        <div class="blog-nav">
+          <a href="../index.html">← Back to All Posts</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script src="../../script.js"></script>
+</body>
+</html>
