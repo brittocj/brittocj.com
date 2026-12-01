@@ -58,6 +58,8 @@
             <li><a href="#social-engineering">Social Engineering</a></li>
             <li><a href="#sql-injection">SQL Injection</a></li>
             <li><a href="#cryptography">Cryptography</a></li>
+            <li><a href="#tools">Tools &amp; Detection</a></li>
+            <li><a href="#engagement">Example of a complete multi-stage penetration-testing engagement</a></li>
             <li><a href="#os-platforms">Operating Systems for Ethical Hackers</a></li>
             <li><a href="#os-config">OS Configuration &amp; Advanced Preferences</a></li>
             <li><a href="#roles">Security Career Roles</a></li>
@@ -107,7 +109,7 @@
         <p>Reconnaissance gathers intelligence before any packet touches the target. It is the highest-value, lowest-noise phase and often determines engagement success.</p>
         <h3>Passive Reconnaissance (No Target Contact)</h3>
         <ul>
-          <li><strong>OSINT:</strong> Search engines, social media, job postings, GitHub leaks, paste sites.</li>
+          <li><strong>OSINT:</strong> Search engines, social media, job postings, GitHub leaks, paste sites. Secret scanning with Gitleaks, TruffleHog, GitGuardian, Semgrep, and grep/ripgrep surfaces hardcoded credentials in code, configs, and logs.</li>
           <li><strong>DNS:</strong> WHOIS, NS records, MX, TXT, subdomain enumeration via certificate transparency (crt.sh).</li>
           <li><strong>Metadata:</strong> Document metadata (EXIF, PDF author) revealing users, software, paths.</li>
         </ul>
@@ -139,6 +141,11 @@ nmap -Pn 192.168.1.10            # Skip host discovery</code></pre>
         <pre><code>nmap -sS -sV -O -p- 192.168.1.10   # SYN scan, versions, OS
 nmap -sU -p 53,161,500 192.168.1.10 # UDP scan
 masscan 10.0.0.0/8 -p 80,443 --rate 10000</code></pre>
+        <h3>Vulnerability Scanning</h3>
+        <p>Nessus performs vulnerability scanning and risk prioritization, correlating findings with CVSS and remediation guidance. Nmap's scripting engine (NSE) complements it with targeted checks for exposed services and misconfigurations.</p>
+        <pre><code>nmap -sV --script vuln 192.168.1.10
+nessuscli scan --policy "Basic Network Scan" --targets 192.168.1.0/24</code></pre>
+
         <h3>Enumeration Examples</h3>
         <ul>
           <li><strong>SMB:</strong> <code>enum4linux -a target</code>, <code>smbclient -L //target</code></li>
@@ -171,6 +178,13 @@ find / -perm -4000 2>/dev/null
 # Windows enumeration
 winpeas.exe
 whoami /priv</code></pre>
+        <h3>Common Tools</h3>
+        <ul>
+          <li><strong>Metasploit:</strong> Controlled exploit validation and proof-of-concept testing.</li>
+          <li><strong>BloodHound:</strong> Maps Active Directory attack paths and privilege escalation routes.</li>
+          <li><strong>Mimikatz:</strong> Credential extraction and token analysis in authorized Windows assessments.</li>
+        </ul>
+
         <h3>Maintaining Access &amp; Covering Tracks</h3>
         <p>Persistence via scheduled tasks, services, SSH keys, or registry run keys. Covering tracks (log tampering) is illegal outside authorized scope and should be documented, not performed, in most assessments. Focus on detection engineering instead.</p>
 
@@ -191,6 +205,13 @@ whoami /priv</code></pre>
           <li>CSRF, SSRF, IDOR, security misconfiguration</li>
           <li>Deserialization, XXE, file upload abuse</li>
         </ul>
+        <h3>Web Testing Tools</h3>
+        <ul>
+          <li><strong>Burp Suite:</strong> HTTP interception, authentication, authorization, and API testing.</li>
+          <li><strong>Semgrep:</strong> Identifies insecure code patterns and potential secret exposure.</li>
+          <li><strong>Postman:</strong> Reproduces and validates API authorization weaknesses with controlled test accounts.</li>
+        </ul>
+
         <pre><code># Directory brute force
 gobuster dir -u http://target -w /usr/share/wordlists/dirb/common.txt
 
@@ -281,7 +302,7 @@ sqlmap -u "http://target/page?id=1" -D app -T users --dump</code></pre>
         <h3>Common Attacks</h3>
         <ul>
           <li>Weak/deprecated algorithms (MD5, SHA-1, DES, RC4).</li>
-          <li>Poor key management and hardcoded keys.</li>
+          <li>Poor key management and hardcoded keys (detect with Gitleaks, TruffleHog, GitGuardian, Semgrep, grep/ripgrep).</li>
           <li>Padding oracle, BEAST, POODLE, CRIME, Lucky 13.</li>
           <li>Certificate validation bypass and MITM.</li>
         </ul>
@@ -290,6 +311,50 @@ openssl s_client -connect target:443 -servername target
 sslyze --regular target:443
 testssl.sh target:443</code></pre>
         <div class="cheat-callout"><strong>Rule of thumb:</strong> Use modern TLS 1.2/1.3, strong cipher suites, HSTS, certificate pinning where appropriate, and rotate keys regularly.</div>
+
+        <h2 id="tools">Tools &amp; Detection</h2>
+        <p>Common tools used across reconnaissance, scanning, exploitation, cloud identity review, and detection engineering.</p>
+        <div class="cloud-compare-wrap">
+          <table class="cheat-table">
+            <thead>
+              <tr><th>Tool</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Nmap</td><td>Network discovery, service enumeration and exposed attack surface</td></tr>
+              <tr><td>Nessus</td><td>Vulnerability scanning and risk prioritization</td></tr>
+              <tr><td>Burp Suite</td><td>HTTP interception, authentication, authorization and API testing</td></tr>
+              <tr><td>Metasploit</td><td>Controlled exploit validation and proof-of-concept testing</td></tr>
+              <tr><td>AWS CLI</td><td>Cloud identity, IAM permissions and resource security assessment</td></tr>
+              <tr><td>Splunk</td><td>Log analysis, event correlation and security investigation</td></tr>
+              <tr><td>Microsoft Sentinel</td><td>SIEM analytics, incident investigation and threat detection</td></tr>
+              <tr><td>Gitleaks</td><td>Detects hardcoded secrets in Git repositories and commit history</td></tr>
+              <tr><td>TruffleHog</td><td>Finds and verifies exposed credentials and secrets</td></tr>
+              <tr><td>GitGuardian</td><td>Detects secrets in repositories and development workflows</td></tr>
+              <tr><td>Semgrep</td><td>Identifies insecure code patterns and potential secret exposure</td></tr>
+              <tr><td>grep / ripgrep</td><td>Searches application logs and configuration files for sensitive patterns</td></tr>
+              <tr><td>Loki / Grafana</td><td>Searches and analyzes centralized application logs</td></tr>
+              <tr><td>Splunk</td><td>Investigates logs and detects suspicious credential exposure</td></tr>
+              <tr><td>AWS CloudTrail</td><td>Audits AWS API activity and identity usage</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Core Engagement Toolkit</h3>
+        <ul>
+          <li>Burp Suite</li>
+          <li>Nmap</li>
+          <li>Gitleaks</li>
+          <li>TruffleHog</li>
+          <li>Metasploit</li>
+          <li>Nessus</li>
+          <li>Prowler</li>
+          <li>AWS CLI</li>
+          <li>Azure CLI</li>
+          <li>BloodHound</li>
+          <li>Mimikatz</li>
+          <li>Splunk</li>
+          <li>Microsoft Sentinel</li>
+          <li>MITRE ATT&amp;CK</li>
+        </ul>
 
         <h2 id="os-platforms">Operating Systems for Ethical Hackers</h2>
         <p>Attacker/assessment platforms bundle tools and wordlists. Choice depends on hardware, workflow, and target environment.</p>
@@ -369,7 +434,7 @@ alias serve='python3 -m http.server 8000'</code></pre>
         <p>Many professionals rotate across these roles; CEH knowledge supports all of them, with specialization driven by interest (red team, blue team, GRC, or research).</p>
 
         <h2 id="recent">Recent Developments (Late 2026)</h2>
-        <p>Offensive security has shifted toward automation and AI-assisted workflows. <strong>AI-driven reconnaissance</strong> automates subdomain discovery and vulnerability triage. <strong>Continuous pentesting</strong> (PTaaS) replaces annual assessments. <strong>Cloud and identity attacks</strong> dominate breaches; IAM abuse and token theft are top vectors. <strong>Supply-chain attacks</strong> target build pipelines and dependencies. <strong>Zero-trust and EDR</strong> have raised the bar, pushing attackers toward social engineering and identity compromise. <strong>Bug bounty and VDP programs</strong> matured, with standardized disclosure and faster payouts. defenders increasingly use deception tech and canary tokens to detect intrusions early.</p>
+        <p>Offensive security has shifted toward automation and AI-assisted workflows. <strong>AI-driven reconnaissance</strong> automates subdomain discovery and vulnerability triage. <strong>Continuous pentesting</strong> (PTaaS) replaces annual assessments. <strong>Cloud and identity attacks</strong> dominate breaches; IAM abuse and token theft are top vectors. <strong>Supply-chain attacks</strong> target build pipelines and dependencies. <strong>Zero-trust and EDR</strong> have raised the bar, pushing attackers toward social engineering and identity compromise. <strong>Bug bounty and VDP programs</strong> matured, with standardized disclosure and faster payouts. defenders increasingly use deception tech and canary tokens to detect intrusions early. Cloud and identity assessments leverage AWS CLI, Azure CLI, Prowler, AWS CloudTrail, and IAM Access Analyzer; detection and response rely on Splunk, Microsoft Sentinel, and Loki/Grafana for log analysis and correlation.</p>
 
         <h2 id="pitfalls">Common Pitfalls</h2>
         <ul>
@@ -380,6 +445,32 @@ alias serve='python3 -m http.server 8000'</code></pre>
           <li>Weak reporting: no risk rating, no remediation, no evidence.</li>
           <li>Using production systems for practice; always use labs (TryHackMe, Hack The Box, DVWA).</li>
         </ul>
+
+        <h2 id="engagement">Example of a complete multi-stage penetration-testing engagement</h2>
+        <p class="blog-lead">Web application compromise leading to cloud privilege escalation.</p>
+
+        <h3>1. Initial entry point</h3>
+        <p><strong>Tools:</strong> Burp Suite, Nmap.</p>
+        <p>During authorized testing, an internet-facing application was found to have an insecure API authorization mechanism. Testing revealed that a user could access resources belonging to another account.</p>
+
+        <h3>2. Vulnerability validation</h3>
+        <p><strong>Tools:</strong> Burp Suite, Postman.</p>
+        <p>I reproduced the authorization weakness using controlled test accounts and documented unauthorized access to another test user's data.</p>
+
+        <h3>3. Credential exposure investigation</h3>
+        <p><strong>Tools:</strong> Gitleaks, TruffleHog, ripgrep.</p>
+        <p>A review of application logs and configuration artifacts revealed an exposed cloud credential. Its validity and scope were assessed in a controlled environment without disclosing the secret.</p>
+
+        <h3>4. Privilege escalation assessment</h3>
+        <p><strong>Tools:</strong> AWS IAM Access Analyzer, AWS CloudTrail, Prowler.</p>
+        <p>The cloud identity was found to have excessive permissions. I evaluated the potential privilege escalation and access implications using a controlled test environment.</p>
+
+        <h3>5. Impact assessment</h3>
+        <p><strong>Tools:</strong> AWS CLI, CloudTrail.</p>
+        <p>The assessment established that the exposed identity could access additional cloud resources beyond its intended scope. The impact was documented without modifying or disrupting production resources.</p>
+
+        <h3>6. Remediation</h3>
+        <p>Recommendations included fixing API authorization, rotating exposed credentials, applying least-privilege IAM policies, restricting log access, and introducing automated secret scanning.</p>
 
         <h2 id="getting-started">Getting Started</h2>
         <ol>
