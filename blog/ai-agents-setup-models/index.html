@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A detailed guide to setting up AI agents in 2026: choosing the best open-source and paid models, three end-to-end agent setups (RAG support agent, multi-agent research crew, local offline agent), latest advancements, and production best practices.">
+  <meta name="author" content="Antony Britto C J">
+  <title>AI Agents Setup: Best Open-Source & Paid Models with 3 Detailed Scenarios | Antony Britto C J</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../post.css">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="../../index.html" class="nav__logo">AB<span class="nav__logo-accent">.</span></a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="../../index.html#about">About</a></li>
+        <li><a href="../../index.html#expertise">Expertise</a></li>
+        <li><a href="../../index.html#experience">Experience</a></li>
+        <li><a href="../../index.html#projects">Projects</a></li>
+        <li><a href="../../index.html#certifications">Certifications</a></li>
+        <li><a href="../index.html">Blog</a></li>
+        <li><a href="../../index.html#contact" class="nav__cta">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="blog-post">
+    <div class="container">
+      <article class="blog-content">
+        <div class="blog-header">
+          <h1 class="blog-title">AI Agents Setup: Best Open-Source &amp; Paid Models with 3 Detailed Scenarios</h1>
+          <div class="blog-meta">
+            <div class="blog-meta-item">📅 December 3, 2026</div>
+            <div class="blog-meta-item">⏱️ 40 min read</div>
+          </div>
+        </div>
+
+        <p class="blog-lead">A practical, end-to-end guide to building production AI agents in 2026. We compare the best open-source and paid models, then walk through three complete setups — a RAG customer-support agent, a multi-agent research crew, and a fully local offline agent — with code, architecture, evaluation, and the latest advancements and best practices.</p>
+
+        <nav class="reckoner-toc" id="reckoner-contents" aria-label="Table of contents">
+          <h2>Contents</h2>
+          <ol>
+            <li><a href="#section1">The 2026 Agent Stack at a Glance</a></li>
+            <li><a href="#section2">Choosing a Model: Open Source vs Paid</a></li>
+            <li><a href="#section3">Prerequisites &amp; Common Setup</a></li>
+            <li><a href="#section3b">Where to Configure: Paid (ChatGPT/Claude), Open Source (Ollama) &amp; OpenCode</a></li>
+            <li><a href="#custom-agent">Building a Custom Agent: LangGraph vs Agents SDK</a></li>
+            <li><a href="#section4">Scenario 1: RAG Customer-Support Agent</a></li>
+            <li><a href="#section5">Scenario 2: Multi-Agent Research Crew</a></li>
+            <li><a href="#section6">Scenario 3: Local Offline Agent (Open Source)</a></li>
+            <li><a href="#section7">Evaluation &amp; Observability</a></li>
+            <li><a href="#section8">Production Best Practices</a></li>
+            <li><a href="#recent-developments">Recent Developments (Late 2026)</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="section1">1. The 2026 Agent Stack at a Glance</h2>
+        <p>An AI agent is a model plus tools, memory, and a control loop that decides what to do next. In 2026 the stack has standardized around a few durable layers, with <strong>MCP</strong> (Model Context Protocol) for tools and <strong>A2A</strong> (Agent-to-Agent) for delegation.</p>
+
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Layer</th><th>What it does</th><th>Representative tools</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Model / Reasoning</td><td>Plans and generates actions</td><td>GPT-5.x, Claude Opus 4.x, Gemini 2.x, Llama 4, Qwen3, DeepSeek</td></tr>
+            <tr><td>Orchestration</td><td>Control loop, state, branching</td><td>LangGraph, OpenAI Agents SDK, CrewAI, AutoGen, n8n, OpenCode</td></tr>
+            <tr><td>Tools</td><td>Function calling, APIs, MCP servers</td><td>MCP, OpenAPI tools, custom functions</td></tr>
+            <tr><td>Coding agents</td><td>Repo-aware edit + terminal agents</td><td>OpenCode, Claude Code, Codex CLI, Aider</td></tr>
+            <tr><td>Memory</td><td>Short-term + long-term recall</td><td>Mem0, Zep, Redis, LangGraph checkpoints</td></tr>
+            <tr><td>Knowledge</td><td>Retrieval grounding</td><td>Qdrant, Weaviate, pgvector, Pinecone</td></tr>
+            <tr><td>Evaluation</td><td>Tracing, scoring, regression</td><td>LangSmith, Langfuse, Phoenix, Ragas</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cheat-callout"><strong>Workflow vs Agent:</strong> A workflow is a fixed path (A→B→C). An agent chooses its next step at runtime. Prefer workflows when correctness and cost must be bounded; reach for agents when the task is open-ended.</div>
+
+        <h2 id="section2">2. Choosing a Model: Open Source vs Paid</h2>
+        <p>Model choice is the single biggest lever on quality, latency, and cost. The right answer is almost always <em>a mix</em>: a cheap model for classification/routing, a strong model for reasoning, and a local model for privacy or offline work.</p>
+
+        <h3>Paid / Hosted Models</h3>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Model</th><th>Strength</th><th>Best for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>OpenAI GPT-5.x</td><td>Top-tier reasoning, tool use, structured output</td><td>Complex agents, coding, multi-step planning</td></tr>
+            <tr><td>Anthropic Claude Opus 4.x</td><td>Long context, careful reasoning, safety</td><td>Document-heavy agents, analysis, writing</td></tr>
+            <tr><td>Google Gemini 2.x</td><td>Multimodal, huge context, fast</td><td>Vision + text agents, large corpora</td></tr>
+            <tr><td>OpenAI GPT-5-mini / Claude Haiku</td><td>Cheap, fast</td><td>Routing, classification, extraction</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Open-Source / Self-Hosted Models</h3>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Model</th><th>Strength</th><th>Best for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Llama 4 (70B/405B)</td><td>Generalist, broad ecosystem</td><td>Self-hosted general agents</td></tr>
+            <tr><td>Qwen3 (32B/72B)</td><td>Strong reasoning, multilingual, MoE</td><td>Cost-sensitive reasoning, CJK</td></tr>
+            <tr><td>DeepSeek V3 / R1</td><td>Reasoning at low cost</td><td>Math/code agents, on-prem</td></tr>
+            <tr><td>Mistral Large / Mixtral</td><td>Efficient MoE, EU-hosted</td><td>Sovereign / GDPR workloads</td></tr>
+            <tr><td>Gemma 3 / Phi-4</td><td>Small, runs on a laptop</td><td>Edge, offline, privacy</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cheat-callout"><strong>Rule of thumb:</strong> Start with a paid frontier model to validate the agent, then route 70–80% of traffic to a small/local model once you have traces. Use embeddings like <code>text-embedding-3-large</code> (paid) or <code>nomic-embed-text</code> / <code>bge-m3</code> (local).</div>
+
+        <h3>Model Router Pattern</h3>
+        <pre><code>ROUTER = {
+    "classify":  "gpt-5-mini",          # cheap, high volume
+    "reason":    "claude-opus-4",       # hard planning
+    "code":      "gpt-5",
+    "local":     "qwen3:32b",           # offline / private
+}
+
+def pick(task_kind: str, budget_left: float) -> str:
+    if budget_left &lt; 0.01:
+        return ROUTER["local"]
+    return ROUTER.get(task_kind, ROUTER["reason"])</code></pre>
+
+        <h2 id="section3">3. Prerequisites &amp; Common Setup</h2>
+        <p>All three scenarios share the same base: Python 3.11+, an LLM client, and a vector store. Install the core libraries once.</p>
+
+        <pre><code># core
+pip install "openai-agents" langgraph langchain langchain-openai \
+            qdrant-client pydantic python-dotenv
+
+# local / open-source option
+pip install ollama langchain-community
+
+# tracing
+pip install langfuse</code></pre>
+
+        <pre><code># .env
+OPENAI_API_KEY=sk-...
+ANTHROPIC_API_KEY=sk-ant-...
+LANGFUSE_PUBLIC_KEY=pk-...
+LANGFUSE_SECRET_KEY=sk-...
+QDRANT_URL=http://localhost:6333</code></pre>
+
+        <div class="cheat-callout"><strong>Tip:</strong> Keep provider keys in a secrets manager (or at minimum a <code>.env</code> that is git-ignored). Never hard-code keys in notebooks or source.</div>
+
+        <h2 id="section3b">4. Where to Configure the Agent: Paid (ChatGPT / Claude), Open Source (Ollama) &amp; OpenCode</h2>
+        <p>A common point of confusion: <em>where does the agent code actually live, and where do you configure the model and tools?</em> The answer differs sharply between a paid hosted model (ChatGPT/OpenAI, Claude/Anthropic) and a self-hosted open-source runtime (Ollama). In both cases the <strong>agent code lives in your repo</strong> — the model is just a configurable backend you point at.</p>
+
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Concern</th><th>Paid — ChatGPT / Claude</th><th>Open source — Ollama</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Where the model runs</td><td>Provider cloud (OpenAI / Anthropic)</td><td>Your machine / server (localhost:11434)</td></tr>
+            <tr><td>Where you configure it</td><td><code>.env</code> key + model name in <code>config.py</code></td><td><code>config.py</code> base_url + model tag; <code>ollama pull</code></td></tr>
+            <tr><td>What you pay for</td><td>Per-token API billing</td><td>Electricity + hardware (free per call)</td></tr>
+            <tr><td>Tool calling</td><td>Native function calling in the API</td><td>Supported via Ollama's <code>/api/chat</code> tools field</td></tr>
+            <tr><td>Code changes to switch</td><td colspan="2">Only <code>config.py</code> / <code>.env</code> — agent + tools stay identical</td></tr>
+            <tr><td>Privacy</td><td>Data leaves your network</td><td>Data never leaves the box</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cheat-callout"><strong>Key idea:</strong> The agent (tools, instructions, control loop) is the same code in both cases. You only swap the <em>model client</em> in <code>config.py</code>. That is why you write the agent once and configure the backend per environment.</div>
+
+        <h3>Paid configuration — ChatGPT (OpenAI) &amp; Claude (Anthropic)</h3>
+        <p>Configuration is a key plus a model name. The agent code imports the provider's SDK and reads both from <code>config.py</code>.</p>
+        <pre><code># config.py  (paid)
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
+PROVIDER   = os.getenv("PROVIDER", "openai")     # "openai" or "anthropic"
+OPENAI_MODEL    = os.getenv("OPENAI_MODEL", "gpt-5-mini")
+ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-opus-4")
+OPENAI_API_KEY    = os.getenv("OPENAI_API_KEY")     # sk-...
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY") # sk-ant-...</code></pre>
+        <pre><code># .env  (paid — never commit)
+PROVIDER=openai
+OPENAI_API_KEY=sk-...
+ANTHROPIC_API_KEY=sk-ant-...</code></pre>
+        <p>The agent reads the provider and model from config, so switching ChatGPT ↔ Claude is a one-line env change — no code edits:</p>
+        <pre><code># agent.py  (paid, provider-agnostic)
+from config import PROVIDER, OPENAI_MODEL, ANTHROPIC_MODEL
+from agents import Agent
+
+def build_agent():
+    model = OPENAI_MODEL if PROVIDER == "openai" else ANTHROPIC_MODEL
+    return Agent(name="Support", instructions="...", tools=[...], model=model)</code></pre>
+
+        <h3>Open-source configuration — Ollama</h3>
+        <p>No API key. You pull a model, serve it locally, and point the agent at <code>localhost:11434</code>. Tool calling works through Ollama's OpenAI-compatible endpoint.</p>
+        <pre><code># config.py  (open source)
+import os
+OLLAMA_URL  = os.getenv("OLLAMA_URL", "http://localhost:11434")
+LLM_MODEL   = os.getenv("LLM_MODEL", "qwen3:32b")   # or llama4, mistral
+EMBED_MODEL = os.getenv("EMBED_MODEL", "nomic-embed-text")</code></pre>
+        <pre><code># .env  (open source — no keys)
+OLLAMA_URL=http://localhost:11434
+LLM_MODEL=qwen3:32b</code></pre>
+        <pre><code># one-time model setup
+ollama pull qwen3:32b
+ollama serve     # exposes http://localhost:11434
+
+# agent.py  (open source) — same Agent, local model
+from config import OLLAMA_URL, LLM_MODEL
+from openai import OpenAI   # Ollama is OpenAI-API compatible
+
+client = OpenAI(base_url=OLLAMA_URL + "/v1", api_key="ollama")
+# tools + instructions are identical to the paid version</code></pre>
+
+        <h3>Tool configuration is identical in both</h3>
+        <p>Whether the brain is ChatGPT, Claude, or Ollama, your tools are plain Python functions with docstrings and type hints. The provider only changes <em>which model</em> decides to call them — not how the tools are written or registered.</p>
+        <pre><code># tools.py  (works with paid AND Ollama)
+from agents import function_tool
+
+@function_tool
+def search_kb(query: str) -> str:
+    """Search the knowledge base."""
+    ...
+
+@function_tool
+def lookup_order(order_id: str) -> str:
+    """Look up order status."""
+    ...</code></pre>
+
+        <div class="cheat-callout"><strong>Rule:</strong> Keep provider selection in <code>config.py</code>/<code>.env</code> and tools in <code>tools.py</code>. Then "run on ChatGPT", "run on Claude", and "run on Ollama offline" are the same agent with a different <code>PROVIDER</code>/<code>OLLAMA_URL</code> value.</div>
+
+        <h3>OpenCode — a ready-made open-source coding agent</h3>
+        <p>You do not always have to build the loop yourself. <strong>OpenCode</strong> is an open-source, terminal-based coding agent (a self-hosted alternative to Claude Code / Codex CLI) that is <em>provider-agnostic</em>: you configure the model and tools once in a config file, and it works with paid <strong>ChatGPT/Claude</strong> keys or a local <strong>Ollama</strong> model. It is the fastest way to get a repo-aware agent without writing <code>agent.py</code>.</p>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Concern</th><th>OpenCode configuration</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Config file</td><td><code>opencode.json</code> in the repo root (or <code>~/.config/opencode</code>)</td></tr>
+            <tr><td>Paid model</td><td>Set <code>OPENAI_API_KEY</code> / <code>ANTHROPIC_API_KEY</code> and pick the model in config</td></tr>
+            <tr><td>Open-source model</td><td>Point the provider at Ollama (<code>localhost:11434</code>), e.g. <code>qwen3:32b</code></td></tr>
+            <tr><td>Tools</td><td>Built-in file/shell tools + MCP servers you register in config</td></tr>
+            <tr><td>Where code lives</td><td>Your repo — OpenCode reads/edits files in place</td></tr>
+          </tbody>
+        </table>
+        <pre><code>// opencode.json (example)
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openai/gpt-5-mini",        // or "ollama/qwen3:32b"
+  "provider": {
+    "ollama": { "baseURL": "http://localhost:11434" }
+  },
+  "mcp": {                             // register tools/servers
+    "kb": { "command": "python", "args": ["mcp_kb.py"] }
+  }
+        }</code></pre>
+
+        <h4>How Ollama, qwen3:32b and OpenCode connect</h4>
+        <p>These three are often confused because they sit at <strong>different layers</strong> and are frequently used together. Think of it as three separate roles that plug into each other:</p>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Component</th><th>Layer</th><th>Role</th><th>Analogy</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Ollama</strong></td><td>Runtime / server</td><td>Runs models locally and exposes an OpenAI-compatible API at <code>localhost:11434</code></td><td>The <em>engine</em> that serves the model</td></tr>
+            <tr><td><strong>qwen3:32b</strong></td><td>Model</td><td>The specific LLM weights Ollama loads and serves (a <code>model:tag</code>)</td><td>The <em>fuel</em> the engine burns</td></tr>
+            <tr><td><strong>OpenCode</strong></td><td>Agent / client</td><td>The coding agent that sends prompts to a model and edits your repo</td><td>The <em>driver</em> that uses the engine</td></tr>
+          </tbody>
+        </table>
+        <p>The connection chain is: <strong>OpenCode → (HTTP) → Ollama → qwen3:32b</strong>.</p>
+        <ol>
+          <li><strong>Ollama</strong> is the local server. You start it once with <code>ollama serve</code>; it listens on <code>http://localhost:11434</code>.</li>
+          <li><strong>qwen3:32b</strong> is the model you pulled into Ollama with <code>ollama pull qwen3:32b</code>. Ollama loads it into memory and serves it. One Ollama server can host many models; <code>qwen3:32b</code> is just the one you selected.</li>
+          <li><strong>OpenCode</strong> is the agent. In <code>opencode.json</code> you point its Ollama provider at <code>http://localhost:11434</code> and set <code>"model": "ollama/qwen3:32b"</code>. OpenCode then sends each reasoning step to Ollama, which runs qwen3:32b and returns the result.</li>
+        </ol>
+        <pre><code># The full chain, command by command
+ollama serve                          # 1. start the Ollama server (layer: runtime)
+ollama pull qwen3:32b                 # 2. fetch the model into Ollama (layer: model)
+# 3. opencode.json -> model "ollama/qwen3:32b", provider baseURL localhost:11434
+opencode                              # 4. run the agent (layer: client) — talks to Ollama</code></pre>
+        <div class="cheat-callout"><strong>In one sentence:</strong> Ollama is the <em>server</em>, <code>qwen3:32b</code> is the <em>model</em> that server runs, and OpenCode is the <em>agent</em> that talks to that server over <code>localhost:11434</code>. Swap <code>ollama/qwen3:32b</code> for <code>openai/gpt-5-mini</code> in <code>opencode.json</code> and the exact same OpenCode agent runs on paid ChatGPT instead — Ollama simply is not involved in that case.</div>
+
+        <div class="cheat-callout"><strong>When to use OpenCode vs a custom agent:</strong> reach for OpenCode when the task is "edit this repo / run commands" and you want batteries included; build a custom LangGraph/Agents-SDK agent when you need bespoke tools, memory, and evaluation like the scenarios below.</div>
+
+        <h2 id="custom-agent">5. Building a Custom Agent: LangGraph vs Agents SDK</h2>
+        <p>OpenCode is a finished product; a <strong>custom agent</strong> is a codebase you own. You write the control loop, register your own tools, and plug in memory and evaluation. Two libraries dominate, and they trade control for speed:</p>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Dimension</th><th>LangGraph</th><th>OpenAI Agents SDK</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Model of computation</td><td>Explicit state graph (nodes + edges)</td><td>Agent + Runner loop (conversational)</td></tr>
+            <tr><td>Control</td><td>Maximum — you define every transition</td><td>High — tools + handoffs, less graph wiring</td></tr>
+            <tr><td>State</td><td>Typed <code>State</code> + checkpointers</td><td>Session/context objects</td></tr>
+            <tr><td>Best for</td><td>Branching, loops, human-in-the-loop</td><td>Tool-using assistants, quick builds</td></tr>
+            <tr><td>Learning curve</td><td>Steeper</td><td>Gentler</td></tr>
+            <tr><td>Provider</td><td>Any (OpenAI, Anthropic, Ollama…)</td><td>OpenAI-native, works with others via adapters</td></tr>
+          </tbody>
+        </table>
+
+        <h3>The four things every custom agent needs</h3>
+        <ol>
+          <li><strong>Tools</strong> — typed Python functions with docstrings the model reads to decide when to call them.</li>
+          <li><strong>State / memory</strong> — a schema (LangGraph <code>State</code> or SDK context) plus a checkpointer or store so runs survive restarts.</li>
+          <li><strong>Control loop</strong> — the graph edges (LangGraph) or the <code>Runner</code> (SDK) that decides "call a tool" vs "answer".</li>
+          <li><strong>Evaluation</strong> — a golden dataset + scorer (Ragas/LangSmith) wired in from day one.</li>
+        </ol>
+
+        <h3>LangGraph — explicit graph</h3>
+        <p>You declare a <code>State</code> and wire nodes with edges. This is the right choice when the flow branches, loops, or pauses for approval.</p>
+        <pre><code>from langgraph.graph import StateGraph, END
+from typing import TypedDict, Annotated
+import operator
+
+class State(TypedDict):                 # 1. state schema
+    messages: Annotated[list, operator.add]
+    user_id: str
+
+def agent_node(s):                      # 2. a node = a step
+    reply = llm.invoke(s["messages"])   #    (call model / tools here)
+    return {"messages": [reply]}
+
+def should_continue(s):                 # 3. conditional edge
+    last = s["messages"][-1]
+    return "tools" if getattr(last, "tool_calls", None) else END
+
+g = StateGraph(State)
+g.add_node("agent", agent_node)
+g.add_node("tools", tool_node)          # executes tool calls
+g.set_entry_point("agent")
+g.add_conditional_edges("agent", should_continue,
+                        {"tools": "tools", END: END})
+g.add_edge("tools", "agent")            # loop back
+app = g.compile(checkpointer=MemorySaver())   # 4. memory
+
+app.invoke({"messages": [...], "user_id": "u_1"},
+           config={"configurable": {"thread_id": "u_1"}})</code></pre>
+
+        <h3>Agents SDK — fast path</h3>
+        <p>You define an <code>Agent</code> with instructions and tools; the <code>Runner</code> handles the loop. Best when you want a capable tool-using assistant without drawing a graph.</p>
+        <pre><code>from agents import Agent, Runner, function_tool
+
+@function_tool                            # 1. tool
+def search_kb(query: str) -> str:
+    """Search the knowledge base."""
+    ...
+
+agent = Agent(                            # 2. agent = instructions + tools
+    name="Support",
+    instructions="Ground answers in search_kb; escalate if unsure.",
+    tools=[search_kb],
+    model="gpt-5-mini",                   # or an Ollama-backed model
+)
+
+result = Runner.run_sync(agent, "Where is order 4471?")   # 3. loop
+print(result.final_output)</code></pre>
+
+        <div class="cheat-callout"><strong>How to choose:</strong> start with the <strong>Agents SDK</strong> to validate the idea in an afternoon; graduate to <strong>LangGraph</strong> the moment you need real branching, durable checkpointed state, or human-in-the-loop interrupts. Both accept the same tools, so the switch is mostly re-wiring the loop, not rewriting tools. The scenarios below use both so you can see each in context.</div>
+
+        <h2 id="section4">6. Scenario 1: RAG Customer-Support Agent</h2>
+        <p><strong>Goal:</strong> Answer customer questions grounded in a knowledge base, escalate to a human when confidence is low, and remember the conversation. This is the most common production agent.</p>
+
+        <h3>Step 1 — Decide where the code lives</h3>
+        <p>Before writing a line, lay out the project so ingestion, the agent, and the API never get tangled. A layout that scales from laptop to container:</p>
+        <pre><code>support-agent/
+├── .env                  # secrets (git-ignored)
+├── config.py             # all tunable settings in one place
+├── ingest.py             # one-off: load + chunk + embed into Qdrant
+├── tools.py              # @function_tool definitions (search_kb, orders, tickets)
+├── agent.py              # builds the Agent and exposes run()
+├── main.py               # FastAPI entrypoint (/chat, /health)
+├── evals/
+│   ├── golden.jsonl      # 100 labelled Q/A pairs
+│   └── run_eval.py       # Ragas scoring
+└── requirements.txt</code></pre>
+        <div class="cheat-callout"><strong>Why split like this:</strong> <code>ingest.py</code> runs rarely and is expensive; <code>agent.py</code> runs on every request and must be fast. Separating them means you can re-embed the corpus without redeploying the agent, and test tools in isolation.</div>
+
+        <h3>Step 2 — Tools this agent needs</h3>
+        <p>Tools are typed Python functions the model may call. Each needs a clear docstring (the model reads it to decide when to call), typed inputs, and a string return.</p>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Tool</th><th>Purpose</th><th>Input → Output</th><th>Config / notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>search_kb</code></td><td>Grounded answers from docs</td><td>query:str → str</td><td>Qdrant URL + embedding model from env</td></tr>
+            <tr><td><code>lookup_order</code></td><td>Order status</td><td>order_id:str → str</td><td>Wrap your orders API; add timeout + retry</td></tr>
+            <tr><td><code>create_ticket</code></td><td>Human handoff</td><td>summary:str → str</td><td>Write to Zendesk/Jira; mark PII-free</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Step 3 — Configuration (single source of truth)</h3>
+        <p>Put every tunable in <code>config.py</code> so dev, staging, and prod differ only by env, not code.</p>
+        <pre><code># config.py
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
+QDRANT_URL      = os.getenv("QDRANT_URL", "http://localhost:6333")
+EMBED_MODEL     = os.getenv("EMBED_MODEL", "text-embedding-3-large")
+AGENT_MODEL     = os.getenv("AGENT_MODEL", "gpt-5-mini")
+CHUNK_SIZE      = int(os.getenv("CHUNK_SIZE", "1000"))
+CHUNK_OVERLAP   = int(os.getenv("CHUNK_OVERLAP", "200"))
+TOP_K           = int(os.getenv("TOP_K", "4"))
+MAX_STEPS       = int(os.getenv("MAX_STEPS", "8"))</code></pre>
+        <pre><code># .env (never commit)
+OPENAI_API_KEY=sk-...
+QDRANT_URL=http://localhost:6333
+AGENT_MODEL=gpt-5-mini
+MEM0_COLLECTION=mem0</code></pre>
+        <p>Start Qdrant and verify it is reachable before ingesting:</p>
+        <pre><code>docker run -d --name qdrant -p 6333:6333 -p 6334:6334 \
+  -v qdrant_data:/qdrant/storage qdrant/qdrant
+curl -s http://localhost:6333/collections   # expect {"result":{...}}</code></pre>
+
+        <h3>Step 4 — How to think about the coding</h3>
+        <p>Build in layers, cheapest to verify first: <strong>(1)</strong> get retrieval returning good chunks (print them, read them), <strong>(2)</strong> wrap each tool and unit-test it without the LLM, <strong>(3)</strong> only then wire the model. Never debug retrieval and reasoning at the same time — you will not know which layer failed. Keep tools idempotent and side-effect-free where possible so re-runs during testing are safe.</p>
+
+        <h3>Step 5 — Ingestion (run once)</h3>
+        <pre><code>from langchain_community.document_loaders import WebBaseLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_openai import OpenAIEmbeddings
+from qdrant_client import QdrantClient
+from qdrant_client.models import VectorParams, Distance
+
+docs = WebBaseLoader("https://docs.company.com").load()
+splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+chunks = splitter.split_documents(docs)
+
+emb = OpenAIEmbeddings(model="text-embedding-3-large")
+client = QdrantClient(url="http://localhost:6333")
+client.recreate_collection("kb", vectors_config=VectorParams(size=3072, distance=Distance.COSINE))
+
+client.upsert("kb", points=[
+    {"id": i, "vector": emb.embed_query(c.page_content), "payload": {"text": c.page_content}}
+    for i, c in enumerate(chunks)
+])</code></pre>
+
+        <h3>Step 6 — The Agent (tools.py + agent.py)</h3>
+        <p>Tools live in <code>tools.py</code>; the agent in <code>agent.py</code> imports them. The <code>instructions</code> string is the real config — it tells the model <em>when</em> to use each tool and when to escalate.</p>
+        <pre><code>from agents import Agent, Runner, function_tool
+from openai import OpenAI
+from qdrant_client import QdrantClient
+
+client = QdrantClient(url="http://localhost:6333")
+emb = OpenAIEmbeddings(model="text-embedding-3-large")
+
+@function_tool
+def search_kb(query: str) -> str:
+    """Search the knowledge base for an answer."""
+    hits = client.search("kb", query_vector=emb.embed_query(query), limit=4)
+    return "\n\n".join(h.payload["text"] for h in hits)
+
+@function_tool
+def lookup_order(order_id: str) -> str:
+    """Look up order status by ID."""
+    return f"Order {order_id}: shipped, ETA 2 days"
+
+@function_tool
+def create_ticket(summary: str) -> str:
+    """Create a support ticket for a human agent."""
+    return f"Ticket created: {summary[:60]}"
+
+agent = Agent(
+    name="Support Agent",
+    instructions=(
+        "You are a support agent. Always ground answers in search_kb. "
+        "If confidence is low or the user is upset, call create_ticket "
+        "and tell them a human will follow up."
+    ),
+    tools=[search_kb, lookup_order, create_ticket],
+    model="gpt-5-mini",
+)
+
+result = Runner.run_sync(agent, "Where is my order #4471?")
+print(result.final_output)</code></pre>
+
+        <h3>Step 7 — Memory configuration</h3>
+        <p>Two memories with different jobs. <strong>Short-term</strong> (this conversation) is handled by the runtime's session/checkpoint store — configure a Redis or LangGraph checkpointer so restarts don't lose context. <strong>Long-term</strong> (facts about the user) lives in Mem0, which extracts and dedupes facts automatically.</p>
+        <pre><code># Short-term memory via LangGraph checkpointing (or Redis)
+# Long-term facts via Mem0
+from mem0 import Memory
+mem = Memory.from_config({
+    "vector_store": {"provider": "qdrant", "config": {"collection_name": "mem0"}},
+    "embedder": {"provider": "openai", "config": {"model": "text-embedding-3-small"}},
+})
+mem.add("Customer prefers email over SMS", user_id="u_123")
+context = mem.get_all(user_id="u_123")   # inject into system prompt</code></pre>
+
+        <h3>Step 8 — Serve and smoke-test</h3>
+        <p>Expose the agent over HTTP in <code>main.py</code> and verify end-to-end before writing evals.</p>
+        <pre><code># main.py
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+from agent import agent
+from agents import Runner
+
+app = FastAPI()
+
+class In(BaseModel):
+    message: str = Field(max_length=4000)
+    user_id: str
+
+@app.post("/chat")
+async def chat(body: In):
+    res = Runner.run_sync(agent, body.message)
+    return {"response": res.final_output}
+
+# run: uvicorn main:app --reload
+# test: curl -X POST localhost:8000/chat -H 'Content-Type: application/json' \
+#        -d '{"message":"Where is order 4471?","user_id":"u_123"}'</code></pre>
+
+        <div class="cheat-callout"><strong>Evaluation gate:</strong> Before shipping, run Ragas (faithfulness, answer relevance) over a 100-question golden set. Target faithfulness &gt; 0.9 and escalation rate &lt; 15%.</div>
+
+        <h2 id="section5">7. Scenario 2: Multi-Agent Research Crew</h2>
+        <p><strong>Goal:</strong> Produce a cited research report on a topic by splitting work across a researcher, writer, and critic. This showcases delegation and specialization.</p>
+
+        <h3>Step 1 — Project layout</h3>
+        <pre><code>research-crew/
+├── .env
+├── config.py             # model per role, step caps, search API keys
+├── tools.py              # search_tool (web) + vector search
+├── agents.py             # researcher / writer / critic definitions
+├── crew.py               # wires tasks + Crew, exposes run(topic)
+├── main.py               # CLI or FastAPI wrapper
+└── evals/                # rubric + sample outputs</code></pre>
+        <div class="cheat-callout"><strong>Think in roles, not prompts:</strong> each agent gets a <em>role</em>, <em>goal</em>, and <em>backstory</em>. The backstory is configuration — it biases tone and depth. Keep one file per concern so you can swap the writer's model without touching the researcher.</div>
+
+        <h3>Step 2 — Tools per role</h3>
+        <p>Only the researcher needs tools; the writer and critic work from context passed by the framework. This keeps the crew cheap and predictable.</p>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Agent</th><th>Tools</th><th>Input → Output</th><th>Configuration</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Researcher</td><td><code>search_tool</code></td><td>query:str → list[str]</td><td>Tavily/SerpAPI key in env; max 5 results</td></tr>
+            <tr><td>Writer</td><td>none</td><td>context → markdown</td><td>model = frontier (quality matters)</td></tr>
+            <tr><td>Critic</td><td>none</td><td>draft → score + notes</td><td>model = frontier; rubric in goal</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Step 3 — Configuration</h3>
+        <p>Assign models per role here is the key cost lever: cheap model for research, frontier for writing and critique, and a hard cap on iterations.</p>
+        <pre><code># config.py
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
+RESEARCH_MODEL = os.getenv("RESEARCH_MODEL", "gpt-5-mini")   # cheap, high volume
+WRITE_MODEL    = os.getenv("WRITE_MODEL", "gpt-5")            # quality
+CRITIC_MODEL   = os.getenv("CRITIC_MODEL", "claude-opus-4")  # sharp review
+MAX_STEPS      = int(os.getenv("MAX_STEPS", "6"))            # runaway guard
+SEARCH_API_KEY = os.getenv("TAVILY_API_KEY")</code></pre>
+        <pre><code># .env
+OPENAI_API_KEY=sk-...
+ANTHROPIC_API_KEY=sk-ant-...
+TAVILY_API_KEY=tvly-...</code></pre>
+
+        <h3>Step 4 — How to think about the coding</h3>
+        <p>Model the workflow as a <strong>graph of responsibilities</strong>, not one giant prompt. Each task declares <code>expected_output</code> — that contract is what the next agent consumes, so make it explicit (e.g. "findings + URLs", not "research"). Use <code>context=[...]</code> to pass prior task output forward. Always set a step cap: multi-agent loops can otherwise spiral and burn budget.</p>
+
+        <h3>Step 5 — CrewAI implementation (agents.py + crew.py)</h3>
+        <pre><code>from crewai import Agent, Task, Crew, Process
+from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(model="gpt-5")
+
+researcher = Agent(
+    role="Research Analyst",
+    goal="Find and synthesize current information on {topic}",
+    backstory="Expert at locating credible sources and extracting facts.",
+    tools=[search_tool], llm=llm, verbose=True,
+)
+writer = Agent(
+    role="Technical Writer",
+    goal="Write a clear, cited report on {topic}",
+    backstory="Turns research into structured, readable prose.",
+    llm=llm, verbose=True,
+)
+critic = Agent(
+    role="Editor",
+    goal="Review the report for accuracy, gaps, and clarity",
+    backstory="Meticulous editor who flags unsupported claims.",
+    llm=llm, verbose=True,
+)
+
+research = Task(description="Research {topic} thoroughly with sources.",
+                agent=researcher, expected_output="Bulleted findings + URLs")
+write = Task(description="Write the report from the research.",
+             agent=writer, expected_output="Markdown report",
+             context=[research])
+review = Task(description="Critique and finalize.",
+              agent=critic, expected_output="Polished final report",
+              context=[write])
+
+crew = Crew(agents=[researcher, writer, critic],
+            tasks=[research, write, review],
+            process=Process.sequential, verbose=2)
+
+print(crew.kickoff(inputs={"topic": "State of AI agents in 2026"}))</code></pre>
+
+        <h3>Step 6 — Alternative: LangGraph supervisor (full control)</h3>
+        <p>Reach for LangGraph when you need explicit state, checkpointing, and conditional routing instead of CrewAI's opinionated flow. The <code>State</code> TypedDict is your schema; each node is a pure-ish function returning a partial state update.</p>
+        <pre><code>from langgraph.graph import StateGraph, END
+from typing import TypedDict, Annotated
+import operator
+
+class State(TypedDict):
+    topic: str
+    findings: Annotated[list, operator.add]
+    draft: str
+    score: float
+
+def supervisor(s): return {"next": "researcher"}
+def researcher(s): return {"findings": [f"facts about {s['topic']}"]}
+def writer(s): return {"draft": "# Report\n..." + str(s["findings"])}
+def critic(s):
+    score = 0.9
+    return {"score": score, "next": END if score &gt;= 0.8 else "writer"}
+
+g = StateGraph(State)
+for n, fn in [("supervisor", supervisor), ("researcher", researcher),
+              ("writer", writer), ("critic", critic)]:
+    g.add_node(n, fn)
+g.set_entry_point("supervisor")
+g.add_edge("supervisor", "researcher")
+g.add_edge("researcher", "writer")
+g.add_edge("writer", "critic")
+g.add_conditional_edges("critic", lambda s: s["next"],
+                        {END: END, "writer": "writer"})
+app = g.compile()
+print(app.invoke({"topic": "AI agents", "findings": [], "draft": "", "score": 0}))</code></pre>
+
+        <div class="cheat-callout"><strong>Cost control:</strong> Give the researcher a cheap model (gpt-5-mini) and reserve the frontier model for the writer/critic. Cap total steps (e.g. 6) to avoid runaway loops.</div>
+
+        <h3>Step 7 — Run it</h3>
+        <p>Wrap the crew in a function and call it from a CLI or endpoint. The <code>inputs</code> dict is the only thing that varies per run.</p>
+        <pre><code># crew.py
+def run(topic: str) -> str:
+    return crew.kickoff(inputs={"topic": topic})
+
+# CLI:  python -c "from crew import run; print(run('AI agents 2026'))"
+# API:  @app.post("/research") -> run(body.topic)</code></pre>
+
+        <h2 id="section6">8. Scenario 3: Local Offline Agent (Open Source)</h2>
+        <p><strong>Goal:</strong> A fully offline agent for privacy-sensitive or air-gapped environments — private documents, no cloud calls, runs on a workstation with an NPU/GPU.</p>
+
+        <h3>Step 1 — Project layout</h3>
+        <pre><code>local-agent/
+├── .env                  # only local URLs, no cloud keys
+├── config.py             # model names, chunk sizes, paths
+├── ingest.py             # load PDFs → embed → Chroma (one-off)
+├── agent.py              # builds the local RAG agent
+├── main.py               # CLI: python main.py "question"
+└── data/                 # handbook.pdf etc. (git-ignored)</code></pre>
+        <div class="cheat-callout"><strong>Offline mindset:</strong> every dependency must resolve to <code>localhost</code> or disk. No <code>api.openai.com</code>, no cloud embeddings. Pin model names in config so the whole stack is reproducible on an air-gapped box.</div>
+
+        <h3>Step 2 — Tools &amp; components</h3>
+        <p>This agent is retrieval-only (no external side-effect tools), which is ideal for sensitive data. The "tools" are the local model, the embedder, and the vector store.</p>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Component</th><th>Role</th><th>Configuration</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ollama <code>qwen3:32b</code></td><td>Reasoning LLM</td><td>base_url=localhost:11434, temp 0.1</td></tr>
+            <tr><td><code>nomic-embed-text</code></td><td>Embeddings</td><td>same Ollama host; 768-dim</td></tr>
+            <tr><td>Chroma</td><td>Vector store</td><td>persistent dir <code>./chroma</code></td></tr>
+            <tr><td>PyPDFLoader</td><td>Document load</td><td>path from config</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Step 3 — Configuration &amp; model serving</h3>
+        <p>Serve the models once, then point everything at localhost. Sizing is the main decision: pick a model that fits your RAM/VRAM.</p>
+        <pre><code># config.py
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
+OLLAMA_URL   = os.getenv("OLLAMA_URL", "http://localhost:11434")
+LLM_MODEL    = os.getenv("LLM_MODEL", "qwen3:32b")
+EMBED_MODEL  = os.getenv("EMBED_MODEL", "nomic-embed-text")
+CHUNK_SIZE   = int(os.getenv("CHUNK_SIZE", "800"))
+CHUNK_OVERLAP= int(os.getenv("CHUNK_OVERLAP", "150"))
+TOP_K        = int(os.getenv("TOP_K", "4"))
+DATA_FILE    = os.getenv("DATA_FILE", "data/handbook.pdf")</code></pre>
+        <pre><code># 1. Serve local models (one-time pull)
+ollama pull qwen3:32b
+ollama pull nomic-embed-text
+ollama serve            # if not already running
+
+# 2. Verify
+curl -s http://localhost:11434/api/tags   # lists pulled models</code></pre>
+
+        <h3>Step 4 — How to think about the coding</h3>
+        <p>Treat the LLM as a pure function of (context, question): build the context first, print it, confirm it contains the answer, <em>then</em> call the model. This isolates retrieval bugs from generation bugs. Because there are no external tools, the loop is simple and deterministic — the hard part is chunking and embedding quality, so tune <code>CHUNK_SIZE</code>/<code>TOP_K</code> before touching the prompt.</p>
+
+        <h3>Step 5 — Ingest and build the local agent</h3>
+        <pre><code>from langchain_community.vectorstores import Chroma
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+docs = PyPDFLoader("handbook.pdf").load()
+chunks = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=150).split_documents(docs)
+store = Chroma.from_documents(chunks, emb, collection_name="handbook")
+
+retriever = store.as_retriever(search_kwargs={"k": 4})
+
+def answer(question: str) -> str:
+    ctx = "\n\n".join(d.page_content for d in retriever.invoke(question))
+    prompt = f"Use only this context to answer.\n\nContext:\n{ctx}\n\nQ: {question}\nA:"
+    return llm.invoke(prompt)
+
+print(answer("What is the expense reimbursement policy?"))</code></pre>
+
+        <div class="cheat-callout"><strong>Hardware:</strong> 32B models need ~24–48GB RAM/VRAM (quantized). 7–8B models (Gemma 3, Phi-4, Llama 4 Scout) run on 16GB laptops and modern NPUs (Snapdragon X Elite, Apple M-series, Intel Core Ultra).</div>
+
+        <h3>Step 6 — Run offline</h3>
+        <p>Invoke from a CLI so no network is required at runtime. Everything resolves to localhost and disk.</p>
+        <pre><code># main.py
+from agent import answer
+import sys
+print(answer(sys.argv[1]))
+
+# python main.py "What is the expense reimbursement policy?"</code></pre>
+
+        <h2 id="section7">9. Evaluation &amp; Observability</h2>
+        <p>You cannot improve what you do not measure. Trace every run and score against a golden dataset.</p>
+
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Category</th><th>Metrics</th><th>Tools</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Quality</td><td>Faithfulness, relevance, hallucination rate</td><td>Ragas, LangSmith, Phoenix</td></tr>
+            <tr><td>Retrieval</td><td>Precision@K, Recall@K, NDCG</td><td>Ragas, custom</td></tr>
+            <tr><td>Agent</td><td>Task success, steps to completion, tool accuracy</td><td>LangSmith, Langfuse</td></tr>
+            <tr><td>Latency</td><td>P50/P95/P99 per step</td><td>Langfuse, Datadog</td></tr>
+            <tr><td>Cost</td><td>Tokens &amp; $ per 1k tasks</td><td>LangSmith, custom</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Langfuse tracing (open source)</h3>
+        <p>Langfuse is a self-hostable observability layer for LLM apps. You wrap each model or agent step in a <em>generation</em> span that records the inputs, outputs, token usage, latency, and metadata, so you can see exactly what the agent did on every run — which tool it called, what the prompt was, and where time or tokens went. Use it to debug a bad answer, compare model versions, and catch cost/latency regressions before users notice.</p>
+        <pre><code>from langfuse import Langfuse
+lf = Langfuse(public_key="pk-...", secret_key="sk-...", host="http://localhost:3000")
+
+# Wrap any agent run
+gen = lf.generation(name="agent-step", model="gpt-5-mini",
+                    input={"q": "..."}, output={"a": "..."},
+                    usage={"input": 120, "output": 80})
+gen.end()</code></pre>
+
+        <h3>Ragas evaluation</h3>
+        <p>Ragas is an evaluation framework that scores RAG pipelines against a labelled dataset. Instead of eyeballing answers, you measure <em>faithfulness</em> (is the answer grounded in the retrieved context, or hallucinated?) and <em>answer relevancy</em> (does it actually address the question?), plus retrieval metrics like precision/recall. Run it in CI over a golden set to get a hard quality number that gates prompt and model changes.</p>
+        <pre><code>from ragas import evaluate
+from ragas.metrics import faithfulness, answer_relevancy
+from datasets import Dataset
+
+data = Dataset.from_dict({"question": [...], "answer": [...], "contexts": [...]})
+results = evaluate(data, metrics=[faithfulness, answer_relevancy])
+print(results)</code></pre>
+
+        <h2 id="section8">10. Production Best Practices</h2>
+        <p>These are the habits that separate a demo from a system you can trust at 3 a.m. Each one closes a specific failure mode — a bad input, a runaway loop, a leaked key, a silent regression — before it reaches a user.</p>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Practice</th><th>What it means</th><th>How to implement</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Guardrails in</td><td>Validate and sanitize everything the user sends before the model ever sees it, so malformed or malicious input is rejected at the door.</td><td>Pydantic schemas, length caps, PII redaction (Presidio), prompt-injection screening</td></tr>
+            <tr><td>Guardrails out</td><td>Check the model's answer before it reaches the user — a fluent but wrong or unsafe response is still a failure.</td><td>JSON-schema validation, moderation API, regex/format checks, groundedness check against retrieved context</td></tr>
+            <tr><td>Bounded loops</td><td>Cap how long an agent can run so a confused model cannot spiral into an infinite tool-calling loop that burns tokens and latency.</td><td>Max-step counter, <code>asyncio.wait_for</code> timeout (~30s), per-run token budget</td></tr>
+            <tr><td>Cost control</td><td>Spend tokens deliberately: cheap models for easy work, frontier models only when reasoning demands it, with hard daily limits.</td><td>Model routing, token budgets per session/day, caching frequent queries, batching embeddings</td></tr>
+            <tr><td>Resilience</td><td>External tools and APIs fail; the agent should degrade gracefully instead of crashing or hanging the whole request.</td><td>Circuit breaker, retry with backoff, fallbacks, timeouts on every tool call</td></tr>
+            <tr><td>Human-in-the-loop</td><td>Pause for a human before irreversible or high-stakes actions (refunds, deletes, purchases) rather than trusting the model blindly.</td><td>LangGraph <code>interrupt</code> + resume, approval queues, Slack/email confirmation step</td></tr>
+            <tr><td>Secrets</td><td>Keys and credentials must never live in source, notebooks, or logs — one leak can be catastrophic and is hard to undo.</td><td>Secret manager (or git-ignored <code>.env</code>), env injection, log redaction, rotation policy</td></tr>
+            <tr><td>CI for prompts</td><td>Prompts and model versions change behavior silently; treat every prompt edit like code and gate it with tests.</td><td>Regression-eval on a golden dataset in CI, block merges on quality drop, pin model versions</td></tr>
+            <tr><td>Deploy</td><td>Ship the agent as a monitored, autoscaling service so it survives restarts, traffic spikes, and bad pods.</td><td>Containerize, <code>/health</code> + <code>/ready</code> probes, autoscaling, structured logs + tracing</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Minimal FastAPI wrapper</h3>
+        <p>The thinnest possible HTTP layer around your agent, and the bridge that turns a Python object into a service the outside world can call. Its job is to expose the agent over the network: <code>POST /chat</code> lets a web app, mobile app, WhatsApp/n8n workflow, or another microservice send a message and get a reply, while <code>GET /health</code> tells load balancers and Kubernetes the service is alive (pair it with the <code>/ready</code> probe from the Deploy practice). It is intentionally small — business logic stays in <code>agent.py</code>, so this file remains a thin adapter you can change transport (REST, gRPC, a queue) or containerize and autoscale without touching the agent itself.</p>
+        <pre><code>from fastapi import FastAPI
+from pydantic import BaseModel, Field
+
+app = FastAPI()
+
+class In(BaseModel):
+    message: str = Field(max_length=4000)
+    user_id: str
+
+@app.post("/chat")
+async def chat(body: In):
+    result = Runner.run_sync(agent, body.message)
+    return {"response": result.final_output}
+
+@app.get("/health")
+async def health():
+    return {"ok": True}</code></pre>
+
+        <h2 id="recent-developments"><span>🔄</span> Recent Developments (Late 2026)</h2>
+        <p>Three shifts define the current moment. First, <strong>A2A (Agent-to-Agent)</strong> has matured alongside MCP: MCP connects agents to tools, while A2A lets agents delegate to one another, enabling true agent marketplaces. Second, <strong>computer-use agents</strong> that drive browsers and legacy UIs via screen observation are now production-viable, extending automation to software without APIs — and open-source terminal agents like <strong>OpenCode</strong> have made repo-aware coding agents self-hostable and provider-agnostic (ChatGPT, Claude, or local Ollama). Third, <strong>NPU-based local inference</strong> on Snapdragon X Elite, Apple M-series, and Intel Core Ultra lets 8B–32B models run fully offline, making privacy-first and air-gapped agents practical on everyday hardware.</p>
+
+        <div class="blog-tags">
+          <div class="blog-tags-title">Topics &amp; Tags</div>
+          <div class="blog-tags-list">
+            <span class="blog-tag">AI Agents</span>
+            <span class="blog-tag">OpenAI</span>
+            <span class="blog-tag">Anthropic</span>
+            <span class="blog-tag">Llama</span>
+            <span class="blog-tag">Qwen</span>
+            <span class="blog-tag">LangGraph</span>
+            <span class="blog-tag">CrewAI</span>
+            <span class="blog-tag">RAG</span>
+            <span class="blog-tag">MCP</span>
+            <span class="blog-tag">OpenCode</span>
+            <span class="blog-tag">Ollama</span>
+            <span class="blog-tag">Best Practices</span>
+          </div>
+        </div>
+
+        <div class="blog-nav">
+          <a href="../index.html">← Back to All Posts</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="blog-contact-flag" id="blogContactFlag" hidden>
+    <div class="blog-contact-flag__body">
+      <span class="blog-contact-flag__label">Ideas or post requests?</span>
+      <form id="blogContactFlagForm" method="post" action="https://formsubmit.co/e91a6b67557e276576cf2b7d588d8fec">
+        <textarea class="blog-contact-flag__input" id="blogContactFlagMsg" name="message" rows="2" placeholder="Your message..." required></textarea>
+        <button class="blog-contact-flag__send" id="blogContactFlagSend" type="submit">Send</button>
+      </form>
+    </div>
+    <button class="blog-contact-flag__close" id="blogContactFlagClose" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <script src="../../script.js"></script>
+  <script src="../../js/contact-flag.js"></script>
+</body>
+</html>
