@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A clear, step-by-step guide to running a fully local AI coding agent with Ollama and OpenCode: install, pull a model, fix the 64k context window, configure, verify, and best practices.">
+  <meta name="author" content="Antony Britto C J">
+  <title>Local Ollama + OpenCode Setup: A Clear Step-by-Step Guide (2026) | Antony Britto C J</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../post.css">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="../../index.html" class="nav__logo">AB<span class="nav__logo-accent">.</span></a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="../../index.html#about">About</a></li>
+        <li><a href="../../index.html#expertise">Expertise</a></li>
+        <li><a href="../../index.html#experience">Experience</a></li>
+        <li><a href="../../index.html#projects">Projects</a></li>
+        <li><a href="../../index.html#certifications">Certifications</a></li>
+        <li><a href="../index.html">Blog</a></li>
+        <li><a href="../../index.html#contact" class="nav__cta">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="blog-post">
+    <div class="container">
+      <article class="blog-content">
+        <div class="blog-header">
+          <h1 class="blog-title">Local Ollama + OpenCode Setup: A Clear Step-by-Step Guide (2026)</h1>
+          <div class="blog-meta">
+            <div class="blog-meta-item">📅 January 15, 2026</div>
+            <div class="blog-meta-item">⏱️ 22 min read</div>
+          </div>
+        </div>
+
+        <p class="blog-lead">Run a private, offline AI coding agent on your own machine. This guide pairs <strong>Ollama</strong> (the local model server) with <strong>OpenCode</strong> (the terminal coding agent) using simple explanations, the correct steps, and the guidelines that actually matter — including the one setting most people miss: the 64k context window.</p>
+
+        <nav class="reckoner-toc" id="reckoner-contents" aria-label="Table of contents">
+          <h2>Contents</h2>
+          <ol>
+            <li><a href="#section1">What You Are Building</a></li>
+            <li><a href="#section2">How the Pieces Fit Together</a></li>
+            <li><a href="#section3">Prerequisites</a></li>
+            <li><a href="#section4">Step 1 — Install Ollama</a></li>
+            <li><a href="#section5">Step 2 — Pull a Coding Model</a></li>
+            <li><a href="#section6">Step 3 — Fix the Context Window (the 64k rule)</a></li>
+            <li><a href="#section7">Step 4 — Install OpenCode</a></li>
+            <li><a href="#section8">Step 5 — Connect OpenCode to Ollama</a></li>
+            <li><a href="#section9">Step 6 — Verify It Works</a></li>
+            <li><a href="#section10">Step 7 — Run Your First Task</a></li>
+            <li><a href="#section11">Best Practices &amp; Guidelines</a></li>
+            <li><a href="#section12">Troubleshooting</a></li>
+            <li><a href="#recent-improvements">Latest Improvements (Early 2026)</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="section1">1. What You Are Building</h2>
+        <p>You are building a <strong>fully local coding agent</strong>: an AI that can read your project, edit files, and run commands — with <em>nothing leaving your machine</em>. No API keys, no per-token bill, no cloud. It is ideal for private code, air-gapped work, offline travel, and experimenting without cost.</p>
+
+        <div class="cheat-callout"><strong>The 30-second version:</strong> Ollama serves a model on your PC → OpenCode is the agent that talks to it → you get a private coding assistant in your terminal. Everything runs on <code>localhost</code>.</div>
+
+        <h2 id="section2">2. How the Pieces Fit Together</h2>
+        <p>Three parts, three different jobs. Confusing them is the #1 reason setups fail, so keep the layers straight:</p>
+
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Part</th><th>What it is</th><th>Job</th><th>Where it runs</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Ollama</strong></td><td>A local model server</td><td>Loads and serves AI models over an API at <code>localhost:11434</code></td><td>Your machine (background app)</td></tr>
+            <tr><td><strong>A model</strong> (e.g. <code>qwen2.5-coder</code>)</td><td>The actual AI weights</td><td>Generates text and tool calls</td><td>Inside Ollama</td></tr>
+            <tr><td><strong>OpenCode</strong></td><td>A terminal coding agent</td><td>Sends your requests to the model, edits files, runs commands</td><td>Your terminal</td></tr>
+          </tbody>
+        </table>
+
+        <pre><code>You (terminal) → OpenCode → HTTP → Ollama → Model
+                            localhost:11434</code></pre>
+
+        <p>OpenCode is the <em>driver</em>, Ollama is the <em>engine</em>, and the model is the <em>fuel</em>. You configure the connection once, then just work.</p>
+
+        <h2 id="section3">3. Prerequisites</h2>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Requirement</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A computer with enough memory</td><td>16GB RAM runs 7–8B models; 32GB+ is comfortable for 30B-class coding models.</td></tr>
+            <tr><td>Node.js (for OpenCode)</td><td>OpenCode fetches a provider package via npm on first use.</td></tr>
+            <tr><td>~10–40GB free disk</td><td>Model downloads are large; a 30B coding model is ~20GB.</td></tr>
+            <tr><td>A terminal</td><td>macOS, Linux, or Windows (PowerShell).</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="section4">4. Step 1 — Install Ollama</h2>
+        <p>Ollama is the engine. Install it from <a href="https://ollama.com">ollama.com</a> (there is a one-line installer for macOS/Linux and a Windows installer). Then confirm it is running.</p>
+
+        <pre><code># macOS / Linux installer
+curl -fsSL https://ollama.com/install.sh | sh
+
+# verify the server is up (it usually starts automatically)
+ollama serve        # if it is already running you will see "address in use" — that is fine
+ollama --version</code></pre>
+
+        <div class="cheat-callout"><strong>Check:</strong> visiting <code>http://localhost:11434</code> in a browser should return "Ollama is running". If nothing responds, start the Ollama app or run <code>ollama serve</code>.</div>
+
+        <h2 id="section5">5. Step 2 — Pull a Coding Model</h2>
+        <p>A <em>coding</em> model is tuned to write and edit code and — critically — to make <strong>tool calls</strong>, which OpenCode needs to read files and run commands. Pull one and list it to confirm.</p>
+
+        <pre><code># a strong all-round coding model (bigger, needs more RAM)
+ollama pull qwen2.5-coder
+
+# a lighter option for 16GB machines
+ollama pull qwen2.5-coder:7b
+
+# confirm it is present
+ollama list</code></pre>
+
+        <div class="cheat-callout"><strong>Rule:</strong> the model <strong>must support tool calling</strong>. A plain chat model will answer questions but cannot edit files or run commands in OpenCode.</div>
+
+        <h2 id="section6">6. Step 3 — Fix the Context Window (the 64k rule)</h2>
+        <p>This is the step everyone skips, and it is the reason tool calls "don't work". <strong>OpenCode requires a context length of 64k or higher</strong> — but Ollama defaults to only 4k on GPUs with under 24 GiB of memory. A coding agent pulls file contents into context as it works, so 4k overflows almost immediately.</p>
+
+        <p>Start Ollama with a larger context length via an environment variable:</p>
+
+        <pre><code># Linux / macOS — start Ollama with a 64k context
+OLLAMA_CONTEXT_LENGTH=64000 ollama serve
+
+# Windows (PowerShell)
+$env:OLLAMA_CONTEXT_LENGTH = "64000"
+ollama serve</code></pre>
+
+        <p>Verify the context actually took effect — <code>CONTEXT</code> should read <code>64000</code>:</p>
+
+        <pre><code>ollama ps
+# NAME            CONTEXT   ...
+# qwen2.5-coder   64000     ...</code></pre>
+
+        <h4>Make the context length permanent</h4>
+        <p>The <code>OLLAMA_CONTEXT_LENGTH=64000 ollama serve</code> command only lasts for that one run — close the terminal or reboot and it resets to the 4k default. To make 64k stick, set the variable in the environment that <em>starts Ollama automatically</em> (the background service), not in your interactive shell.</p>
+
+        <table class="cheat-table">
+          <thead>
+            <tr><th>OS</th><th>Where Ollama runs</th><th>Make it permanent</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Linux (systemd)</td><td>A user/system service</td><td>Add <code>Environment="OLLAMA_CONTEXT_LENGTH=64000"</code> to the unit's <code>[Service]</code> block, then reload.</td></tr>
+            <tr><td>macOS</td><td>The Ollama menu-bar app (launch agent)</td><td>Set a user-level env var that the app inherits (see below), then quit and reopen Ollama.</td></tr>
+            <tr><td>Windows</td><td>The Ollama app / service</td><td>Add a user or system environment variable <code>OLLAMA_CONTEXT_LENGTH=64000</code>, then restart Ollama.</td></tr>
+          </tbody>
+        </table>
+
+        <pre><code># Linux (systemd user service) — permanent
+mkdir -p ~/.config/systemd/user
+cp /usr/lib/systemd/user/ollama.service ~/.config/systemd/user/ 2>/dev/null || true
+# edit ~/.config/systemd/user/ollama.service and under [Service] add:
+#   Environment="OLLAMA_CONTEXT_LENGTH=64000"
+systemctl --user daemon-reload
+systemctl --user restart ollama
+
+# macOS — set for the GUI app, then restart Ollama
+launchctl setenv OLLAMA_CONTEXT_LENGTH 64000
+# quit Ollama from the menu bar and open it again
+
+# Windows (PowerShell) — persists across reboots
+setx OLLAMA_CONTEXT_LENGTH "64000"
+# close and reopen Ollama (or reboot) for it to apply</code></pre>
+
+        <div class="cheat-callout"><strong>Verify it stuck:</strong> after restarting Ollama, run <code>ollama ps</code> again — <code>CONTEXT</code> should still read <code>64000</code> even after a reboot. If it reverts, the variable was set in the wrong scope (your shell instead of the service).</div>
+
+        <div class="cheat-callout"><strong>Why this matters:</strong> if tool calls fail or the agent "forgets" the file it just read, context is almost always the cause. Raise it <em>before</em> blaming the model. Note: a 64k context uses noticeably more RAM/VRAM.</div>
+
+        <h2 id="section7">7. Step 4 — Install OpenCode</h2>
+        <p>OpenCode is the agent. Install it with the official installer (or npm), then confirm the version.</p>
+
+        <pre><code># macOS / Linux
+curl -fsSL https://opencode.ai/install | bash
+
+# Windows (PowerShell)
+npm install -g opencode-ai
+
+# verify
+opencode --version</code></pre>
+
+        <h2 id="section8">8. Step 5 — Connect OpenCode to Ollama</h2>
+        <p>There are two paths. Use the <strong>fast path</strong> to try it in seconds; use the <strong>manual path</strong> when you want the config saved with your project.</p>
+
+        <h3>Fast path — let Ollama launch OpenCode</h3>
+        <p>One command starts OpenCode with an inline config for the Ollama model you pick. It does <em>not</em> overwrite your own config file.</p>
+        <pre><code>ollama launch opencode            # pick a model and start
+ollama launch opencode --config   # configure without starting a session</code></pre>
+
+        <h3>Manual path — a committed <code>opencode.json</code></h3>
+        <p>OpenCode reads config from <code>~/.config/opencode/opencode.json</code> (global) or <code>./opencode.json</code> (per project). Add an Ollama provider that points at the local OpenAI-compatible endpoint. The key under <code>models</code> must exactly match the tag from <code>ollama list</code>.</p>
+
+        <pre><code>// opencode.json  (project root)
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": { "baseURL": "http://localhost:11434/v1" },
+      "models": {
+        "qwen2.5-coder": { "name": "Qwen2.5 Coder (local)" }
+      }
+    }
+  }
+}</code></pre>
+
+        <div class="cheat-callout"><strong>Two rules that save time:</strong> (1) the <code>baseURL</code> must include the <code>/v1</code> suffix; (2) <strong>restart OpenCode after editing the config</strong> — changes are not picked up while it is running. Newer OpenCode also auto-discovers Ollama on <code>localhost:11434</code>, so the provider block is optional on the same machine.</div>
+
+        <h2 id="section9">9. Step 6 — Verify It Works</h2>
+        <p>Confirm OpenCode can see the local model before doing real work. It should appear as <code>ollama/&lt;model&gt;</code>.</p>
+
+        <pre><code>opencode models ollama
+# → ollama/qwen2.5-coder</code></pre>
+
+        <p>If the model does not appear, re-check the <code>/v1</code> suffix, that the model key matches <code>ollama list</code> exactly, and that you restarted OpenCode.</p>
+
+        <h2 id="section10">10. Step 7 — Run Your First Task</h2>
+        <p>Run a one-shot task headlessly, or open the interactive TUI and pick the model from the selector.</p>
+
+        <pre><code># one-shot, headless (provider/model format)
+opencode run -m ollama/qwen2.5-coder "Explain what this repo does"
+
+# or open the interactive terminal UI
+opencode</code></pre>
+
+        <p>Everything stays on your machine — no cloud calls, no keys. You now have a private coding agent.</p>
+
+        <h2 id="section11">11. Best Practices &amp; Guidelines</h2>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Practice</th><th>Why it matters</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Always set 64k+ context</td><td>OpenCode needs it; the 4k default breaks tool calls and file edits.</td></tr>
+            <tr><td>Use a tool-capable coding model</td><td>Chat-only models cannot edit files or run commands.</td></tr>
+            <tr><td>Match model size to your RAM</td><td>7–8B for 16GB, 30B for 32GB+; too big and it swaps or OOMs.</td></tr>
+            <tr><td>Prefer quantized models</td><td>Same quality, far less memory.</td></tr>
+            <tr><td>Keep <code>baseURL</code> on <code>/v1</code></td><td>Missing it is the top "model not found" cause.</td></tr>
+            <tr><td>Restart after config edits</td><td>OpenCode does not hot-reload config.</td></tr>
+            <tr><td>Commit <code>opencode.json</code> per project</td><td>Reproducible setup for the whole team.</td></tr>
+            <tr><td>Never commit secrets</td><td>Use <code>{env:VAR}</code> for any apiKey; local Ollama needs none.</td></tr>
+            <tr><td>Close heavy apps while running</td><td>Local inference is bounded by your hardware.</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="section12">12. Troubleshooting</h2>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Symptom</th><th>Likely cause &amp; fix</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Model not in <code>opencode models ollama</code></td><td>baseURL missing <code>/v1</code>, model key mismatch, or OpenCode not restarted.</td></tr>
+            <tr><td>Connection refused / fetch failed</td><td>Ollama is not serving — run <code>ollama serve</code> and check <code>localhost:11434</code>.</td></tr>
+            <tr><td>Tool calls fail</td><td>Context too small — raise <code>OLLAMA_CONTEXT_LENGTH</code> to 64000 and confirm with <code>ollama ps</code>.</td></tr>
+            <tr><td>Slow / out of memory</td><td>Model too big — use a smaller tag (e.g. <code>:7b</code>), close other apps, prefer quantized.</td></tr>
+            <tr><td>Config ignored</td><td>Wrong file location or not restarted; project <code>./opencode.json</code> overrides global.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cheat-callout"><strong>One-line mental model:</strong> Ollama = engine, model = fuel, OpenCode = driver. Set 64k context, point OpenCode at <code>localhost:11434/v1</code>, restart, and you are done.</div>
+
+        <h2 id="recent-improvements"><span>🔄</span> Latest Improvements (Early 2026)</h2>
+        <p>Two things make local setup smoother in early 2026. First, <strong>OpenCode 2 auto-discovers a running Ollama server</strong> on <code>localhost:11434</code> and adds its tool-capable models to <code>/models</code> automatically — so on a single machine you often need no provider block at all. Second, <strong>Ollama's <code>ollama launch opencode</code></strong> one-liner starts the agent with an inline config for your chosen model, lowering the barrier to a single command while leaving your own <code>opencode.json</code> untouched. The 64k context rule still applies either way, so set <code>OLLAMA_CONTEXT_LENGTH=64000</code> before you start.</p>
+
+        <div class="blog-tags">
+          <div class="blog-tags-title">Topics &amp; Tags</div>
+          <div class="blog-tags-list">
+            <span class="blog-tag">Ollama</span>
+            <span class="blog-tag">OpenCode</span>
+            <span class="blog-tag">Local LLM</span>
+            <span class="blog-tag">AI Coding Agent</span>
+            <span class="blog-tag">Offline</span>
+            <span class="blog-tag">Privacy</span>
+            <span class="blog-tag">Setup Guide</span>
+          </div>
+        </div>
+
+        <div class="blog-nav">
+          <a href="../index.html">← Back to All Posts</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="blog-contact-flag" id="blogContactFlag" hidden>
+    <div class="blog-contact-flag__body">
+      <span class="blog-contact-flag__label">Ideas or post requests?</span>
+      <form id="blogContactFlagForm" method="post" action="https://formsubmit.co/e91a6b67557e276576cf2b7d588d8fec">
+        <textarea class="blog-contact-flag__input" id="blogContactFlagMsg" name="message" rows="2" placeholder="Your message..." required></textarea>
+        <button class="blog-contact-flag__send" id="blogContactFlagSend" type="submit">Send</button>
+      </form>
+    </div>
+    <button class="blog-contact-flag__close" id="blogContactFlagClose" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <script src="../../script.js"></script>
+  <script src="../../js/contact-flag.js"></script>
+</body>
+</html>
