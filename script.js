@@ -7,7 +7,7 @@
   const contactForm = document.getElementById('contactForm');
 
   const BLOG_PREVIEW = [
-    { slug: 'microservices-on-azure-aks', title: 'Microservices Architecture on Azure Kubernetes Service' },
+    { slug: 'microservices-on-aws-eks', title: 'Microservices Architecture on Amazon EKS' },
     { slug: 'entropy-eternal-energy', title: 'Entropy and Eternal Energy: A Thermodynamic Necessity for One Transcendent God' },
     { slug: 'devops-ready-reckoner', title: 'DevOps Ready Reckoner: Essential Cheat Sheets' },
     { slug: 'owning-google-us', title: 'The Day I Legally Owned google.us for a Short Time' },
