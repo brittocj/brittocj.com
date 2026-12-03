@@ -1,0 +1,101 @@
+# Antony Britto C J — DevOps & Cloud Architect
+
+> Personal website and technical blog of Antony Britto C J, a DevOps Architect, Cloud Architect, and Platform Engineering leader with 12+ years of cloud expertise. The site covers cloud architecture, DevOps, AI agents, Linux, security, and software engineering, with in-depth guides, cheat sheets, and reference articles.
+
+## Main Site
+
+- [Home / About](https://brittocj.com/): Overview, about, expertise, experience, projects, certifications, and contact.
+- [Blog Index](https://brittocj.com/blog/): Full list of all articles with search and sorting.
+
+## AI, Agents & Machine Learning
+
+- [AI Agents Setup: Best Open-Source & Paid Models with 3 Detailed Scenarios](https://brittocj.com/blog/ai-agents-setup-models): AI Agents Setup: Best Open-Source & Paid Models with 3 Detailed Scenarios.
+- [AI Agents & Automation: n8n, WhatsApp WAHA, LangChain, and Advanced Patterns](https://brittocj.com/blog/ai-agents-automation): AI Agents & Automation: n8n, WhatsApp WAHA, LangChain, and Advanced Patterns.
+- [Local Ollama + OpenCode Setup: A Clear Step-by-Step Guide (2026)](https://brittocj.com/blog/local-ollama-opencode-setup): Local Ollama + OpenCode Setup: A Clear Step-by-Step Guide (2026).
+- [HTML, CSS & JavaScript Vocabulary for AI: Prompts That Build & Fix Websites](https://brittocj.com/blog/ai-prompts-html-css-js): HTML, CSS & JavaScript Vocabulary for AI: Prompts That Build & Fix Websites.
+- [My Vision for the Future of Agentic AI in India](https://brittocj.com/blog/agentic-ai-in-india): My Vision for the Future of Agentic AI in India.
+- [From SQL to Vector Databases: Understanding the Modern Database Landscape](https://brittocj.com/blog/from-sql-to-vector-databases): From SQL to Vector Databases: Understanding the Modern Database Landscape.
+- [Building Scalable ML Pipelines with Cloud Infrastructure](https://brittocj.com/blog/scalable-ml-pipelines): Building Scalable ML Pipelines with Cloud Infrastructure.
+- [MLOps: Operationalizing Machine Learning Models](https://brittocj.com/blog/mlops-operationalizing-models): MLOps: Operationalizing Machine Learning Models.
+
+## Cloud Architecture & Migration
+
+- [Cloud Services Comparison: AWS vs Azure vs GCP vs OCI](https://brittocj.com/blog/cloud-services-comparison): Cloud Services Comparison: AWS vs Azure vs GCP vs OCI.
+- [Cloud Migration 7 R's Strategy: Complete Decision Framework](https://brittocj.com/blog/cloud-migration-7-rs): Cloud Migration 7 R's Strategy: Complete Decision Framework.
+- [Designing Multi-Cloud Strategies for Enterprise Scale](https://brittocj.com/blog/multi-cloud-strategies): Designing Multi-Cloud Strategies for Enterprise Scale.
+- [Cloud Cost Optimization: Beyond Just Shutting Down Resources](https://brittocj.com/blog/cloud-cost-optimization): Cloud Cost Optimization: Beyond Just Shutting Down Resources.
+- [Cloud Disaster Recovery Services Comparison: AWS vs Azure vs GCP vs OCI](https://brittocj.com/blog/cloud-disaster-recovery-comparison): Cloud Disaster Recovery Services Comparison: AWS vs Azure vs GCP vs OCI.
+- [RTO and RPO: Planning for Business Continuity](https://brittocj.com/blog/rto-rpo-business-continuity): RTO and RPO: Planning for Business Continuity.
+- [Understanding Cloud Networking: VPCs, Subnets, and Routing](https://brittocj.com/blog/cloud-networking-vpcs): Understanding Cloud Networking: VPCs, Subnets, and Routing.
+- [Green Cloud: Sustainable Computing and Carbon-Aware Architectures](https://brittocj.com/blog/green-cloud-sustainable-computing): Green Cloud: Sustainable Computing and Carbon-Aware Architectures.
+- [Edge Computing and the Future of Sovereign Infrastructure](https://brittocj.com/blog/edge-computing-sovereign-infrastructure): Edge Computing and the Future of Sovereign Infrastructure.
+- [Serverless Computing: When and When Not to Use It](https://brittocj.com/blog/serverless-when-to-use): Serverless Computing: When and When Not to Use It.
+- [Technology Trends 2026: What's Shaping the Cloud Landscape](https://brittocj.com/blog/technology-trends-2026): Technology Trends 2026: What's Shaping the Cloud Landscape.
+- [Web Servers in 2026: Nginx vs Apache vs IIS and How to Choose the Right Architecture](https://brittocj.com/blog/web-servers-2026): Web Servers in 2026: Nginx vs Apache vs IIS and How to Choose the Right Architecture.
+- [Modern API Architectures: REST, GraphQL, gRPC, WebSockets, Webhooks and Beyond](https://brittocj.com/blog/modern-api-architectures): Modern API Architectures: REST, GraphQL, gRPC, WebSockets, Webhooks and Beyond.
+- [API Governance at Scale: Building Production-Ready APIs in the AI-Driven SDLC](https://brittocj.com/blog/api-governance-at-scale): API Governance at Scale: Building Production-Ready APIs in the AI-Driven SDLC.
+- [Building Internal Developer Platforms (IDP)](https://brittocj.com/blog/building-internal-developer-platforms): Building Internal Developer Platforms (IDP).
+
+## Microservices & Kubernetes
+
+- [Microservices Architecture on Amazon EKS](https://brittocj.com/blog/microservices-on-aws-eks): Microservices Architecture on Amazon EKS.
+- [Microservices Architecture on Azure Kubernetes Service](https://brittocj.com/blog/microservices-on-azure-aks): Microservices Architecture on Azure Kubernetes Service.
+- [Microservices Architecture on Google Kubernetes Engine](https://brittocj.com/blog/microservices-on-gcp-gke): Microservices Architecture on Google Kubernetes Engine.
+- [Microservices Architecture on Oracle Kubernetes Engine](https://brittocj.com/blog/microservices-on-oci-oke): Microservices Architecture on Oracle Kubernetes Engine.
+- [Kubernetes Networking: Understanding CNI Plugins](https://brittocj.com/blog/kubernetes-networking-cni): Kubernetes Networking: Understanding CNI Plugins.
+
+## DevOps, CI/CD & Platform Engineering
+
+- [DevOps Ready Reckoner: Essential Cheat Sheets](https://brittocj.com/blog/devops-ready-reckoner): DevOps Ready Reckoner: Essential Cheat Sheets.
+- [GitHub, Gitflow and Production-Ready Best Practices: A Complete Guide to Modern Software Delivery](https://brittocj.com/blog/git-github-gitflow-best-practices): GitHub, Gitflow and Production-Ready Best Practices: A Complete Guide to Modern Software Delivery.
+- [GitHub Actions vs Bitbucket Pipelines vs GitLab CI/CD](https://brittocj.com/blog/github-actions-bitbucket-pipelines-gitlab-ci-cd): GitHub Actions vs Bitbucket Pipelines vs GitLab CI/CD.
+- [GitOps: Declarative Infrastructure for Modern Teams](https://brittocj.com/blog/gitops-declarative-infrastructure): GitOps: Declarative Infrastructure for Modern Teams.
+- [IaC Best Practices: Terraform, CloudFormation, and Beyond](https://brittocj.com/blog/iac-best-practices): IaC Best Practices: Terraform, CloudFormation, and Beyond.
+- [DevOps Culture: Beyond Tools](https://brittocj.com/blog/devops-culture-beyond-tools): DevOps Culture: Beyond Tools.
+- [Nginx Production Best Practices: Security, Performance, High Availability and Operations](https://brittocj.com/blog/nginx-production-best-practices): Nginx Production Best Practices: Security, Performance, High Availability and Operations.
+- [The Enterprise Production Stack: Essential Tools for Secure, Reliable Windows and Linux Workloads](https://brittocj.com/blog/enterprise-production-stack): The Enterprise Production Stack: Essential Tools for Secure, Reliable Windows and Linux Workloads.
+- [Observability vs. Monitoring: Why the Distinction Matters](https://brittocj.com/blog/observability-vs-monitoring): Observability vs. Monitoring: Why the Distinction Matters.
+- [Performance Optimization: From Application to Infrastructure](https://brittocj.com/blog/performance-optimization): Performance Optimization: From Application to Infrastructure.
+- [Compliance as Code: Automating Governance and Audits](https://brittocj.com/blog/compliance-as-code): Compliance as Code: Automating Governance and Audits.
+- [Testing Infrastructure: Unit, Integration, and End-to-End Tests](https://brittocj.com/blog/testing-infrastructure): Testing Infrastructure: Unit, Integration, and End-to-End Tests.
+- [Software Testing Ready Reckoner: JMeter, Selenium & SDLC Best Practices](https://brittocj.com/blog/software-testing-ready-reckoner): Software Testing Ready Reckoner: JMeter, Selenium & SDLC Best Practices.
+- [Jira Best Practices: Agile Workflow, Scrum and Kanban Guide](https://brittocj.com/blog/jira-best-practices-workflow-agile-scrum-kanban): Jira Best Practices: Agile Workflow, Scrum and Kanban Guide.
+- [Data Pipelines and ETL: Modern Approaches](https://brittocj.com/blog/data-pipelines-etl): Data Pipelines and ETL: Modern Approaches.
+
+## Linux & Security
+
+- [Linux Fundamentals](https://brittocj.com/blog/linux-fundamentals): Linux Fundamentals.
+- [Linux Security Hardening: A Practical Enterprise Guide for Linux Administrators](https://brittocj.com/blog/linux-security-hardening): Linux Security Hardening: A Practical Enterprise Guide for Linux Administrators.
+- [Linux Security Hardening Commands Cheat Sheet: RHEL, SLES and Ubuntu](https://brittocj.com/blog/linux-security-hardening-cheat-sheet): Linux Security Hardening Commands Cheat Sheet: RHEL, SLES and Ubuntu.
+- [Linux Networking in 2026: RHEL vs SUSE vs Ubuntu, CIDR and Real-World Troubleshooting](https://brittocj.com/blog/linux-networking-2026): Linux Networking in 2026: RHEL vs SUSE vs Ubuntu, CIDR and Real-World Troubleshooting.
+- [Enterprise Linux Services: Essential Services Every Administrator Should Know](https://brittocj.com/blog/enterprise-linux-services): Enterprise Linux Services: Essential Services Every Administrator Should Know.
+- [Bash Shell Scripting: A Ready Reckoner for Linux, Unix and Windows](https://brittocj.com/blog/bash-shell-scripting): Bash Shell Scripting: A Ready Reckoner for Linux, Unix and Windows.
+- [Ethical Hacking (CEH): Reconnaissance, Scanning, Exploitation & Cryptography](https://brittocj.com/blog/ethical-hacking-ceh): Ethical Hacking (CEH): Reconnaissance, Scanning, Exploitation & Cryptography.
+- [Software Engineering Interview Prep: Security, Coding & Leadership](https://brittocj.com/blog/software-engineering-interview-prep-security): Software Engineering Interview Prep: Security, Coding & Leadership.
+- [Zero Trust Architecture in Cloud Environments](https://brittocj.com/blog/zero-trust-architecture): Zero Trust Architecture in Cloud Environments.
+- [The Day I Legally Owned google.us for a Short Time](https://brittocj.com/blog/owning-google-us): The Day I Legally Owned google.us for a Short Time.
+
+## Programming & Frameworks
+
+- [React Fundamentals and Cheatsheet: Architecture, Patterns, and Comparison with Angular, Vue, Svelte](https://brittocj.com/blog/react-fundamentals): React Fundamentals and Cheatsheet: Architecture, Patterns, and Comparison with Angular, Vue, Svelte.
+- [Python Backend Cheatsheet: Django, DRF, FastAPI, and Flask](https://brittocj.com/blog/python-backend): Python Backend Cheatsheet: Django, DRF, FastAPI, and Flask.
+- [TypeScript vs JavaScript Cheatsheet: Types, Tooling, and Migration](https://brittocj.com/blog/typescript-cheatsheet): TypeScript vs JavaScript Cheatsheet: Types, Tooling, and Migration.
+- [Visual Studio Code: Best Practices, Essential Extensions and a Productive Development Workflow](https://brittocj.com/blog/visual-studio-code-best-practices): Visual Studio Code: Best Practices, Essential Extensions and a Productive Development Workflow.
+- [SOLID Principles: Practical Guide with Python Examples](https://brittocj.com/blog/solid-principles-practical): SOLID Principles: Practical Guide with Python Examples.
+- [LeetCode Algorithm Patterns: Complete Reference Guide](https://brittocj.com/blog/leetcode-algorithm-patterns): LeetCode Algorithm Patterns: Complete Reference Guide.
+
+## Career & Leadership
+
+- [Leading Technical Teams: From IC to Manager](https://brittocj.com/blog/leading-technical-teams): Leading Technical Teams: From IC to Manager.
+- [Growing Your Cloud Engineering Career: Skills and Mindset](https://brittocj.com/blog/growing-cloud-career): Growing Your Cloud Engineering Career: Skills and Mindset.
+- [Contributing to Open Source: A Guide for Cloud Engineers](https://brittocj.com/blog/contributing-open-source): Contributing to Open Source: A Guide for Cloud Engineers.
+
+## Faith & Philosophy
+
+- [Entropy and Eternal Energy: A Thermodynamic Necessity for One Transcendent God](https://brittocj.com/blog/entropy-eternal-energy): Entropy and Eternal Energy: A Thermodynamic Necessity for One Transcendent God.
+- [The Mahabharata as the Human Body: A Biomedical Allegory of Jaya](https://brittocj.com/blog/mahabharata-human-body): The Mahabharata as the Human Body: A Biomedical Allegory of Jaya.
+- [Understanding יְהוָה and the Different Meanings of "LORD," "Lord," and "lord" in the Bible](https://brittocj.com/blog/yhwh-lord-lord-lord): Understanding יְהוָה and the Different Meanings of "LORD," "Lord," and "lord" in the Bible.
+
+## Optional
+
+- [llms.txt specification](https://llmstxt.org/): Guidance on the llms.txt format used by this file.
