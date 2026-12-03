@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" as="image" href="assets/profile.webp" fetchpriority="high">
   <link rel="ard" href="/.well-known/ard.json" type="application/json">
 </head>
 <body>
@@ -67,7 +68,7 @@
       </div>
       <div class="hero__image-wrap">
         <div class="hero__image-ring"></div>
-        <img src="assets/profile.webp" alt="Antony Britto C J" class="hero__image" width="320" height="320">
+        <img src="assets/profile.webp" alt="Antony Britto C J" class="hero__image" width="320" height="320" fetchpriority="high" decoding="async">
       </div>
     </div>
     <a href="#about" class="hero__scroll" aria-label="Scroll to about section">
