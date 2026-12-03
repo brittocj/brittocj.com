@@ -1,0 +1,9 @@
+# robots.txt for https://brittocj.com
+# Allow all crawlers to index the public site and blog.
+
+User-agent: *
+Allow: /
+
+# Crawl-delay is not honored by all crawlers; omitted intentionally.
+
+Sitemap: https://brittocj.com/sitemap.xml
