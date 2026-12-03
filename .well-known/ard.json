@@ -1,0 +1,40 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Antony Britto C J",
+    "identifier": "did:web:brittocj.com",
+    "documentationUrl": "https://brittocj.com/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:brittocj.com:main",
+      "displayName": "Antony Britto C J — DevOps & Cloud Architect",
+      "type": "text/html",
+      "url": "https://brittocj.com/",
+      "description": "Personal website of Antony Britto C J, a DevOps Architect, Cloud Architect, and Platform Engineering leader with 12+ years of cloud expertise. Covers about, expertise, experience, projects, certifications, and contact.",
+      "capabilities": ["About", "Expertise", "Experience", "Projects", "Certifications", "Contact"],
+      "tags": ["devops", "cloud", "platform-engineering", "portfolio"],
+      "updatedAt": "2026-12-03",
+      "representativeQueries": [
+        "who is Antony Britto C J and what is his cloud experience",
+        "find the certifications and projects of this DevOps architect",
+        "how do I contact Antony Britto C J"
+      ]
+    },
+    {
+      "identifier": "urn:air:brittocj.com:blog",
+      "displayName": "Technical Blog & Insights",
+      "type": "text/html",
+      "url": "https://brittocj.com/blog/",
+      "description": "Technical blog covering cloud architecture, DevOps, AI agents, Linux, security, and software engineering, with in-depth guides, cheat sheets, and reference articles. Includes search and sorting over all posts.",
+      "capabilities": ["Articles", "Guides", "CheatSheets", "Search"],
+      "tags": ["blog", "cloud", "devops", "ai-agents", "linux", "security"],
+      "updatedAt": "2026-12-03",
+      "representativeQueries": [
+        "find the guide to setting up local Ollama with OpenCode",
+        "read the article about AI agents and automation patterns",
+        "look up the Linux security hardening cheat sheet"
+      ]
+    }
+  ]
+}
