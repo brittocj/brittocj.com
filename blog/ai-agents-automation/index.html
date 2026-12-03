@@ -87,6 +87,7 @@
         <p>n8n is a fair-code workflow automation tool with native AI nodes. It excels at connecting APIs, databases, and LLMs without code.</p>
 
         <h3>Self-Hosted Setup</h3>
+        <p>A self-hosted n8n stack with Postgres for persistence. Run it with Docker Compose; the encryption key and database credentials are the only values you must change before first launch.</p>
         <pre><code># docker-compose.yml
 version: '3.8'
 services:
@@ -126,6 +127,7 @@ volumes:
   postgres_data:</code></pre>
 
         <h3>Key AI Nodes in n8n</h3>
+        <p>These are the built-in nodes you will wire together most often. Each covers one job in the pipeline — reasoning, retrieval, chunking, or a side effect — so you can build an agent visually without custom code.</p>
         <table class="cheat-table">
           <thead>
             <tr><th>Node</th><th>Purpose</th><th>Use Case</th></tr>
@@ -144,6 +146,7 @@ volumes:
         </table>
 
         <h3>Example: Customer Support Agent Workflow</h3>
+        <p>A minimal n8n workflow as JSON: a webhook classifies the request, a switch routes it to a billing or technical agent, and the reply is sent back. Use it as a blueprint for the node graph.</p>
         <pre><code># n8n workflow JSON (simplified)
 {
   "nodes": [
@@ -180,6 +183,7 @@ volumes:
         <p>WAHA (WhatsApp HTTP API) is a self-hosted WhatsApp gateway with REST API and webhooks. It supports multi-session, media, and webhooks for real-time messaging.</p>
 
         <h3>WAHA Setup</h3>
+        <p>Add the WAHA container to the same Compose file so n8n can reach it over the internal Docker network. The API key and webhook URL are the settings that matter.</p>
         <pre><code># docker-compose.yml (add to n8n stack)
 services:
   waha:
@@ -202,6 +206,7 @@ volumes:
   waha_data:</code></pre>
 
         <h3>WAHA API Essentials</h3>
+        <p>The core REST endpoints you will call to send messages and manage sessions. Anything not listed here (groups, media, presence) follows the same <code>/api/...</code> pattern.</p>
         <table class="cheat-table">
           <thead>
             <tr><th>Endpoint</th><th>Method</th><th>Description</th></tr>
@@ -219,6 +224,7 @@ volumes:
         </table>
 
         <h3>Send Message Example</h3>
+        <p>Send a text message to a chat via the WAHA REST API. Swap <code>sendText</code> for <code>sendImage</code> or <code>sendFile</code> to send media.</p>
         <pre><code>curl -X POST http://localhost:3000/api/sendText \
   -H "X-Api-Key: your-api-key" \
   -H "Content-Type: application/json" \
@@ -231,6 +237,7 @@ volumes:
   }'</code></pre>
 
         <h3>Receive Messages: Webhook Handler in n8n</h3>
+        <p>WAHA POSTs every inbound message to this n8n webhook. The handler extracts the payload, runs the agent with tools, then calls WAHA again to send the reply.</p>
         <pre><code># n8n Webhook node receives:
 {
   "event": "message",
@@ -253,6 +260,7 @@ volumes:
 # 3. WAHA HTTP Request → Send response</code></pre>
 
         <h3>Interactive Buttons for Agent Actions</h3>
+        <p>Present quick-reply buttons so the user picks an intent without typing — handy for routing and for accessibility.</p>
         <pre><code>curl -X POST http://localhost:3000/api/sendButtons \
   -H "X-Api-Key: your-api-key" \
   -H "Content-Type: application/json" \
@@ -274,6 +282,7 @@ volumes:
         <p>LangChain provides the building blocks; LangGraph adds stateful, cyclic graph orchestration for complex agents.</p>
 
         <h3>Basic Agent (LangChain)</h3>
+        <p>The smallest useful agent: define tools, bind them to a model, and let the <code>AgentExecutor</code> decide when to call them in a ReAct loop.</p>
         <pre><code>from langchain.agents import create_openai_functions_agent, AgentExecutor
 from langchain.tools import tool
 from langchain_openai import ChatOpenAI
@@ -306,6 +315,7 @@ executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
 result = executor.invoke({"input": "What's the weather in London?"})</code></pre>
 
         <h3>LangGraph: Stateful Multi-Step Agents</h3>
+        <p>A stateful graph agent with checkpointing. Reach for this when the flow must branch, loop, or persist context across turns.</p>
         <pre><code>from langgraph.graph import StateGraph, END
 from typing import TypedDict, Annotated
 import operator
@@ -348,6 +358,7 @@ config = {"configurable": {"thread_id": "user-123"}}
 result = app.invoke({"messages": [HumanMessage(content="Book a flight to NYC")]}, config=config)</code></pre>
 
         <h3>LangGraph Patterns</h3>
+        <p>Most agents are one of a handful of graph shapes. Pick the pattern that matches your task rather than inventing a new topology each time — each row maps a structure to the problem it solves best.</p>
         <table class="cheat-table">
           <thead>
             <tr><th>Pattern</th><th>Graph Structure</th><th>Use Case</th></tr>
@@ -366,6 +377,7 @@ result = app.invoke({"messages": [HumanMessage(content="Book a flight to NYC")]}
         <p>Specialized agents collaborating via a supervisor or peer-to-peer.</p>
 
         <h3>AutoGen (Microsoft)</h3>
+        <p>A group chat of agents (user proxy, assistant, critic) that collaborate through a manager — strongest for code generation and review.</p>
         <pre><code>import autogen
 
 # Define agents
@@ -405,6 +417,7 @@ manager = autogen.GroupChatManager(
 user_proxy.initiate_chat(manager, message="Write a REST API for user management with FastAPI")</code></pre>
 
         <h3>CrewAI</h3>
+        <p>A role-based crew: researcher → writer → reviewer, with task context passed forward. The fastest way to model a multi-step pipeline.</p>
         <pre><code>from crewai import Agent, Task, Crew, Process
 from langchain_openai import ChatOpenAI
 
@@ -465,6 +478,7 @@ crew = Crew(
 result = crew.kickoff(inputs={"topic": "AI Agents in 2026"})</code></pre>
 
         <h3>OpenAI Swarm (Lightweight)</h3>
+        <p>A minimal handoff pattern: a triage agent transfers to specialist agents via functions. Good for simple routing with almost no boilerplate.</p>
         <pre><code>from swarm import Swarm, Agent
 
 client = Swarm()
@@ -497,6 +511,7 @@ client.run(
 )</code></pre>
 
         <h3>Framework Comparison</h3>
+        <p>A quick decision guide. The right framework depends on how much control you need versus how fast you want to ship — use this to shortlist before committing.</p>
         <table class="cheat-table">
           <thead>
             <tr><th>Framework</th><th>Best For</th><th>Complexity</th><th>State Management</th></tr>
@@ -514,6 +529,7 @@ client.run(
         <p>Retrieval-Augmented Generation grounds LLMs in your data.</p>
 
         <h3>Pipeline Architecture</h3>
+        <p>The four-stage RAG ingestion pipeline: load → chunk → embed → store. Run it once; re-run only when the knowledge base changes.</p>
         <pre><code># Ingestion Pipeline
 from langchain.document_loaders import (
     PyPDFLoader, CSVLoader, WebBaseLoader, NotionLoader
@@ -556,6 +572,7 @@ retriever = vectorstore.as_retriever(
 )</code></pre>
 
         <h3>Advanced RAG Techniques</h3>
+        <p>Plain vector search is the baseline; these techniques trade a little complexity for materially better retrieval. Adopt them only when evaluation shows your base RAG is missing relevant context.</p>
         <table class="cheat-table">
           <thead>
             <tr><th>Technique</th><th>Description</th><th>Implementation</th></tr>
@@ -571,6 +588,7 @@ retriever = vectorstore.as_retriever(
         </table>
 
         <h3>Reranking Example</h3>
+        <p>Add a cross-encoder reranker on top of vector search to re-score the top-k and keep only the best few — a cheap way to lift answer quality.</p>
         <pre><code>from langchain.retrievers import ContextualCompressionRetriever
 from langchain_cohere import CohereRerank
 
@@ -589,6 +607,7 @@ results = compression_retriever.get_relevant_documents("How to reset password?")
         <p>Structured tool calling enables reliable agent actions.</p>
 
         <h3>Parallel Tool Calling</h3>
+        <p>Let the model request several tools in one turn, then execute them concurrently with <code>asyncio.gather</code> to cut latency.</p>
         <pre><code># OpenAI parallel function calling
 tools = [
     {"type": "function", "function": {"name": "get_weather", "parameters": {...}}},
@@ -611,6 +630,7 @@ async def execute_all(tool_calls):
     return await asyncio.gather(*tasks)</code></pre>
 
         <h3>Structured Output with Pydantic</h3>
+        <p>Force the model to return a typed object instead of free text by exposing a Pydantic model as a function schema — essential for reliable downstream parsing.</p>
         <pre><code>from pydantic import BaseModel, Field
 from langchain_core.utils.function_calling import convert_to_openai_function
 
@@ -635,6 +655,7 @@ response = client.beta.chat.completions.parse(
 parsed = response.choices[0].message.parsed  # WeatherResponse object</code></pre>
 
         <h3>Tool Composition: Chaining</h3>
+        <p>Tools that call other tools: search → reviews → compare. The agent chains them to answer multi-part questions in one flow.</p>
         <pre><code>@tool
 def search_products(query: str) -> list[dict]:
     """Search product catalog."""
@@ -657,6 +678,7 @@ def compare_products(product_ids: list[str]) -> dict:
         <p>Agents need short-term (conversation) and long-term (facts, preferences) memory.</p>
 
         <h3>Memory Types</h3>
+        <p>Memory is not one thing — it is a spectrum from a single chat buffer to permanent learned skills. Choose the type by <em>how long</em> the information must survive and <em>where</em> it is stored.</p>
         <table class="cheat-table">
           <thead>
             <tr><th>Type</th><th>Duration</th><th>Storage</th><th>Use Case</th></tr>
@@ -672,6 +694,7 @@ def compare_products(product_ids: list[str]) -> dict:
         </table>
 
         <h3>Implementation with LangChain + Redis</h3>
+        <p>Short-term memory backed by Redis plus long-term entity memory in a vector store, injected into the prompt so the agent recalls context across sessions.</p>
         <pre><code>from langchain.memory import ConversationBufferMemory, ConversationSummaryMemory
 from langchain_community.chat_message_histories import RedisChatMessageHistory
 from langchain_openai import ChatOpenAI
@@ -709,6 +732,7 @@ executor = AgentExecutor(
 )</code></pre>
 
         <h3>Mem0: Dedicated Memory Layer</h3>
+        <p>A managed memory store that extracts and dedupes facts about a user. Add and search memories, then inject them into the system prompt.</p>
         <pre><code># pip install mem0ai
 from mem0 import Memory
 
@@ -733,6 +757,7 @@ system_prompt = f"""User context: {memory.get_all(user_id="user-123")}"""
         <p>You can't improve what you don't measure.</p>
 
         <h3>Key Metrics</h3>
+        <p>Measure across four dimensions — quality, retrieval, agent behavior, and operations. A single number (like "accuracy") hides where the agent actually fails; track the category that matches your current pain.</p>
         <table class="cheat-table">
           <thead>
             <tr><th>Category</th><th>Metrics</th><th>Tools</th></tr>
@@ -748,6 +773,7 @@ system_prompt = f"""User context: {memory.get_all(user_id="user-123")}"""
         </table>
 
         <h3>LangSmith Tracing Setup</h3>
+        <p>Enable automatic tracing for every LangChain/LangGraph call and run custom evaluations against a dataset — your observability and regression loop in one place.</p>
         <pre><code># pip install langsmith
 import os
 os.environ["LANGCHAIN_TRACING_V2"] = "true"
@@ -775,6 +801,7 @@ results = evaluate(
 )</code></pre>
 
         <h3>Langfuse (Open Source Alternative)</h3>
+        <p>Self-host Langfuse with Compose and emit generation spans from your SDK — the open-source equivalent of LangSmith tracing.</p>
         <pre><code># docker-compose.yml
 services:
   langfuse:
@@ -813,6 +840,7 @@ generation.end()
         <p>Moving from notebook to production requires infrastructure, monitoring, and safety.</p>
 
         <h3>Deployment Architecture</h3>
+        <p>A production Kubernetes Deployment: secrets pulled from a Secret object, resource requests/limits, and liveness/readiness probes so failed pods are replaced automatically.</p>
         <pre><code># Kubernetes deployment (LangGraph agent)
 apiVersion: apps/v1
 kind: Deployment
@@ -867,23 +895,26 @@ spec:
           initialDelaySeconds: 10</code></pre>
 
         <h3>Safety & Guardrails</h3>
+        <p>Guardrails are the checks that sit <em>between</em> the user and the model, and <em>between</em> the model and the world. They exist because an LLM is non-deterministic: the same input can produce a different (and occasionally unsafe or runaway) action each time. Layer them — no single check is enough — so a failure in one is caught by the next. The table below lists each guardrail, what failure it prevents, and how to implement it.</p>
         <table class="cheat-table">
           <thead>
-            <tr><th>Guardrail</th><th>Implementation</th></tr>
+            <tr><th>Guardrail</th><th>What it protects against</th><th>Implementation</th></tr>
           </thead>
           <tbody>
-            <tr><td>Input validation</td><td>Pydantic schemas, length limits, PII detection</td></tr>
-            <tr><td>Output validation</td><td>JSON schema, regex, safety classifier</td></tr>
-            <tr><td>Rate limiting</td><td>Redis token bucket per user/session</td></tr>
-            <tr><td>Timeout</td><td>Asyncio wait_for with 30s default</td></tr>
-            <tr><td>Circuit breaker</td><td>pybreaker or custom for external APIs</td></tr>
-            <tr><td>Content filter</td><td>OpenAI Moderation API, custom rules</td></tr>
-            <tr><td>PII redaction</td><td>Presidio, regex before logging</td></tr>
-            <tr><td>Cost control</td><td>Token budgets per session/day</td></tr>
+            <tr><td>Input validation</td><td>Malformed, oversized, or malicious prompts (including prompt injection) reaching the model.</td><td>Pydantic schemas, length limits, PII detection</td></tr>
+            <tr><td>Output validation</td><td>Hallucinated or malformed answers (bad JSON, wrong format) being returned to users or tools.</td><td>JSON schema, regex, safety classifier</td></tr>
+            <tr><td>Rate limiting</td><td>A single user or loop exhausting quota, cost, or provider rate limits.</td><td>Redis token bucket per user/session</td></tr>
+            <tr><td>Timeout</td><td>A slow tool or model call hanging the request and tying up workers.</td><td>Asyncio <code>wait_for</code> with 30s default</td></tr>
+            <tr><td>Circuit breaker</td><td>Cascading failures when an external API goes down (retry storms).</td><td><code>pybreaker</code> or custom for external APIs</td></tr>
+            <tr><td>Content filter</td><td>Unsafe, toxic, or policy-violating text in either direction.</td><td>OpenAI Moderation API, custom rules</td></tr>
+            <tr><td>PII redaction</td><td>Sensitive data (SSN, cards) leaking into logs, traces, or prompts.</td><td>Presidio, regex before logging</td></tr>
+            <tr><td>Cost control</td><td>Runaway token spend from loops or abuse.</td><td>Token budgets per session/day</td></tr>
           </tbody>
         </table>
+        <div class="cheat-callout"><strong>Note:</strong> guardrails are cheap insurance — a single un-bounded agent loop or un-redacted log can cost far more than the checks themselves. Validate at the <em>edges</em> (entry and exit) and keep the agent core simple.</div>
 
         <h3>Input Guardrail Example</h3>
+        <p>A Pydantic validator that rejects oversized messages and PII (SSN, credit cards) before the agent runs — the entry-edge guardrail expressed in code.</p>
         <pre><code>from pydantic import BaseModel, validator
 import re
 
@@ -913,6 +944,7 @@ async def chat(input: AgentInput):
         <h2 id="section10">10. Advanced Tricks & Patterns</h2>
 
         <h3>1. Agent as a Service (AaaS) with MCP</h3>
+        <p>Expose your tools as a standard MCP server so any agent can discover and call them — the interoperable way to package and share tools.</p>
         <pre><code># Model Context Protocol (MCP) - expose tools as standardized servers
 # Server: mcp-server-weather
 from mcp.server import Server
@@ -941,6 +973,7 @@ tools = await weather_client.list_tools()
 # Agent can now use weather tool via standard protocol</code></pre>
 
         <h3>2. Recursive Self-Improvement Loop</h3>
+        <p>Run, critique, and revise the agent's prompt up to N times until a critic's score clears a threshold — a simple self-refinement pattern.</p>
         <pre><code>async def improve_agent(agent, task, max_iterations=3):
     for i in range(max_iterations):
         result = await agent.run(task)
@@ -951,6 +984,7 @@ tools = await weather_client.list_tools()
     return result</code></pre>
 
         <h3>3. Dynamic Tool Discovery</h3>
+        <p>Generate tools automatically from OpenAPI/GraphQL schemas and hand each agent only the subset its role is allowed to use.</p>
         <pre><code>class DynamicToolRegistry:
     def __init__(self):
         self.tools = {}
@@ -976,6 +1010,7 @@ billing_tools = registry.get_tools_for_agent("billing")
 devops_tools = registry.get_tools_for_agent("devops")</code></pre>
 
         <h3>4. Agent Swarm for Parallel Processing</h3>
+        <p>Fan a batch of items out across a bounded pool of agents with a semaphore, then gather the results — map-reduce for agents.</p>
         <pre><code>async def process_batch_with_swarm(items: list, agent_factory, max_concurrent=5):
     semaphore = asyncio.Semaphore(max_concurrent)
     
@@ -991,6 +1026,7 @@ devops_tools = registry.get_tools_for_agent("devops")</code></pre>
 results = await process_batch_with_swarm(documents, lambda: create_summarizer_agent())</code></pre>
 
         <h3>5. Streaming Responses for UX</h3>
+        <p>Stream tokens to the client over Server-Sent Events so the UI feels instant instead of waiting for the full answer.</p>
         <pre><code>from langchain.callbacks import AsyncIteratorCallbackHandler
 
 async def stream_agent_response(input: str):
@@ -1011,6 +1047,7 @@ async def stream_chat(q: str):
     return StreamingResponse(stream_agent_response(q), media_type="text/event-stream")</code></pre>
 
         <h3>6. Cost Optimization: Model Routing</h3>
+        <p>Route each task to the cheapest model that can handle it, with a local fallback when the budget runs low.</p>
         <pre><code>class ModelRouter:
     def __init__(self):
         self.models = {
@@ -1037,6 +1074,7 @@ llm = ChatOpenAI(model=router.select(complexity, budget))
         <div class="cheat-callout"><strong>Pro tip:</strong> Use "mixture of experts" routing: classifier LLM (cheap) routes to specialized agents. Cache frequent queries. Batch embeddings. Use smaller models for classification/extraction, larger only for reasoning.</div>
 
         <h3>7. Offline-First with Local LLMs</h3>
+        <p>Run the whole RAG pipeline on Ollama with a local model — fully air-gapped, with no cloud calls.</p>
         <pre><code># Ollama + LangChain for air-gapped environments
 from langchain_community.llms import Ollama
 from langchain_community.embeddings import OllamaEmbeddings
