@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A detailed guide to the HTML, CSS, and JavaScript vocabulary you need to write excellent AI prompts for building and fixing websites — with copy-paste prompt templates for layout bugs, UI issues, accessibility, and JavaScript errors.">
+  <meta name="author" content="Antony Britto C J">
+  <title>HTML, CSS &amp; JavaScript Vocabulary for AI: Prompts That Build &amp; Fix Websites | Antony Britto C J</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../post.css">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="../../index.html" class="nav__logo">AB<span class="nav__logo-accent">.</span></a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="../../index.html#about">About</a></li>
+        <li><a href="../../index.html#expertise">Expertise</a></li>
+        <li><a href="../../index.html#experience">Experience</a></li>
+        <li><a href="../../index.html#projects">Projects</a></li>
+        <li><a href="../../index.html#certifications">Certifications</a></li>
+        <li><a href="../index.html">Blog</a></li>
+        <li><a href="../../index.html#contact" class="nav__cta">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="blog-post">
+    <div class="container">
+      <article class="blog-content">
+        <div class="blog-header">
+          <h1 class="blog-title">HTML, CSS &amp; JavaScript Vocabulary for AI: Prompts That Build &amp; Fix Websites</h1>
+          <div class="blog-meta">
+            <div class="blog-meta-item">📅 October 16, 2024</div>
+            <div class="blog-meta-item">🔄 Updated December 2026</div>
+            <div class="blog-meta-item">⏱️ 34 min read</div>
+          </div>
+        </div>
+
+        <p class="blog-lead">AI models are only as good as the words you give them. This guide teaches the precise HTML, CSS, and JavaScript vocabulary that turns vague requests into prompts an AI can act on — with copy-paste templates for building UI, fixing layout and CSS bugs, resolving JavaScript errors, and handling accessibility, plus a repeatable debugging loop and the latest 2026 improvements.</p>
+
+        <nav class="reckoner-toc" id="reckoner-contents" aria-label="Table of contents">
+          <h2>Contents</h2>
+          <ol>
+            <li><a href="#section1">Why Vocabulary Matters When Prompting AI</a></li>
+            <li><a href="#section2">Core HTML Vocabulary</a></li>
+            <li><a href="#section3">Essential CSS Vocabulary</a></li>
+            <li><a href="#section4">JavaScript Vocabulary</a></li>
+            <li><a href="#section5">The Anatomy of a Great Prompt</a></li>
+            <li><a href="#section6">Prompt Templates: Building New UI</a></li>
+            <li><a href="#section7">Prompt Templates: Fixing Layout &amp; CSS Bugs</a></li>
+            <li><a href="#section8">Prompt Templates: Fixing JavaScript Bugs</a></li>
+            <li><a href="#section9">Prompt Templates: UI, UX &amp; Accessibility</a></li>
+            <li><a href="#section10">Giving the AI the Right Context</a></li>
+            <li><a href="#section11">The Iterative Debugging Loop</a></li>
+            <li><a href="#section12">Common Mistakes &amp; Better Phrasing</a></li>
+            <li><a href="#recent-improvements">Latest Improvements (Late 2026)</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="section1">1. Why Vocabulary Matters When Prompting AI</h2>
+        <p>When you say <em>"the button is broken"</em>, the model has to guess what you mean. When you say <em>"the <code>&lt;button&gt;</code> has <code>position: absolute</code> inside a <code>position: relative</code> parent and overflows the container on mobile — fix it with flexbox"</em>, the model knows the exact problem and the intended fix. Precise vocabulary is the difference between a lucky guess and a reliable result.</p>
+
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Vague prompt</th><th>Precise prompt</th><th>Why it works better</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>"Fix my layout"</td><td>"The sidebar overlaps the main content below 768px — switch the <code>.container</code> from <code>display: flex</code> to <code>display: grid</code> with a single-column <code>grid-template-columns: 1fr</code> at that breakpoint."</td><td>Names the element, the symptom, the breakpoint, and the fix.</td></tr>
+            <tr><td>"JS doesn't work"</td><td>"<code>document.querySelector('.btn')</code> returns <code>null</code> and <code>addEventListener</code> throws — the script runs before the DOM is parsed; wrap it in <code>DOMContentLoaded</code>."</td><td>Identifies the API, the error, and the root cause.</td></tr>
+            <tr><td>"Make it look nice"</td><td>"Apply the box model consistently: add <code>box-sizing: border-box</code>, use a spacing scale (4/8/16/24px), and set <code>line-height: 1.5</code> on body text."</td><td>Converts taste into concrete, checkable rules.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cheat-callout"><strong>Principle:</strong> name the <em>element</em>, the <em>property</em>, the <em>symptom</em>, and the <em>desired behavior</em>. Those four nouns do 80% of the work.</div>
+
+        <h2 id="section2">2. Core HTML Vocabulary</h2>
+        <p>HTML is how you name the parts of a page. Using the right element in a prompt tells the AI what structure you want and what semantics/accessibility to preserve.</p>
+
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Term</th><th>Meaning</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Semantic element</td><td>Tags that describe meaning, not looks</td><td><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code></td></tr>
+            <tr><td>Attribute</td><td>Key/value config on an element</td><td><code>href</code>, <code>src</code>, <code>alt</code>, <code>type</code>, <code>placeholder</code></td></tr>
+            <tr><td>Form control</td><td>Input elements</td><td><code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;label&gt;</code></td></tr>
+            <tr><td>ARIA</td><td>Accessibility attributes</td><td><code>aria-label</code>, <code>aria-expanded</code>, <code>role</code></td></tr>
+            <tr><td>Meta / head</td><td>Document metadata</td><td><code>&lt;meta name="viewport"&gt;</code>, <code>&lt;meta name="description"&gt;</code></td></tr>
+            <tr><td>Validation</td><td>Built-in input constraints</td><td><code>required</code>, <code>pattern</code>, <code>min</code>/<code>max</code>, <code>type="email"</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Example prompt using HTML vocabulary</h3>
+        <pre><code>Refactor this page to use semantic HTML. Replace the outer &lt;div&gt;s
+with &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, and &lt;footer&gt;. The search field
+must be a &lt;form&gt; with a &lt;label&gt; (visually hidden) and
+type="search". Keep all existing classes and IDs.</code></pre>
+
+        <h2 id="section3">3. Essential CSS Vocabulary</h2>
+        <p>CSS is where most "it looks wrong" bugs live. Knowing the property names lets you describe the symptom and the fix in one sentence.</p>
+
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Concept</th><th>Key properties / terms</th><th>When to use in a prompt</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Box model</td><td><code>margin</code>, <code>border</code>, <code>padding</code>, <code>box-sizing</code></td><td>Spacing looks wrong, elements too wide</td></tr>
+            <tr><td>Flexbox</td><td><code>display: flex</code>, <code>justify-content</code>, <code>align-items</code>, <code>gap</code></td><td>One-dimensional rows/columns, centering</td></tr>
+            <tr><td>Grid</td><td><code>display: grid</code>, <code>grid-template-columns</code>, <code>fr</code>, <code>minmax()</code></td><td>Two-dimensional layouts, card grids</td></tr>
+            <tr><td>Positioning</td><td><code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code>, <code>sticky</code>, <code>z-index</code></td><td>Overlaps, sticky headers, modals</td></tr>
+            <tr><td>Specificity</td><td>Inline &gt; ID &gt; class &gt; element; <code>!important</code></td><td>A style "won't apply"</td></tr>
+            <tr><td>Responsive</td><td><code>@media</code>, breakpoints, <code>clamp()</code>, relative units (<code>rem</code>, <code>%</code>, <code>vw</code>)</td><td>Breaks on mobile/tablet</td></tr>
+            <tr><td>Display / visibility</td><td><code>none</code>, <code>block</code>, <code>inline</code>, <code>opacity</code>, <code>visibility</code></td><td>Element missing or still taking space</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Example prompt using CSS vocabulary</h3>
+        <pre><code>The hero section is not vertically centered. It uses
+display: flex but the child has margin: auto which conflicts.
+Remove the auto margins and use justify-content: center;
+align-items: center; on the flex container. Keep it responsive
+with min-height: 60vh.</code></pre>
+
+        <h2 id="section4">4. JavaScript Vocabulary</h2>
+        <p>JavaScript bugs are easier to describe when you name the API and the error. The model can then reason about the cause instead of guessing.</p>
+
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Area</th><th>Vocabulary</th><th>Typical issue</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>DOM</td><td><code>querySelector</code>, <code>getElementById</code>, <code>createElement</code>, <code>innerHTML</code>, <code>textContent</code></td><td>Element not found / wrong content</td></tr>
+            <tr><td>Events</td><td><code>addEventListener</code>, <code>preventDefault</code>, <code>stopPropagation</code>, bubbling</td><td>Handler not firing / fires twice</td></tr>
+            <tr><td>Async</td><td><code>Promise</code>, <code>async/await</code>, <code>fetch</code>, <code>try/catch</code></td><td>Race conditions, unhandled rejection</td></tr>
+            <tr><td>Modern syntax</td><td>Arrow functions, destructuring, spread, optional chaining <code>?.</code>, nullish <code>??</code></td><td>Readability / safer access</td></tr>
+            <tr><td>Modules</td><td><code>import</code>/<code>export</code>, bundlers</td><td>Scope / duplicate code</td></tr>
+            <tr><td>Errors</td><td><code>TypeError</code>, <code>ReferenceError</code>, <code>CORS</code>, <code>404</code></td><td>Console messages</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Example prompt using JavaScript vocabulary</h3>
+        <pre><code>The click handler on .menu-toggle throws
+"Cannot read properties of null (reading 'classList')".
+The script is loaded in &lt;head&gt; before the element exists.
+Wrap the listener setup in a DOMContentLoaded handler and
+guard with optional chaining: menu?.classList.toggle('open').</code></pre>
+
+        <h2 id="section5">5. The Anatomy of a Great Prompt</h2>
+        <p>Steal this six-part structure for every website prompt. Fill the blanks and the model has everything it needs.</p>
+
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Part</th><th>Question it answers</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1. Goal</td><td>What should exist/be true?</td><td>"Build a responsive pricing section"</td></tr>
+            <tr><td>2. Context</td><td>What's the current code/stack?</td><td>"Plain HTML + CSS, no framework"</td></tr>
+            <tr><td>3. Constraints</td><td>What must not change?</td><td>"Keep existing class names; mobile-first"</td></tr>
+            <tr><td>4. Vocabulary</td><td>Which terms/APIs are involved?</td><td>"Use CSS Grid and <code>@media</code>"</td></tr>
+            <tr><td>5. Output format</td><td>How should the answer look?</td><td>"Return full HTML file + CSS block"</td></tr>
+            <tr><td>6. Acceptance check</td><td>How do I verify it?</td><td>"No horizontal scroll at 320px"</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cheat-callout"><strong>Template:</strong> "Goal: ___. Context: ___. Constraints: ___. Use ___ (vocabulary). Output: ___. It's correct when ___."</div>
+
+        <h2 id="section6">6. Prompt Templates: Building New UI</h2>
+        <p>Be specific about structure, content, and responsiveness. Ask for the whole file so you can drop it in.</p>
+
+        <pre><code>Build a responsive navigation bar.
+Goal: logo left, links center, CTA button right; collapses to a
+hamburger menu below 768px.
+Context: plain HTML + CSS, no JS framework allowed except vanilla JS.
+Constraints: use semantic &lt;nav&gt; and &lt;button&gt;; keep it accessible
+with aria-expanded on the toggle.
+Vocabulary: flexbox for the bar, position: fixed with a solid
+background, @media for the mobile breakpoint.
+Output: one HTML file with an internal &lt;style&gt; and &lt;script&gt;.
+Correct when: no layout shift, keyboard-navigable, closes on link click.</code></pre>
+
+        <pre><code>Create a card grid for a blog index.
+Goal: 3 columns on desktop, 2 on tablet, 1 on mobile.
+Vocabulary: display: grid; grid-template-columns: repeat(auto-fill,
+minmax(280px, 1fr)); gap: 24px.
+Constraints: cards equal height (align-items: stretch), image with
+aspect-ratio: 16/9 and object-fit: cover.
+Output: HTML + CSS only. Correct when: reflows at 1024px and 640px.</code></pre>
+
+        <h2 id="section7">7. Prompt Templates: Fixing Layout &amp; CSS Bugs</h2>
+        <p>Describe the symptom, the element, and the viewport. Paste the relevant CSS, not the whole file.</p>
+
+        <pre><code>Bug: the footer overlaps the last content block on short pages.
+Element: .footer { position: absolute; bottom: 0; }
+Symptom: content hidden behind footer when page is short.
+Goal: footer sticks to the bottom on empty pages but flows normally
+when content is tall.
+Vocabulary: flexbox sticky footer — body { display: flex;
+flex-direction: column; min-height: 100vh } and main { flex: 1 }.
+Output: corrected CSS + note which selectors changed.</code></pre>
+
+        <pre><code>Bug: text overflows its button on mobile.
+Element: .btn { white-space: nowrap; padding: 0 24px; }
+Goal: label wraps or truncates gracefully; button never exceeds
+container width.
+Vocabulary: max-width: 100%; box-sizing: border-box; overflow-wrap:
+break-word; or text-overflow: ellipsis with overflow: hidden.
+Output: corrected CSS. Correct when: no horizontal scroll at 320px.</code></pre>
+
+        <div class="cheat-callout"><strong>Pro tip:</strong> include the computed styles from DevTools ("computed" pane) and a screenshot description. The model reasons far better with the actual values than with "it's too big".</div>
+
+        <h2 id="section8">8. Prompt Templates: Fixing JavaScript Bugs</h2>
+        <p>Paste the exact console error and the smallest snippet that reproduces it. Name the API you expected to work.</p>
+
+        <pre><code>Error: "Uncaught TypeError: Cannot read properties of
+undefined (reading 'map')" at render.js:42.
+Snippet:
+  const data = fetch('/api/items').then(r =&gt; r.json());
+  data.map(item =&gt; ...)
+Cause: fetch is async; data is a Promise, not an array.
+Goal: render after data resolves, with loading + error states.
+Vocabulary: async/await, try/catch, optional chaining.
+Output: corrected function. Correct when: list renders and errors are caught.</code></pre>
+
+        <pre><code>Error: CORS policy blocked the request to
+https://api.example.com/data.
+Goal: fetch the resource from the browser.
+Vocabulary: explain whether a proxy is needed; show a fetch with
+mode and credentials; note server-side CORS headers required.
+Output: explanation + client code + the exact server header to set.</code></pre>
+
+        <h2 id="section9">9. Prompt Templates: UI, UX &amp; Accessibility</h2>
+        <p>Accessibility and UX fixes need explicit criteria. Name the WCAG concept and the element.</p>
+
+        <pre><code>Audit this form for accessibility.
+Checklist: every &lt;input&gt; has a &lt;label&gt; (or aria-label); color
+contrast ≥ 4.5:1; focus states visible; error messages linked via
+aria-describedby; tab order logical.
+Vocabulary: label, aria-describedby, :focus-visible, role="alert".
+Output: list of issues + corrected HTML. Correct when: axe DevTools
+reports zero critical violations.</code></pre>
+
+        <pre><code>The modal doesn't trap focus and Escape doesn't close it.
+Goal: accessible dialog.
+Vocabulary: role="dialog", aria-modal="true", focus trap, keydown
+listener for Escape, return focus to trigger on close.
+Output: HTML + JS. Correct when: Tab stays inside, Esc closes,
+focus returns to the opener.</code></pre>
+
+        <h2 id="section10">10. Giving the AI the Right Context</h2>
+        <p>The model cannot see your screen. Feed it the three things it needs, and say what you already tried.</p>
+
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Context type</th><th>What to paste</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Code</td><td>The relevant HTML/CSS/JS (not the whole repo)</td><td>Grounds the fix in your actual code</td></tr>
+            <tr><td>Error</td><td>Exact console/terminal message + file:line</td><td>Pinpoints the failure</td></tr>
+            <tr><td>Visual</td><td>Screenshot or a precise description + viewport size</td><td>Replaces "it looks off"</td></tr>
+            <tr><td>Attempts</td><td>What you already tried and the result</td><td>Avoids repeating failed fixes</td></tr>
+            <tr><td>Stack</td><td>Framework, versions, constraints</td><td>Prevents incompatible suggestions</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cheat-callout"><strong>Negative prompt:</strong> "Do not change the HTML structure. Do not add dependencies. Do not rewrite unrelated code." Constraints prevent scope creep.</div>
+
+        <h2 id="section11">11. The Iterative Debugging Loop</h2>
+        <p>Rarely does one prompt fix everything. Run this loop and the AI converges fast.</p>
+
+        <ol>
+          <li><strong>Reproduce</strong> — write down the exact symptom + viewport + console error.</li>
+          <li><strong>Ask</strong> — use the six-part prompt with the smallest relevant snippet.</li>
+          <li><strong>Verify</strong> — apply the change, reload, check the acceptance criterion.</li>
+          <li><strong>Report back</strong> — tell the model what happened ("still overlaps at 480px, now the grid column is 1fr but the image forces 320px").</li>
+          <li><strong>Narrow</strong> — ask for one change at a time; avoid "fix everything" prompts.</li>
+        </ol>
+
+        <pre><code>Follow-up prompt (after a partial fix):
+"Good, the overlap is gone. New symptom: at 480px the grid still
+shows 2 columns because the image min-width is 320px. Force the
+column to shrink: grid-template-columns: minmax(0, 1fr) and add
+min-width: 0 to the grid child. Change only that."</code></pre>
+
+        <h2 id="section12">12. Common Mistakes &amp; Better Phrasing</h2>
+        <table class="cheat-table">
+          <thead>
+            <tr><th>Mistake</th><th>Better phrasing</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>"Make it responsive"</td><td>"Add a <code>@media (max-width: 768px)</code> breakpoint that switches the grid to one column."</td></tr>
+            <tr><td>"It's broken"</td><td>"<code>.card</code> has <code>height: 100%</code> but the parent has no fixed height, so it collapses."</td></tr>
+            <tr><td>"Optimize the JS"</td><td>"Replace the <code>for</code> loop with <code>map</code> and memoize the computed list with <code>useMemo</code>."</td></tr>
+            <tr><td>"Add animations"</td><td>"Add <code>transition: transform .2s ease</code> and <code>:hover { transform: translateY(-2px) }</code> to <code>.btn</code>."</td></tr>
+            <tr><td>Pasting 500 lines</td><td>Paste only the component + its CSS and the error line.</td></tr>
+            <tr><td>No acceptance check</td><td>"Correct when: no horizontal scrollbar at 320px and Lighthouse a11y ≥ 95."</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cheat-callout"><strong>Golden rule:</strong> one problem per prompt, the smallest snippet that shows it, the exact error, and a measurable "done" condition. That combination is what makes AI reliably build and fix websites.</div>
+
+        <h2 id="recent-improvements"><span>🔄</span> Latest Improvements (Late 2026)</h2>
+        <p>Three changes make this vocabulary even more powerful today. First, <strong>vision-capable models</strong> (GPT-5.x, Gemini 2.x, Claude Opus 4.x) now accept a screenshot directly, so you can circle the broken element and ask "fix this" — the model reads the rendered pixels, not just your CSS. Second, <strong>agentic coding tools</strong> like <strong>OpenCode</strong>, Claude Code, and Codex CLI can open your repo, run a dev server, and iterate against a real browser, turning the debugging loop above into an autonomous agent that verifies its own fix. Third, <strong>browser-native tooling</strong> — Chrome DevTools MCP servers and the <code>ariaSnapshot</code> / accessibility-tree APIs — let agents read computed styles and the a11y tree directly, so prompts can reference exact values instead of descriptions. The practical upshot: pair precise vocabulary with a screenshot and an agent that can run the page, and most layout and UI bugs get resolved in one or two iterations.</p>
+
+        <div class="blog-tags">
+          <div class="blog-tags-title">Topics &amp; Tags</div>
+          <div class="blog-tags-list">
+            <span class="blog-tag">HTML</span>
+            <span class="blog-tag">CSS</span>
+            <span class="blog-tag">JavaScript</span>
+            <span class="blog-tag">AI Prompts</span>
+            <span class="blog-tag">Web Development</span>
+            <span class="blog-tag">UI</span>
+            <span class="blog-tag">Accessibility</span>
+            <span class="blog-tag">Debugging</span>
+            <span class="blog-tag">OpenCode</span>
+          </div>
+        </div>
+
+        <div class="blog-nav">
+          <a href="../index.html">← Back to All Posts</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="blog-contact-flag" id="blogContactFlag" hidden>
+    <div class="blog-contact-flag__body">
+      <span class="blog-contact-flag__label">Ideas or post requests?</span>
+      <form id="blogContactFlagForm" method="post" action="https://formsubmit.co/e91a6b67557e276576cf2b7d588d8fec">
+        <textarea class="blog-contact-flag__input" id="blogContactFlagMsg" name="message" rows="2" placeholder="Your message..." required></textarea>
+        <button class="blog-contact-flag__send" id="blogContactFlagSend" type="submit">Send</button>
+      </form>
+    </div>
+    <button class="blog-contact-flag__close" id="blogContactFlagClose" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <script src="../../script.js"></script>
+  <script src="../../js/contact-flag.js"></script>
+</body>
+</html>
