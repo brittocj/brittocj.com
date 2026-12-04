@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Architecture patterns for ML workflows, data processing, and model serving in cloud-native environments.">
+  <meta name="description" content="Comprehensive guide to building scalable ML pipelines in the AI era: from classical ML to LLMs, RAG, vector databases, and cloud-native MLOps across AWS, Azure, GCP, and OCI.">
   <meta name="author" content="Antony Britto C J">
-  <title>Building Scalable ML Pipelines with Cloud Infrastructure | Antony Britto C J</title>
+  <title>Building Scalable ML Pipelines in the AI Era | Antony Britto C J</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -36,46 +36,921 @@
     <div class="container">
       <article class="blog-content">
         <div class="blog-header">
-          <h1 class="blog-title">Building Scalable ML Pipelines with Cloud Infrastructure</h1>
+          <h1 class="blog-title">Building Scalable ML Pipelines in the AI Era</h1>
           <div class="blog-meta">
-            <div class="blog-meta-item">📅 August 22, 2024</div>
-            <div class="blog-meta-item">⏱️ 2 min read</div>
+            <div class="blog-meta-item">📅 December 4, 2026</div>
+            <div class="blog-meta-item">⏱️ 25 min read</div>
           </div>
         </div>
 
-        <p class="blog-lead">Architecture patterns for ML workflows, data processing, and model serving in cloud-native environments.</p>
+        <p class="blog-lead">From classical ML to LLMs, RAG, and agentic systems — a comprehensive guide to building production-grade ML pipelines on AWS, Azure, GCP, and OCI. Covers terminology, architecture patterns, and cloud-native MLOps for junior engineers and architects alike.</p>
 
-        <p>Machine learning in production is an engineering problem dressed in statistics. Models need versioned data, reproducible training, validated artifacts, and serving infrastructure that scales with demand. Cloud-native patterns make this tractable.</p>
-        <h2>Pipeline Stages</h2>
-        <p>Ingest raw data into object storage or a data lake. Transform and feature-engineer in batch or stream jobs. Train models on GPU-enabled compute, whether managed services or Kubernetes jobs. Register model versions in a model registry. Deploy behind an API or batch inference queue. Monitor for drift, latency, and data quality regressions.</p>
-        <h2>Platform Choices</h2>
-        <p>Managed ML platforms accelerate time to value. Kubernetes with Kubeflow or custom operators gives control for teams with platform engineering capacity. RAG and agentic workloads add vector databases and orchestration layers (LangChain, custom pipelines) on top of the same foundation.</p>
-        <h2>What Enterprise Teams Get Wrong</h2>
-        <p>Treating notebooks as production code. Skipping data versioning. Deploying models without rollback paths. Build the same discipline you apply to application releases: CI/CD, testing, and observability from the start.</p>
-        <p>Scalable ML is less about the algorithm and more about the platform around it.</p>
+        <nav class="reckoner-toc" id="reckoner-contents" aria-label="Table of contents">
+          <h2>Contents</h2>
+          <ol>
+            <li><a href="#terminology-foundation">ML Terminology: From Basics to Advanced</a></li>
+            <li><a href="#pipeline-architecture">Modern Pipeline Architecture</a></li>
+            <li><a href="#data-layer">Data Layer: Ingestion, Processing, Feature Stores</a></li>
+            <li><a href="#training-layer">Training Layer: Distributed Training, Checkpoints, Hyperparameter Tuning</a></li>
+            <li><a href="#model-management">Model Management: Registries, Versioning, Lineage</a></li>
+            <li><a href="#serving-layer">Serving Layer: Real-time, Batch, and Streaming Inference</a></li>
+            <li><a href="#llm-rag">LLM Era: RAG, Vector Databases, Embeddings, Agentic Pipelines</a></li>
+            <li><a href="#cloud-providers">Cloud Provider Patterns: AWS, Azure, GCP, OCI</a></li>
+            <li><a href="#mlops">MLOps: CI/CD, Testing, Monitoring, Drift Detection</a></li>
+            <li><a href="#getting-started">Getting Started: A Practical Roadmap</a></li>
+          </ol>
+        </nav>
 
-        
-        <h2>Feature Stores and Reproducibility</h2>
-        <p>Version training features alongside model artifacts. The same feature computation logic should power training and inference. Drift between training and serving features silently degrades model quality in production.</p>
-        <h2>Scaling Training and Inference Separately</h2>
-        <p>Training is batch-heavy and GPU-intensive. Inference is latency-sensitive and often CPU-sufficient. Design separate infrastructure for each phase. Autoscale inference on request rate, not on training schedule.</p>
+        <section id="terminology-foundation">
+          <h2>ML Terminology: From Basics to Advanced</h2>
+          <p>Understanding ML terminology in order of conceptual complexity helps to build a mental model that scales from classical algorithms to modern LLMs. Each term builds on the previous ones.</p>
 
+          <h3>1. Machine Learning (ML)</h3>
+          <p><strong>Definition:</strong> A subset of artificial intelligence where systems learn patterns from data without explicit programming for every rule.</p>
+          <p><strong>Analogy:</strong> Traditional programming is giving a chef a precise recipe. ML is showing the chef thousands of dishes and letting them figure out the recipes themselves.</p>
+          <p><strong>Types:</strong> Supervised (labeled data), Unsupervised (unlabeled data), Reinforcement (reward-based learning).</p>
 
-        
-        <h2>Common Pitfalls</h2>
-        <p>Adopting tools before defining outcomes leads to expensive experiments without business value. Copying another organization's architecture without understanding your constraints creates fragile systems. Skipping documentation means every new team member relearns lessons the hard way.</p>
-        <h2>Getting Started</h2>
-        <p>Define success metrics before implementation. Start with the smallest scope that proves value. Review results with stakeholders weekly during the first month. Iterate based on evidence, not assumptions.</p>
+          <h3>2. Features (Feature Engineering)</h3>
+          <p><strong>Definition:</strong> Measurable properties or characteristics of your data that the model uses to make predictions. Raw data (images, text, logs) must be transformed into numerical features.</p>
+          <p><strong>Analogy:</strong> Features are ingredients. Better ingredients (well-engineered features) make better meals (model predictions) regardless of the chef's skill.</p>
+          <p><strong>Modern approach:</strong> Automated feature engineering, feature stores (Feast, Tecton), and learned representations via embeddings.</p>
 
+          <h3>3. Labels / Targets</h3>
+          <p><strong>Definition:</strong> The ground truth answers the model learns to predict. In supervised learning, each training example has input features and a corresponding label.</p>
+          <p><strong>Analogy:</strong> Labels are the answer key in a textbook. The model studies questions (features) with answers (labels) to learn patterns.</p>
+
+          <h3>4. Model</h3>
+          <p><strong>Definition:</strong> The mathematical representation (parameters/weights) learned from training data. It maps inputs (features) to outputs (predictions).</p>
+          <p><strong>Analogy:</strong> A model is the chef's internalized cooking intuition — not the recipe book, but the learned skill to create dishes from ingredients.</p>
+          <p><strong>Artifacts:</strong> Serialized model files (pickle, ONNX, SavedModel, Safetensors) containing weights, architecture, and metadata.</p>
+
+          <h3>5. Training / Fitting</h3>
+          <p><strong>Definition:</strong> The process of adjusting model parameters to minimize a loss function using optimization algorithms (SGD, Adam, etc.).</p>
+          <p><strong>Analogy:</strong> Training is the chef practicing thousands of dishes, adjusting technique each time based on taste-test feedback (loss function).</p>
+          <p><strong>Key concepts:</strong> Epochs (full passes through data), Batches (subsets for gradient updates), Learning rate (step size).</p>
+
+          <h3>6. Loss Function / Objective Function</h3>
+          <p><strong>Definition:</strong> A mathematical function that quantifies how wrong the model's predictions are. Training minimizes this value.</p>
+          <p><strong>Common losses:</strong> MSE (regression), Cross-entropy (classification), Contrastive (embeddings), KL-divergence (distillation).</p>
+
+          <h3>7. Gradient Descent / Backpropagation</h3>
+          <p><strong>Definition:</strong> The algorithm that computes how to adjust each parameter to reduce loss. Backpropagation efficiently computes gradients through the chain rule.</p>
+          <p><strong>Analogy:</strong> Feeling the slope of a hill in fog (gradients) and taking steps downhill (descent) to reach the valley (minimum loss).</p>
+
+          <h3>8. Hyperparameters</h3>
+          <p><strong>Definition:</strong> Configuration settings chosen before training that control the learning process (learning rate, batch size, network architecture, regularization).</p>
+          <p><strong>Analogy:</strong> Hyperparameters are the kitchen setup — oven temperature, timer, pan type. They're set before cooking and affect the outcome but aren't learned from the food itself.</p>
+          <p><strong>Tuning:</strong> Grid search, random search, Bayesian optimization (Optuna, Hyperopt), population-based training.</p>
+
+          <h3>9. Overfitting / Underfitting</h3>
+          <p><strong>Overfitting:</strong> Model memorizes training data including noise, fails on new data. High training accuracy, low validation accuracy.</p>
+          <p><strong>Underfitting:</strong> Model too simple to capture patterns. Low accuracy on both training and validation.</p>
+          <p><strong>Regularization:</strong> Dropout, weight decay, early stopping, data augmentation, label smoothing.</p>
+
+          <h3>10. Validation / Test Sets</h3>
+          <p><strong>Definition:</strong> Held-out data not used during training. Validation tunes hyperparameters; test provides final unbiased evaluation.</p>
+          <p><strong>Data splits:</strong> Temporal splits for time-series, stratified for classification, group-based for user-level leakage prevention.</p>
+
+          <h3>11. Tensors</h3>
+          <p><strong>Definition:</strong> Multi-dimensional arrays — the fundamental data structure in deep learning. Scalars (0D), Vectors (1D), Matrices (2D), Higher-order tensors (3D+).</p>
+          <p><strong>Shape semantics:</strong> [Batch, Channels, Height, Width] for images; [Batch, Sequence Length, Hidden Dim] for sequences.</p>
+          <p><strong>Operations:</strong> Element-wise ops, matrix multiplication, broadcasting, reshaping, slicing.</p>
+
+          <h3>12. Neural Networks / Deep Learning</h3>
+          <p><strong>Definition:</strong> Composable functions with learnable parameters, organized in layers. Universal function approximators (Cybenko's theorem).</p>
+          <p><strong>Key architectures:</strong> MLP (fully connected), CNN (spatial), RNN/LSTM/GRU (sequential), Transformer (attention-based).</p>
+          <p><strong>Activation functions:</strong> ReLU, GELU, Swish, SiLU — introduce non-linearity enabling complex function approximation.</p>
+
+          <h3>13. Embeddings</h3>
+          <p><strong>Definition:</strong> Dense vector representations of discrete entities (words, users, items, nodes) in continuous vector space where semantic similarity corresponds to geometric proximity.</p>
+          <p><strong>Analogy:</strong> Embeddings are GPS coordinates for concepts. "King" and "Queen" are close; "King" and "Banana" are far apart.</p>
+          <p><strong>Types:</strong> Word2Vec, GloVe, FastText (static); BERT, Sentence-BERT, E5, BGE (contextual); Learned entity embeddings in recommender systems.</p>
+          <p><strong>Dimensions:</strong> 768 (BERT-base), 1536 (text-embedding-3-small), 3072 (text-embedding-3-large), custom sizes.</p>
+
+          <h3>14. Attention Mechanism</h3>
+          <p><strong>Definition:</strong> A weighted averaging operation where queries, keys, and values interact dynamically. Enables modeling long-range dependencies and parallel computation.</p>
+          <p><strong>Scaled Dot-Product Attention:</strong> Attention(Q, K, V) = softmax(QK^T/√d_k)V</p>
+          <p><strong>Multi-head Attention:</strong> Multiple attention heads in parallel, concatenated and projected — captures different relationship types.</p>
+
+          <h3>15. Transformers</h3>
+          <p><strong>Definition:</strong> Architecture built on self-attention and feed-forward layers with residual connections and layer normalization. Foundation of modern LLMs.</p>
+          <p><strong>Components:</strong> Token embeddings, positional encodings, encoder/decoder stacks, layer norm, residual connections.</p>
+          <p><strong>Variants:</strong> Encoder-only (BERT, RoBERTa), Decoder-only (GPT, LLaMA), Encoder-decoder (T5, BART).</p>
+
+          <h3>15. Large Language Models (LLMs)</h3>
+          <p><strong>Definition:</strong> Transformer-based models with billions of parameters trained on massive text corpora. Exhibit emergent capabilities (in-context learning, reasoning, code generation).</p>
+          <p><strong>Training phases:</strong> Pre-training (next-token prediction on web-scale data) → Supervised Fine-tuning (instruction following) → RLHF/RLAIF (alignment).</p>
+          <p><strong>Scaling laws:</strong> Performance improves predictably with compute, parameters, and data (Kaplan et al., Chinchilla).</p>
+
+          <h3>16. Tokenization</h3>
+          <p><strong>Definition:</strong> Converting text into integer token IDs using a vocabulary. Subword tokenizers (BPE, WordPiece, Unigram) balance vocabulary size and sequence length.</p>
+          <p><strong>Key concepts:</strong> Vocabulary size (32k-256k), special tokens (BOS, EOS, PAD, UNK), chat templates, tokenization overhead for non-English languages.</p>
+
+          <h3>17. Context Window / Sequence Length</h3>
+          <p><strong>Definition:</strong> Maximum number of tokens the model can process at once. Determines how much information fits in a single forward pass.</p>
+          <p><strong>Modern ranges:</strong> 4K (legacy), 32K-128K (standard), 1M-2M+ (Gemini 1.5, Claude 3). Extended via RoPE scaling, YaRN, LongLoRA.</p>
+
+          <h3>18. Fine-tuning / Parameter-Efficient Fine-Tuning (PEFT)</h3>
+          <p><strong>Full fine-tuning:</strong> Update all parameters. Expensive, requires massive compute.</p>
+          <p><strong>PEFT methods:</strong> LoRA (Low-Rank Adaptation), QLoRA (4-bit quantized LoRA), Adapters, Prefix/Prompt tuning — train <1% of parameters.</p>
+          <p><strong>Use cases:</strong> Domain adaptation, instruction following, style transfer, new language support.</p>
+
+          <h3>19. Quantization</h3>
+          <p><strong>Definition:</strong> Reducing numerical precision (FP32 → BF16/FP16 → INT8/INT4) to reduce memory and accelerate inference.</p>
+          <p><strong>Methods:</strong> Post-training quantization (PTQ), Quantization-Aware Training (QAT), GPTQ, AWQ, GGUF/GGML formats.</p>
+          <p><strong>Trade-offs:</strong> 4-bit quantization typically preserves >95% quality at 4x memory reduction.</p>
+
+          <h3>20. Checkpoints</h3>
+          <p><strong>Definition:</strong> Snapshots of model state (weights, optimizer state, scheduler, epoch, step) saved during training for resumability and model selection.</p>
+          <p><strong>Contents:</strong> Model weights, optimizer states (Adam moments), learning rate scheduler state, RNG states, training metrics.</p>
+          <p><strong>Formats:</strong> PyTorch (.pt/.bin), Safetensors (.safetensors — faster, safer), Hugging Face model cards with config.json.</p>
+          <p><strong>Best practices:</strong> Save every N steps/epochs, keep best K by validation metric, shard large models (ZeRO, FSDP), upload to object storage.</p>
+
+          <h3>21. Model Registry / Model Versioning</h3>
+          <p><strong>Definition:</strong> Centralized store for model artifacts with metadata (metrics, parameters, data version, code version, lineage). Enables governance and reproducible deployments.</p>
+          <p><strong>Tools:</strong> MLflow, Weights & Biases, Vertex AI Model Registry, SageMaker Model Registry, Azure ML Model Registry, OCI Data Science Model Catalog.</p>
+          <p><strong>Lifecycle stages:</strong> Staging → Production → Archived. Automated promotion via CI/CD gates.</p>
+
+          <h3>22. Retrieval-Augmented Generation (RAG)</h3>
+          <p><strong>Definition:</strong> Architecture combining retrieval (vector search over knowledge base) with generation (LLM conditioned on retrieved context). Grounds LLM outputs in authoritative data.</p>
+          <p><strong>Pipeline:</strong> Document ingestion → Chunking → Embedding → Vector index → Retrieval → Reranking → Context construction → Generation.</p>
+          <p><strong>Advanced:</strong> Hybrid search (BM25 + vector), Query rewriting, Recursive retrieval, GraphRAG, Self-RAG, Corrective RAG.</p>
+
+          <h3>23. Vector Databases / Vector Search</h3>
+          <p><strong>Definition:</strong> Specialized databases optimized for approximate nearest neighbor (ANN) search over high-dimensional embeddings.</p>
+          <p><strong>Algorithms:</strong> HNSW (Hierarchical Navigable Small World), IVF (Inverted File), DiskANN, ScaNN.</p>
+          <p><strong>Products:</strong> Pinecone, Weaviate, Qdrant, Milvus, Chroma, pgvector (PostgreSQL), Elasticsearch, OpenSearch, Redis, Azure AI Search, Vertex AI Vector Search.</p>
+
+          <h3>24. Agentic Systems / AI Agents</h3>
+          <p><strong>Definition:</strong> LLMs equipped with tools, memory, and planning capabilities that can autonomously execute multi-step workflows.</p>
+          <p><strong>Components:</strong> Planning (ReAct, Chain-of-Thought, Tree-of-Thought), Tools (APIs, code execution, search), Memory (short-term context, long-term vector store), Evaluation (self-correction, critics).</p>
+          <p><strong>Frameworks:</strong> LangGraph, AutoGen, CrewAI, Semantic Kernel, LangChain Agents, OpenAI Assistants API.</p>
+
+          <h3>25. MLOps / LLMOps</h3>
+          <p><strong>Definition:</strong> Practices for reliable, reproducible, and auditable ML/LLM lifecycle management — combining DevOps principles with ML-specific concerns.</p>
+          <p><strong>Key pillars:</strong> Data versioning (DVC, Delta Lake), Model versioning, Pipeline orchestration (Kubeflow, Airflow, Dagster), CI/CD/CT (Continuous Training), Monitoring (drift, quality, latency), Governance (lineage, audit, compliance).</p>
+        </section>
+
+        <section id="pipeline-architecture">
+          <h2>Modern Pipeline Architecture</h2>
+          <p>Production ML pipelines in the AI era span classical tabular ML, deep learning, and LLM workloads. A unified architecture handles all three.</p>
+
+          <h3>High-Level Architecture</h3>
+          <pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                        SCALABLE ML PIPELINE ARCHITECTURE                      │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  DATA LAYER              TRAINING LAYER          MODEL LAYER   SERVING LAYER │
+│  ┌─────────────────┐    ┌─────────────────┐    ┌──────────────┐  ┌────────┐  │
+│  │ Ingestion       │    │ Distributed     │    │ Model        │  │ Real-  │  │
+│  │ (Kafka, Kinesis,│◄───│ Training        │───►│ Registry     │──►│ time   │  │
+│  │  EventBridge)   │    │ (GPU clusters,  │    │ (MLflow,     │  │ API    │  │
+│  └─────────────────┘    │  FSDP, ZeRO)    │    │  Vertex,     │  │ (FastAPI│  │
+│         │               └─────────────────┘    │  SageMaker)  │  │  vLLM) │  │
+│         ▼                       │              └──────────────┘  └────────┘  │
+│  ┌─────────────────┐           │                     │         │           │
+│  │ Feature Store   │◄──────────┘                     ▼         ▼           │
+│  │ (Feast, Tecton, │    ┌─────────────────┐    ┌──────────────┐  ┌────────┐  │
+│  │  Vertex Featur- │    │ Hyperparameter  │    │ Batch/       │  │Stream  │  │
+│  │  e Store)       │    │ Tuning          │    │ Async Inference│  │Inference│  │
+│  └─────────────────┘    │ (Optuna, Ray    │    │ (SageMaker    │  │(Kinesis,│  │
+│         │               │  Tune, Katib)   │    │  Batch,      │  │Kafka,   │  │
+│         ▼               └─────────────────┘    │  Vertex      │  │EventHub)│  │
+│  ┌─────────────────┐              │           │  Batch)      │  └────────┘  │
+│  │ Vector Store    │◄─────────────┘           └──────────────┘       │       │
+│  │ (RAG/Embeddings)│                                     │           │       │
+│  │ (Pinecone,      │                                     ▼           ▼       │
+│  │  Weaviate,      │    ┌─────────────────┐    ┌──────────────┐  ┌────────┐  │
+│  │  pgvector)      │    │ Monitoring &    │    │ Drift        │  │Auto-   │  │
+│  └─────────────────┘    │ Observability   │    │ Detection    │  │Scaling │  │
+│                         │ (Prometheus,    │    │ (Data,       │  │(KEDA,  │  │
+│  ORCHESTRATION          │  Grafana,       │    │  Concept,    │  │HPA,    │  │
+│  (Airflow, Dagster,     │  LangSmith,     │    │  Prediction) │  │Cluster │  │
+│   Kubeflow, Prefect)    │  CloudWatch)    │    └──────────────┘  │Autosc.)│  │
+│                         └─────────────────┘                      └────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘</code></pre>
+
+          <h3>Pipeline Orchestration Patterns</h3>
+          <ul>
+            <li><strong>DAG-based:</strong> Airflow, Dagster, Prefect — explicit dependencies, retries, SLA monitoring.</li>
+            <li><strong>Kubernetes-native:</strong> Kubeflow Pipelines, Argo Workflows — cloud-agnostic, scalable, GitOps-friendly.</li>
+            <li><strong>Managed:</strong> Vertex AI Pipelines, SageMaker Pipelines, Azure ML Pipelines — low ops overhead.</li>
+            <li><strong>Event-driven:</strong> Trigger on data arrival (S3 EventBridge, GCS Pub/Sub, Azure Event Grid).</li>
+          </ul>
+        </section>
+
+        <section id="data-layer">
+          <h2>Data Layer: Ingestion, Processing, Feature Stores</h2>
+
+          <h3>Data Ingestion Patterns</h3>
+          <table>
+            <thead>
+              <tr><th>Pattern</th><th>Use Case</th><th>AWS</th><th>Azure</th><th>GCP</th><th>OCI</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Streaming</td><td>Real-time logs, clickstreams, IoT</td><td>Kinesis, MSK</td><td>Event Hubs</td><td>Dataflow, Pub/Sub</td><td>Streaming</td></tr>
+              <tr><td>Batch/ETL</td><td>Daily/hourly warehouse loads</td><td>Glue, DataBrew</td><td>Data Factory</td><td>Dataflow, Dataproc</td><td>Data Integration</td></tr>
+              <tr><td>CDC</td><td>Database replication</td><td>DMS</td><td>Data Factory</td><td>Datastream</td><td>GoldenGate</td></tr>
+              <tr><td>File Drop</td><td>Partner/customer data</td><td>S3 EventBridge</td><td>Event Grid</td><td>GCS Pub/Sub</td><td>Object Storage Events</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Feature Stores: The Bridge Between Data and Models</h3>
+          <p>Feature stores provide <strong>point-in-time correctness</strong> — the same feature computation logic serves both training (historical) and inference (real-time).</p>
+          <ul>
+            <li><strong>Offline store:</strong> Parquet/Delta Lake in object storage (S3, ADLS, GCS) for training.</li>
+            <li><strong>Online store:</strong> Low-latency key-value (Redis, DynamoDB, Redis Enterprise, Cloud Bigtable) for inference.</li>
+            <li><strong>Registry:</strong> Feature definitions, metadata, lineage, validation rules.</li>
+          </ul>
+          <p><strong>Providers:</strong> Feast (open source), Tecton (managed), Vertex AI Feature Store, SageMaker Feature Store, Azure ML Feature Store, OCI Feature Store.</p>
+
+          <h3>Data Validation & Quality</h3>
+          <p>Schema enforcement (Great Expectations, Deequ, TensorFlow Data Validation), anomaly detection, data drift monitoring, freshness SLAs.</p>
+
+          <h3>Code Example: Feature Engineering Pipeline (PySpark + Feast)</h3>
+          <pre><code>from pyspark.sql import functions as F
+from feast import FeatureStore
+
+# 1. Define feature view
+driver_stats_fv = FeatureView(
+    name="driver_hourly_stats",
+    entities=[Entity(name="driver_id", join_keys=["driver_id"])],
+    ttl=timedelta(days=365),
+    schema=[
+        Field(name="conv_rate", dtype=Float32),
+        Field(name="acc_rate", dtype=Float32),
+        Field(name="avg_daily_trips", dtype=Int64),
+    ],
+    source=FileSource(
+        path="s3://ml-features/driver_stats.parquet",
+        timestamp_field="event_timestamp",
+    ),
+)
+
+# 2. Materialize to online store (Redis)
+fs = FeatureStore(repo_path="feature_repo/")
+fs.materialize_incremental(end_date=datetime.utcnow())
+
+# 3. Retrieve features for inference
+features = fs.get_online_features(
+    entity_rows=[{"driver_id": 1001}, {"driver_id": 1002}],
+    features=[
+        "driver_hourly_stats:conv_rate",
+        "driver_hourly_stats:acc_rate",
+        "driver_hourly_stats:avg_daily_trips",
+    ],
+)</code></pre>
+        </section>
+
+        <section id="training-layer">
+          <h2>Training Layer: Distributed Training, Checkpoints, Hyperparameter Tuning</h2>
+
+          <h3>Distributed Training Strategies</h3>
+          <table>
+            <thead>
+              <tr><th>Strategy</th><th>Best For</th><th>Key Idea</th><th>Frameworks</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Data Parallel (DDP)</td><td>Most models, single-node multi-GPU</td><td>Replicate model, split batch</td><td>PyTorch DDP, Accelerate</td></tr>
+              <tr><td>FSDP (Fully Sharded DP)</td><td>Large models (>10B params)</td><td>Shard params, grads, optimizer states</td><td>PyTorch FSDP, Accelerate</td></tr>
+              <tr><td>ZeRO (DeepSpeed)</td><td>LLM training</td><td>Stage 1/2/3: optimizer/grad/param sharding</td><td>DeepSpeed, Megatron-LM</td></tr>
+              <tr><td>Tensor Parallel</td><td>Attention/MLP layers</td><td>Split weight matrices across GPUs</td><td>Megatron-LM, Colossal-AI</td></tr>
+              <tr><td>Pipeline Parallel</td><td>Very deep models</td><td>Split layers across GPUs (micro-batches)</td><td>Megatron-LM, GPipe</td></tr>
+              <tr><td>Sequence Parallel</td><td>Long context LLMs</td><td>Split sequence dimension</td><td>Megatron-LM, Ring Attention</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Checkpointing Strategy</h3>
+          <p>Robust checkpointing enables fault tolerance, model selection, and experiment reproducibility.</p>
+          <ul>
+            <li><strong>Frequency:</strong> Every N steps (e.g., 500) + every epoch. Keep last K + best M by validation metric.</li>
+            <li><strong>Format:</strong> Safetensors (fast, secure, no pickle) + optimizer/scheduler/RNG states.</li>
+            <li><strong>Sharding:</strong> For FSDP/ZeRO, use SHARDED_STATE_DICT; consolidate on rank 0 for final save.</li>
+            <li><strong>Remote storage:</strong> Async upload to S3/GCS/ADLS/OCI Object Storage. Resume from latest remote checkpoint.</li>
+            <li><strong>Activation checkpointing:</strong> Trade compute for memory — recompute activations in backward pass.</li>
+          </ul>
+
+          <h3>Hyperparameter Tuning at Scale</h3>
+          <p><strong>Tools:</strong> Optuna (TPE sampler, pruning), Ray Tune (Population-Based Training, ASHA), Katib (Kubernetes-native), Vertex AI Vizier, SageMaker Hyperparameter Tuning.</p>
+          <p><strong>Search spaces:</strong> Learning rate (log-uniform 1e-5 to 1e-2), batch size (categorical), weight decay, dropout, architecture choices (layers, heads, hidden dim).</p>
+          <p><strong>Multi-fidelity:</strong> Train on subset of data/epochs for early evaluations; promote promising configs.</p>
+
+          <h3>Code Example: Distributed Training with FSDP + Checkpointing</h3>
+          <pre><code>import torch
+import torch.distributed as dist
+from torch.distributed.fsdp import FullyShardedDataParallel as FSDP
+from torch.distributed.fsdp import StateDictType, FullStateDictConfig
+from torch.distributed.fsdp.wrap import transformer_auto_wrap_policy
+import functools
+
+def setup_fsdp(model, rank, world_size):
+    dist.init_process_group("nccl", rank=rank, world_size=world_size)
+    torch.cuda.set_device(rank)
+
+    # Auto-wrap transformer layers
+    auto_wrap = functools.partial(
+        transformer_auto_wrap_policy,
+        transformer_layer_cls={type(model.layers[0])},
+    )
+
+    model = FSDP(
+        model.to(rank),
+        auto_wrap_policy=auto_wrap,
+        mixed_precision=torch.distributed.fsdp.MixedPrecision(
+            param_dtype=torch.bfloat16,
+            reduce_dtype=torch.bfloat16,
+            buffer_dtype=torch.bfloat16,
+        ),
+    )
+    return model
+
+# Checkpointing with full state dict consolidation
+def save_checkpoint(model, optimizer, scheduler, epoch, step, path):
+    if dist.get_rank() == 0:
+        with FSDP.state_dict_type(model, StateDictType.FULL_STATE_DICT, FullStateDictConfig(offload_to_cpu=True, rank0_only=True)):
+            state = {
+                "model": model.state_dict(),
+                "optimizer": optimizer.state_dict(),
+                "scheduler": scheduler.state_dict(),
+                "epoch": epoch,
+                "step": step,
+            }
+            torch.save(state, path)  # Use safetensors in production
+    dist.barrier()
+
+# Training loop
+for epoch in range(epochs):
+    for step, batch in enumerate(dataloader):
+        loss = model(batch).loss
+        loss.backward()
+        optimizer.step()
+        scheduler.step()
+        optimizer.zero_grad()
+
+        if step % 500 == 0:
+            save_checkpoint(model, optimizer, scheduler, epoch, step, f"s3://bucket/checkpoints/step_{step}.pt")
+</code></pre>
+        </section>
+
+        <section id="model-management">
+          <h2>Model Management: Registries, Versioning, Lineage</h2>
+
+          <h3>Model Registry Capabilities</h3>
+          <ul>
+            <li><strong>Artifact storage:</strong> Immutable model artifacts (Safetensors, ONNX, TensorRT engines, TorchScript).</li>
+            <li><strong>Metadata:</strong> Metrics, hyperparameters, data version, code commit, Docker image, training logs.</li>
+            <li><strong>Lineage:</strong> Data lineage (which feature versions), code lineage (Git commit), training lineage (parent run).</li>
+            <li><strong>Stages:</strong> Staging → Staging-Validated → Production → Archived. Automated transitions via CI/CD.</li>
+            <li><strong>Governance:</strong> Approval workflows, audit trails, model cards, compliance tags (PII, regulated).</li>
+          </ul>
+
+          <h3>Cloud Provider Model Registries</h3>
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>AWS SageMaker</th><th>Azure ML</th><th>GCP Vertex AI</th><th>OCI Data Science</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Registry</td><td>Model Registry</td><td>Model Registry</td><td>Model Registry</td><td>Model Catalog</td></tr>
+              <tr><td>Lineage</td><td>Lineage Tracking</td><td>Lineage (MLflow)</td><td>ML Metadata</td><td>MLflow Integration</td></tr>
+              <tr><td>Approval</td><td>Model Approval</td><td>Model Approval</td><td>Model Deployment</td><td>Manual</td></tr>
+              <tr><td>Model Cards</td><td>Auto-generated</td><td>Custom</td><td>Auto + Custom</td><td>Custom</td></tr>
+              <tr><td>Deployment</td><td>1-click to Endpoint</td><td>Managed Endpoints</td><td>Deploy to Endpoint</td><td>Model Deployment</td></tr>
+            </tbody>
+          </table>
+
+          <h3>MLflow Integration Pattern (Cloud-Agnostic)</h3>
+          <pre><code>import mlflow
+import mlflow.pytorch
+
+mlflow.set_tracking_uri("s3://mlflow-artifacts/")  # or Azure Blob, GCS, OCI Object Storage
+
+with mlflow.start_run(run_name="llama-7b-finetune-2026-12-04") as run:
+    # Log params
+    mlflow.log_params({
+        "model": "meta-llama/Llama-2-7b-hf",
+        "peft": "lora", "r": 64, "alpha": 128,
+        "lr": 2e-4, "epochs": 3, "batch_size": 16,
+    })
+    # Log metrics
+    mlflow.log_metric("train_loss", 0.342)
+    mlflow.log_metric("eval_loss", 0.387)
+    mlflow.log_metric("eval_perplexity", 1.472)
+    # Log model artifact
+    mlflow.pytorch.log_model(
+        model, "model",
+        registered_model_name="llama-7b-instruct",
+        pip_requirements=["torch", "transformers", "peft", "accelerate"],
+    )
+    # Tags for governance
+    mlflow.set_tags({"team": "nlp", "project": "customer-support", "data_version": "v2026.11"})
+</code></pre>
+
+          <h3>Model Artifact Best Practices</h3>
+          <ul>
+            <li><strong>Format:</strong> Safetensors (not pickle) — fast, memory-mapped, no arbitrary code execution.</li>
+            <li><strong>Optimization:</strong> Export ONNX for cross-platform; TensorRT/ONNX Runtime for GPU; CoreML for Apple Silicon.</li>
+            <li><strong>Quantization:</strong> Store FP16/BF16 base + INT4/INT8 quantized variants in registry.</li>
+            <li><strong>Model cards:</strong> Include intended use, limitations, bias assessment, eval results, datasheet.</li>
+          </ul>
+        </section>
+
+        <section id="serving-layer">
+          <h2>Serving Layer: Real-time, Batch, and Streaming Inference</h2>
+
+          <h3>Inference Patterns</h3>
+          <table>
+            <thead>
+              <tr><th>Pattern</th><th>Latency</th><th>Throughput</th><th>Use Case</th><th>Architecture</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Real-time Sync</td><td>&lt;50ms</td><td>Low-Medium</td><td>Chat, recommendations, fraud</td><td>API Gateway → Load Balancer → Model Replicas (K8s, Vertex, SageMaker)</td></tr>
+              <tr><td>Async/Batch</td><td>Minutes-hours</td><td>Very High</td><td>Embeddings, scoring, reports</td><td>Queue (SQS, Pub/Sub) → Worker Pool → Results Store</td></tr>
+              <tr><td>Streaming</td><td>&lt;100ms</td><td>High</td><td>Real-time scoring, anomaly</td><td>Kafka/Kinesis → Flink/Dataflow → Model → Sink</td></tr>
+              <tr><td>Edge/Offline</td><td>&lt;10ms</td><td>Low</td><td>Mobile, IoT, air-gapped</td><td>ONNX Runtime, CoreML, TensorRT-LLM, llama.cpp</td></tr>
+            </tbody>
+          </table>
+
+          <h3>LLM Serving Optimizations</h3>
+          <ul>
+            <li><strong>Continuous Batching / Iteration-level Scheduling:</strong> vLLM, TGI, TensorRT-LLM — prefill new requests while decoding others; PagedAttention for KV cache.</li>
+            <li><strong>Speculative Decoding:</strong> Small draft model proposes tokens; large model verifies. 2-3x speedup.</li>
+            <li><strong>KV Cache Optimization:</strong> PagedAttention (vLLM), FlashAttention-2/3, KV cache quantization (FP8, INT8).</li>
+            <li><strong>Model Parallelism:</strong> Tensor parallel (TP) for attention/MLP; Pipeline parallel (PP) for layers; Expert parallel (EP) for MoE.</li>
+            <li><strong>Quantized Serving:</strong> AWQ, GPTQ, GGUF (INT4), FP8 (H100), INT8 (TensorRT).</li>
+          </ul>
+
+          <h3>Production Serving Stack</h3>
+          <pre><code># vLLM OpenAI-compatible API server (production-ready)
+vllm serve meta-llama/Llama-2-7b-chat-hf \
+  --tensor-parallel-size 4 \
+  --pipeline-parallel-size 1 \
+  --gpu-memory-utilization 0.9 \
+  --max-model-len 8192 \
+  --quantization awq \
+  --dtype half \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 256 \
+  --enable-prefix-caching \
+  --enable-chunked-prefill \
+  --api-key $VLLM_API_KEY \
+  --host 0.0.0.0 --port 8000
+
+# Client usage
+from openai import OpenAI
+client = OpenAI(base_url="http://llm-server:8000/v1", api_key="xxx")
+response = client.chat.completions.create(
+    model="meta-llama/Llama-2-7b-chat-hf",
+    messages=[{"role": "user", "content": "Explain RAG in 3 sentences"}],
+    temperature=0.7, max_tokens=256, stream=True,
+)
+</code></pre>
+
+          <h3>Autoscaling for Inference</h3>
+          <ul>
+            <li><strong>KEDA + Prometheus:</strong> Scale on request queue length, GPU utilization, custom metrics.</li>
+            <li><strong>Cloud-managed:</strong> SageMaker Serverless/Async Inference, Vertex AI Prediction (autoscaling), Azure ML Managed Endpoints, OCI Model Deployment.</li>
+            <li><strong>Scale-to-zero:</strong> SageMaker Serverless, Cloud Run, Azure Container Apps — cost-effective for sporadic traffic.</li>
+            <li><strong>GPU node autoscaling:</strong> Cluster Autoscaler (CA) + GPU node pools; Karpenter for faster provisioning.</li>
+          </ul>
+
+          <h3>Code Example: FastAPI + vLLM with Request Batching</h3>
+          <pre><code>from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+import httpx
+import asyncio
+
+app = FastAPI()
+VLLM_URL = "http://vllm:8000/v1"
+
+class ChatRequest(BaseModel):
+    messages: list[dict]
+    temperature: float = 0.7
+    max_tokens: int = 512
+    stream: bool = False
+
+@app.post("/chat")
+async def chat(req: ChatRequest):
+    async with httpx.AsyncClient(timeout=60.0) as client:
+        payload = {
+            "model": "meta-llama/Llama-2-7b-chat-hf",
+            "messages": req.messages,
+            "temperature": req.temperature,
+            "max_tokens": req.max_tokens,
+            "stream": req.stream,
+        }
+        if req.stream:
+            async def stream_response():
+                async with client.stream("POST", f"{VLLM_URL}/chat/completions", json=payload) as resp:
+                    async for chunk in resp.aiter_text():
+                        yield chunk
+            return StreamingResponse(stream_response(), media_type="text/event-stream")
+        else:
+            resp = await client.post(f"{VLLM_URL}/chat/completions", json=payload)
+            return resp.json()
+</code></pre>
+        </section>
+
+        <section id="llm-rag">
+          <h2>LLM Era: RAG, Vector Databases, Embeddings, Agentic Pipelines</h2>
+
+          <h3>RAG Architecture Deep Dive</h3>
+          <p>Retrieval-Augmented Generation grounds LLM outputs in authoritative, up-to-date knowledge.</p>
+
+          <h4>Pipeline Stages</h4>
+          <ol>
+            <li><strong>Ingestion:</strong> Documents (PDF, HTML, MD, code) → Text extraction (PyMuPDF, Unstructured, Tika).</li>
+            <li><strong>Chunking:</strong> Fixed-size (512-1024 tokens), semantic (heading-aware), recursive, agentic (LLM-assisted). Overlap 10-20%.</li>
+            <li><strong>Embedding:</strong> Sentence transformers (BGE, E5, GTE) or API (text-embedding-3-large, Cohere, Voyage). Batch for throughput.</li>
+            <li><strong>Indexing:</strong> Vector DB (HNSW, IVF) + optional BM25 for hybrid search. Metadata filtering (tenant, date, source).</li>
+            <li><strong>Retrieval:</strong> Dense (cosine/inner product), sparse (BM25), hybrid (RRF), multi-vector (ColBERT), reranking (cross-encoder, LLM).</li>
+            <li><strong>Context Construction:</strong> Token budget allocation, citation insertion, deduplication, ordering.</li>
+            <li><strong>Generation:</strong> LLM with retrieved context, citations, guardrails (NeMo, Guardrails AI).</li>
+          </ol>
+
+          <h3>Vector Database Selection</h3>
+          <table>
+            <thead>
+              <tr><th>DB</th><th>Best For</th><th>Scalability</th><th>Managed Cloud</th><th>Features</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Pinecone</td><td>Fully managed, low ops</td><td>Serverless</td><td>AWS, GCP, Azure</td><td>Namespaces, metadata filter, hybrid</td></tr>
+              <tr><td>Weaviate</td><td>Open source, GraphQL</td><td>K8s, Cloud</td><td>WCS, Cloud</td><td>Modules (text2vec), hybrid, multi-tenancy</td></tr>
+              <tr><td>Qdrant</td><td>Rust, performance</td><td>K8s, Cloud</td><td>Qdrant Cloud</td><td>Payload filtering, quantization, multivector</td></tr>
+              <tr><td>Milvus</td><td>Billion-scale</td><td>K8s, Cloud</td><td>Zilliz Cloud</td><td>Partitions, GPU index, hybrid</td></tr>
+              <tr><td>pgvector</td><td>PostgreSQL users</td><td>Vertical</td><td>RDS, Cloud SQL, AlloyDB</td><td>HNSW, IVFFlat, JSONB metadata</td></tr>
+              <tr><td>Elasticsearch/OpenSearch</td><td>Hybrid search</td><td>Horizontal</td><td>ES Cloud, OpenSearch Service</td><td>BM25 + kNN, SQL, aggregations</td></tr>
+              <tr><td>Redis</td><td>Low latency</td><td>Cluster</td><td>Redis Cloud</td><td>HNSW, hybrid, JSON, geo</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Embedding Model Selection</h3>
+          <table>
+            <thead>
+              <tr><th>Model</th><th>Dim</th><th>MTEB Rank</th><th>Max Seq</th><th>License</th><th>Best For</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>text-embedding-3-large</td><td>3072</td><td>#1</td><td>8192</td><td>Proprietary</td><td>Highest quality, cost-insensitive</td></tr>
+              <tr><td>text-embedding-3-small</td><td>1536</td><td>#3</td><td>8192</td><td>Proprietary</td><td>Cost/quality balance</td></tr>
+              <tr><td>BGE-large-en-v1.5</td><td>1024</td><td>#2 open</td><td>512</td><td>MIT</td><td>Open source SOTA</td></tr>
+              <tr><td>E5-large-v2</td><td>1024</td><td>#4 open</td><td>512</td><td>MIT</td><td>Multilingual, retrieval</td></tr>
+              <tr><td>GTE-large-en-v1.5</td><td>1024</td><td>Top 5</td><td>512</td><td>MIT</td><td>General purpose</td></tr>
+              <tr><td>Voyage-large-2</td><td>1536</td><td>Top 3</td><td>16K</td><td>Proprietary</td><td>Long context, code</td></tr>
+              <tr><td>Cohere embed-english-v3.0</td><td>1024</td><td>Top 5</td><td>512</td><td>Proprietary</td><td>Reranking + embedding</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Advanced RAG Patterns</h3>
+          <ul>
+            <li><strong>Hybrid Search:</strong> BM25 + Vector (Reciprocal Rank Fusion). Best for keyword + semantic.</li>
+            <li><strong>Reranking:</strong> Cross-encoder (BGE-reranker, Cohere Rerank) on top-K. 20-30% precision boost.</li>
+            <li><strong>Query Rewriting:</strong> LLM expands/rewrites query → multi-query retrieval → merge.</li>
+            <li><strong>Recursive Retrieval:</strong> Small chunks → parent docs → summary tree. Better for long docs.</li>
+            <li><strong>GraphRAG:</strong> Entity extraction → Knowledge graph → Community summaries → Global queries.</li>
+            <li><strong>Self-RAG / Corrective RAG:</strong> LLM critiques own retrieval → re-retrieves if insufficient.</li>
+            <li><strong>Multi-modal RAG:</strong> CLIP/ SigLIP embeddings for images + text. Tables, charts, diagrams.</li>
+          </ul>
+
+          <h3>Agentic Pipelines</h3>
+          <p>Agents orchestrate tools, memory, and reasoning loops for complex tasks.</p>
+          <pre><code># LangGraph Agent Example (LangChain v0.1+)
+from langgraph.graph import StateGraph, END
+from langchain_core.tools import tool
+from langchain_openai import ChatOpenAI
+
+@tool
+def search_knowledge_base(query: str) -> str:
+    """Search internal docs via vector store."""
+    return vector_store.similarity_search(query, k=5)
+
+@tool
+def query_database(sql: str) -> str:
+    """Execute read-only SQL."""
+    return db.execute(sql).fetchall()
+
+@tool
+def calculate(expression: str) -> float:
+    """Safe math evaluation."""
+    return eval(expression)  # Use safe eval in production
+
+llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+tools = [search_knowledge_base, query_database, calculate]
+
+# ReAct Agent
+def agent_node(state):
+    messages = state["messages"]
+    response = llm.bind_tools(tools).invoke(messages)
+    return {"messages": [response]}
+
+def tool_node(state):
+    last_message = state["messages"][-1]
+    results = []
+    for tool_call in last_message.tool_calls:
+        tool = {t.name: t for t in tools}[tool_call["name"]]
+        result = tool.invoke(tool_call["args"])
+        results.append(ToolMessage(content=str(result), tool_call_id=tool_call["id"]))
+    return {"messages": results}
+
+def should_continue(state):
+    last = state["messages"][-1]
+    return "tools" if last.tool_calls else "end"
+
+workflow = StateGraph(AgentState)
+workflow.add_node("agent", agent_node)
+workflow.add_node("tools", tool_node)
+workflow.set_entry_point("agent")
+workflow.add_conditional_edges("agent", should_continue, {"tools": "tools", "end": END})
+workflow.add_edge("tools", "agent")
+app = workflow.compile()
+
+# Run
+result = app.invoke({"messages": [HumanMessage(content="What's our Q3 revenue per product?")]})
+</code></pre>
+
+          <h3>Production Agent Considerations</h3>
+          <ul>
+            <li><strong>Evaluation:</strong> LLM-as-judge, golden sets, A/B testing, user feedback loops.</li>
+            <li><strong>Guardrails:</strong> Input/output validation, PII detection, topic restrictions, hallucination detection.</li>
+            <li><strong>Observability:</strong> LangSmith, Langfuse, Phoenix, Weights & Biases — traces, costs, latency, token usage.</li>
+            <li><strong>Cost Control:</strong> Token budgets, model routing (cheap for simple, expensive for complex), caching.</li>
+          </ul>
+        </section>
+
+        <section id="cloud-providers">
+          <h2>Cloud Provider Patterns: AWS, Azure, GCP, OCI</h2>
+
+          <h3>AWS: SageMaker Ecosystem</h3>
+          <ul>
+            <li><strong>SageMaker Studio:</strong> Unified IDE for notebooks, pipelines, experiments.</li>
+            <li><strong>SageMaker Pipelines:</strong> Native CI/CD for ML — steps (Processing, Training, Tuning, Register, Deploy).</li>
+            <li><strong>SageMaker Feature Store:</strong> Online (Redis) + Offline (S3). Point-in-time joins.</li>
+            <li><strong>SageMaker Model Registry:</strong> Versioning, approval, lineage, auto-deployment.</li>
+            <li><strong>SageMaker Endpoints:</strong> Real-time (multi-model, serverless, async), Serverless Inference (scale-to-zero).</li>
+            <li><strong>SageMaker JumpStart:</strong> Pre-trained models (Llama, Falcon, Mistral, BERT) with 1-click deploy.</li>
+            <li><strong>Trainium/Inferentia:</strong> Custom ASICs for training/inference — Neuron SDK, 40-50% cost savings.</li>
+            <li><strong>Bedrock:</strong> Managed foundation models (Claude, Titan, Llama, Cohere) — no infra management.</li>
+          </ul>
+
+          <h3>Azure: Azure ML + AI Studio</h3>
+          <ul>
+            <li><strong>Azure ML:</strong> Workspaces, compute clusters (CPU/GPU/ND-series), managed endpoints.</li>
+            <li><strong>MLflow Integration:</strong> Native tracking, model registry, projects — open source compatible.</li>
+            <li><strong>Prompt Flow:</strong> Visual LLM pipeline builder (LangChain/Semantic Kernel integration).</li>
+            <li><strong>AI Studio:</strong> Unified playground for Azure OpenAI, Llama, Mistral, Phi — eval, deploy.</li>
+            <li><strong>Model Catalog:</strong> 1600+ models (OpenAI, Meta, Mistral, Hugging Face, NVIDIA).</li>
+            <li><strong>Managed Online Endpoints:</strong> Blue/green, canary, traffic splitting, auto-scaling.</li>
+            <li><strong>ND-series / NC-series:</strong> A100, H100, V100 GPUs; NDv5 (8x H100 NVLink).</li>
+            <li><strong>AI Infrastructure:</strong> Cluster manager, job scheduler, quota management.</li>
+          </ul>
+
+          <h3>GCP: Vertex AI</h3>
+          <ul>
+            <li><strong>Vertex AI Pipelines:</strong> Kubeflow-based, serverless, Cloud Build integration.</li>
+            <li><strong>Vertex AI Feature Store:</strong> Online (Bigtable) + Offline (BigQuery). Sync schedules.</li>
+            <li><strong>Vertex AI Model Registry:</strong> Versioning, aliases (champion/challenger), evaluation metrics.</li>
+            <li><strong>Vertex AI Prediction:</strong> Managed endpoints, GPUs (A100, TPU), autoscaling, private endpoints.</li>
+            <li><strong>Model Garden:</strong> 150+ models (Gemini, Gemma, Llama, Anthropic, open source).</li>
+            <li><strong>TPUs:</strong> v5e, v5p, v6e — cost-effective for large-scale training/inference.</li>
+            <li><strong>Vertex AI Search/Conversational:</strong> Managed RAG (data stores, conversation agents).</li>
+            <li><strong>BigQuery ML:</strong> SQL-based ML — train/inference inside BigQuery (no data movement).</li>
+          </ul>
+
+          <h3>OCI: Data Science + AI</h3>
+          <ul>
+            <li><strong>Data Science Service:</strong> Managed notebooks, jobs, model deployment, model catalog.</li>
+            <li><strong>MLflow Integration:</strong> Managed tracking server, artifact store (Object Storage).</li>
+            <li><strong>Model Deployment:</strong> REST endpoints, autoscaling, GPU shapes (A100, H100).</li>
+            <li><strong>Generative AI Service:</strong> Managed Cohere, Llama, custom fine-tuning, dedicated AI clusters.</li>
+            <li><strong>Data Labeling:</strong> Integrated annotation workforce.</li>
+            <li><strong>Bare Metal GPU:</strong> BM.GPU.A100, BM.GPU.H100 — no virtualization overhead.</li>
+            <li><strong>Cost Advantage:</strong> Consistently 30-50% lower than hyperscalers for equivalent GPU.</li>
+          </ul>
+
+          <h3>Multi-Cloud / Hybrid Patterns</h3>
+          <ul>
+            <li><strong>Portable Pipelines:</strong> Kubeflow, Dagster, Airflow on Kubernetes — run anywhere.</li>
+            <li><strong>MLflow + Object Storage:</strong> Central tracking, artifacts in S3/GCS/ADLS/OCI — single pane of glass.</li>
+            <li><strong>Federated Model Registry:</strong> Sync model metadata across clouds; deploy closest to data.</li>
+            <li><strong>Data Gravity:</strong> Train where data lives; replicate only model artifacts.</li>
+            <li><strong>Disaster Recovery:</strong> Cross-region model artifact replication; warm standby endpoints.</li>
+          </ul>
+        </section>
+
+        <section id="mlops">
+          <h2>MLOps: CI/CD, Testing, Monitoring, Drift Detection</h2>
+
+          <h3>CI/CD/CT (Continuous Training) Pipeline</h3>
+          <pre><code># GitHub Actions + MLflow + Docker + Kubernetes
+name: ML Pipeline CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths: ['ml/**', 'infra/**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -r ml/requirements.txt
+      - run: ruff check ml/
+      - run: pytest ml/tests/ -v --cov=ml --cov-fail-under=80
+
+  train:
+    needs: lint-test
+    runs-on: self-hosted-gpu
+    if: github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Train Model
+        run: |
+          mlflow run . -P epoch=10 -P lr=2e-4
+      - name: Evaluate & Gate
+        run: |
+          python ml/evaluate.py --run-id ${{ steps.mlflow.outputs.run_id }} \
+            --threshold-perplexity 2.0 --threshold-latency-ms 200
+      - name: Register Model
+        if: success()
+        run: |
+          mlflow models register -m runs:/${{ steps.mlflow.outputs.run_id }}/model \
+            -n customer-support-llm --tags "stage=staging"
+
+  deploy-staging:
+    needs: train
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Build & Push Docker
+        run: |
+          docker build -t ml-model:staging-${{ github.sha }} -f Dockerfile.inference .
+          docker push registry.io/ml-model:staging-${{ github.sha }}
+      - name: Deploy to K8s (Staging)
+        run: |
+          helm upgrade --install model-staging ./helm/model \
+            --set image.tag=staging-${{ github.sha }} \
+            --set replicaCount=2 --namespace staging
+
+  deploy-prod:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Promote Model
+        run: |
+          mlflow model transition -n customer-support-llm -v latest --stage Production
+      - name: Deploy to Production
+        run: |
+          helm upgrade --install model-prod ./helm/model \
+            --set image.tag=staging-${{ github.sha }} \
+            --set replicaCount=6 --set autoscaling.maxReplicas=20 \
+            --namespace production
+</code></pre>
+
+          <h3>ML Testing Pyramid</h3>
+          <ul>
+            <li><strong>Unit Tests:</strong> Feature transformations, custom layers, loss functions, data loaders.</li>
+            <li><strong>Integration Tests:</strong> End-to-end training step, checkpoint save/load, inference forward pass.</li>
+            <li><strong>Data Tests:</strong> Schema validation (Great Expectations), distribution checks, freshness SLAs.</li>
+            <li><strong>Model Tests:</strong> Accuracy thresholds, slice-based evaluation (fairness), adversarial robustness, OOD detection.</li>
+            <li><strong>Contract Tests:</strong> API schema (Pydantic/OpenAPI), latency SLOs, output format.</li>
+            <li><strong>A/B / Shadow Tests:</strong> Canary deployment, shadow traffic mirroring, statistical significance.</li>
+          </ul>
+
+          <h3>Monitoring & Observability</h3>
+          <table>
+            <thead>
+              <tr><th>Signal</th><th>Metrics</th><th>Tools</th><th>Alerts</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Data Quality</td><td>Schema violations, null rates, distribution shift, freshness</td><td>Great Expectations, Deequ, TFDV, Monte Carlo</td><td>Schema violation > 0, KS-test p &lt; 0.01</td></tr>
+              <tr><td>Model Quality</td><td>Accuracy, F1, AUC, perplexity, BLEU, custom business metrics</td><td>MLflow, W&B, Vertex AI, SageMaker, LangSmith</td><td>Metric drop > 5% vs baseline</td></tr>
+              <tr><td>Data Drift</td><td>PSI, KS-test, JS-divergence, embedding drift (cosine shift)</td><td>Evidently, WhyLabs, Arize, Fiddler, Vertex AI</td><td>PSI > 0.2, embedding cosine < 0.95</td></tr>
+              <tr><td>Concept Drift</td><td>Label distribution shift, performance decay over time</td><td>Custom retraining triggers, NannyML</td><td>Performance drop > 10%</td></tr>
+              <tr><td>Infrastructure</td><td>GPU utilization, memory, latency (p50/p95/p99), throughput, error rate</td><td>Prometheus, Grafana, CloudWatch, Datadog</td><td>p99 latency > SLO, GPU util < 30%</td></tr>
+              <tr><td>Cost</td><td>Training cost/run, inference cost/1k tokens, GPU-hour cost</td><td>FinOps tools, Cloud provider billing</td><td>Cost/run > budget, cost/token > threshold</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Drift Detection in Practice</h3>
+          <pre><code># Evidently AI Data Drift Report (run daily via Airflow/Dagster)
+from evidently.report import Report
+from evidently.metric_preset import DataDriftPreset, DataQualityPreset
+from evidently.test_suite import TestSuite
+from evidently.tests import TestNumberOfDriftedColumns
+
+def generate_drift_report(reference_df, current_df, output_path):
+    report = Report(metrics=[DataDriftPreset(), DataQualityPreset()])
+    report.run(reference_data=reference_df, current_data=current_df)
+    report.save_html(output_path)
+
+    # Automated test gate
+    suite = TestSuite(tests=[TestNumberOfDriftedColumns(threshold=0.3)])
+    suite.run(reference_data=reference_df, current_data=current_df)
+    if not suite.as_dict()["tests"][0]["status"] == "SUCCESS":
+        raise RuntimeError("Data drift detected — trigger retraining pipeline")
+
+# Embedding drift (for RAG/embeddings)
+from evidently.metric_preset import EmbeddingDriftMetric
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer("BAAI/bge-large-en-v1.5")
+ref_embeddings = model.encode(ref_texts)
+curr_embeddings = model.encode(curr_texts)
+
+drift_report = Report(metrics=[EmbeddingDriftMetric(threshold=0.1)])
+drift_report.run(reference_data={"embeddings": ref_embeddings}, 
+                 current_data={"embeddings": curr_embeddings})
+</code></pre>
+
+          <h3>LLM-Specific Monitoring (LLMOps)</h3>
+          <ul>
+            <li><strong>Token Usage:</strong> Prompt/completion tokens, cost per request, cache hit rate.</li>
+            <li><strong>Quality:</strong> LLM-as-judge (GPT-4o as evaluator), hallucination rate (SelfCheckGPT), factuality.</li>
+            <li><strong>Safety:</strong> PII leakage, toxicity, prompt injection attempts, refusal rate.</li>
+            <li><strong>RAG Metrics:</strong> Retrieval precision@k, answer relevance, faithfulness, context utilization.</li>
+            <li><strong>Tools:</strong> LangSmith, Langfuse, Phoenix (Arize), Weights & Biases, Helicone, Portkey.</li>
+          </ul>
+        </section>
+
+        <section id="getting-started">
+          <h2>Getting Started: A Practical Roadmap</h2>
+
+          <h3>Phase 1: Foundations (Weeks 1-4)</h3>
+          <ul>
+            <li>Set up MLflow tracking + artifact store (S3/GCS/ADLS/OCI).</li>
+            <li>Containerize training/inference (Docker, multi-stage builds).</li>
+            <li>Implement feature store (Feast on Redis + S3/BigQuery).</li>
+            <li>Establish data validation (Great Expectations) on all ingestion.</li>
+            <li>Create baseline model registry with staging/production stages.</li>
+          </ul>
+
+          <h3>Phase 2: Automation (Weeks 5-8)</h3>
+          <ul>
+            <li>Build CI/CD for training (GitHub Actions / GitLab CI / Azure DevOps).</li>
+            <li>Automate hyperparameter tuning (Optuna + MLflow).</li>
+            <li>Implement model evaluation gates (accuracy, latency, drift).</li>
+            <li>Deploy staging endpoint with autoscaling (K8s + KEDA or managed).</li>
+            <li>Set up monitoring: data drift, model drift, infrastructure, cost.</li>
+          </ul>
+
+          <h3>Phase 3: LLM/RAG Integration (Weeks 9-12)</h3>
+          <ul>
+            <li>Deploy vector database (pgvector for start, Pinecone/Qdrant for scale).</li>
+            <li>Build RAG pipeline: ingestion → chunking → embedding → indexing → retrieval.</li>
+            <li>Add reranking (BGE-reranker, Cohere Rerank) and citation generation.</li>
+            <li>Deploy LLM serving (vLLM/TGI on GPU, or Bedrock/Azure OpenAI/Vertex AI).</li>
+            <li>Implement guardrails, evaluation (LangSmith), and cost tracking.</li>
+          </ul>
+
+          <h3>Phase 4: Agentic & Advanced (Weeks 13-16)</h3>
+          <ul>
+            <li>Build agent workflows (LangGraph) for multi-step reasoning.</li>
+            <li>Implement tool ecosystem (SQL, API, code execution, search).</li>
+            <li>Add long-term memory (vector store + summarization).</li>
+            <li>Deploy evaluation suite (golden sets, LLM-as-judge, user feedback).</li>
+            <li>Optimize: quantization (AWQ/GPTQ), speculative decoding, caching.</li>
+          </ul>
+
+          <h3>Key Principles to Remember</h3>
+          <ol>
+            <li><strong>Start simple:</strong> Classical ML before deep learning before LLMs. Prove value at each step.</li>
+            <li><strong>Version everything:</strong> Data, features, code, models, configs, prompts.</li>
+            <li><strong>Automate gates:</strong> No manual promotion. Metrics-driven or blocked.</li>
+            <li><strong>Monitor from day one:</strong> Drift detection is cheaper than retraining.</li>
+            <li><strong>Cost-aware from start:</strong> Track $/prediction, optimize before scaling.</li>
+            <li><strong>Security & Compliance:</strong> PII detection, model cards, audit logs, access control.</li>
+            <li><strong>Team ownership:</strong> ML engineers own pipelines end-to-end; platform team provides primitives.</li>
+          </ol>
+        </section>
 
         <div class="blog-tags">
           <div class="blog-tags-title">Topics &amp; Tags</div>
           <div class="blog-tags-list">
             <span class="blog-tag">MLOps</span>
+            <span class="blog-tag">LLMOps</span>
             <span class="blog-tag">Machine Learning</span>
-            <span class="blog-tag">Cloud</span>
+            <span class="blog-tag">Deep Learning</span>
+            <span class="blog-tag">LLM</span>
+            <span class="blog-tag">RAG</span>
+            <span class="blog-tag">Vector Databases</span>
+            <span class="blog-tag">Embeddings</span>
+            <span class="blog-tag">Transformers</span>
+            <span class="blog-tag">Fine-tuning</span>
             <span class="blog-tag">Kubernetes</span>
+            <span class="blog-tag">AWS</span>
+            <span class="blog-tag">Azure</span>
+            <span class="blog-tag">GCP</span>
+            <span class="blog-tag">OCI</span>
+            <span class="blog-tag">MLflow</span>
+            <span class="blog-tag">Kubeflow</span>
+            <span class="blog-tag">vLLM</span>
+            <span class="blog-tag">LangGraph</span>
+            <span class="blog-tag">Agentic AI</span>
             <span class="blog-tag">Data Pipelines</span>
+            <span class="blog-tag">Feature Stores</span>
           </div>
         </div>
 
@@ -101,5 +976,3 @@
   <script src="../../js/contact-flag.js"></script>
 </body>
 </html>
-
-
