@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A comprehensive technical guide to Event-Driven Architecture (EDA) and how it relates to structural patterns (Modular Monolith, SOA, Serverless, Microkernel, Micro Frontends) and operational patterns (Pipe-and-Filter, Space-Based, Actor Model, CQRS & Event Sourcing).">
+  <meta name="author" content="Antony Britto C J">
+  <title>Event-Driven Architecture and Its Architectural Cousins | Antony Britto C J</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../post.css">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="../../index.html" class="nav__logo">AB<span class="nav__logo-accent">.</span></a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="../../index.html#about">About</a></li>
+        <li><a href="../../index.html#expertise">Expertise</a></li>
+        <li><a href="../../index.html#experience">Experience</a></li>
+        <li><a href="../../index.html#projects">Projects</a></li>
+        <li><a href="../../index.html#certifications">Certifications</a></li>
+        <li><a href="../index.html">Blog</a></li>
+        <li><a href="../../index.html#contact" class="nav__cta">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="blog-post">
+    <div class="container">
+      <article class="blog-content blog-content--wide">
+        <div class="blog-header">
+          <h1 class="blog-title">Event-Driven Architecture and Its Architectural Cousins</h1>
+          <div class="blog-meta">
+            <div class="blog-meta-item">📅 December 4, 2026</div>
+            <div class="blog-meta-item">⏱️ 22 min read</div>
+          </div>
+        </div>
+
+        <p class="blog-lead">Event-Driven Architecture (EDA) is not an island. It is a way of moving information through a system that overlaps with — and is frequently confused with — patterns that solve entirely different problems. This guide separates the two axes of architectural decision-making: how you <em>structure and split code</em> versus how you <em>manage data flow</em>, and shows where EDA genuinely belongs.</p>
+
+        <nav class="reckoner-toc" id="reckoner-contents" aria-label="Table of contents">
+          <h2>Contents</h2>
+          <ol>
+            <li><a href="#two-axes">Two Axes of Architecture</a></li>
+            <li><a href="#what-is-eda">What Event-Driven Architecture Actually Is</a></li>
+            <li><a href="#structural-parallels">Structural Parallels: Code Organization &amp; Splitting</a>
+              <ol>
+                <li><a href="#modular-monolith">Modular Monolith</a></li>
+                <li><a href="#soa">Service-Oriented Architecture (SOA)</a></li>
+                <li><a href="#serverless">Serverless (FaaS)</a></li>
+                <li><a href="#microkernel">Microkernel (Plug-in) Architecture</a></li>
+                <li><a href="#micro-frontends">Micro Frontends</a></li>
+              </ol>
+            </li>
+            <li><a href="#operational-parallels">Operational Parallels: Data Flow &amp; Decoupled Processing</a>
+              <ol>
+                <li><a href="#pipe-and-filter">Pipe-and-Filter Architecture</a></li>
+                <li><a href="#space-based">Space-Based Architecture</a></li>
+                <li><a href="#actor-model">Actor Model (Reactive Systems)</a></li>
+                <li><a href="#cqrs-event-sourcing">CQRS &amp; Event Sourcing</a></li>
+              </ol>
+            </li>
+            <li><a href="#summary-table">Summary Comparison Table</a></li>
+            <li><a href="#choosing">How to Choose: Decision Heuristics</a></li>
+            <li><a href="#conclusion">Conclusion: Patterns Compose</a></li>
+          </ol>
+        </nav>
+
+        <section id="two-axes">
+          <h2>Two Axes of Architecture</h2>
+          <p>Most architectural confusion comes from collapsing two independent decisions into one. The first axis is <strong>structural</strong>: how do you partition the codebase, and what are the deployment and ownership boundaries? The second axis is <strong>operational</strong>: how does information move between components, and what is the coupling model in time and space?</p>
+          <p>EDA lives almost entirely on the second axis. It is a data-flow style in which producers emit events and consumers react, without the producer knowing who consumes. That makes EDA a <em>complement</em> to structural patterns, not a competitor. You can build a Modular Monolith that is internally event-driven, or a Microservices system that uses request/response RPC and is not event-driven at all. The two axes are orthogonal, and the strongest architectures make deliberate choices on both.</p>
+          <div class="blog-architecture">
+            <p><strong>Structural axis:</strong> Modular Monolith → SOA → Microservices / Serverless / Microkernel / Micro Frontends<br>
+               <strong>Operational axis:</strong> Request/Response → Pipe-and-Filter → EDA → Space-Based → Actor Model → CQRS / Event Sourcing</p>
+          </div>
+        </section>
+
+        <section id="what-is-eda">
+          <h2>What Event-Driven Architecture Actually Is</h2>
+          <p>At its core, EDA defines a system where <strong>significant state changes are captured as immutable events</strong> and propagated to interested consumers. The defining properties are temporal decoupling (producer and consumer need not be alive at the same time), spatial decoupling (they need not know each other's addresses), and often asynchronous, non-blocking delivery.</p>
+          <ul>
+            <li><strong>Event:</strong> A fact that happened in the past, expressed in the past tense ("OrderPlaced", "PaymentFailed"). Events are immutable and append-only.</li>
+            <li><strong>Producer / Publisher:</strong> Emits events to a channel (broker, bus, log) with no knowledge of consumers.</li>
+            <li><strong>Consumer / Subscriber:</strong> Independently subscribes to event types and reacts at its own pace.</li>
+            <li><strong>Channel / Broker:</strong> Kafka, RabbitMQ, SQS/SNS, Event Hubs, Pub/Sub, Kinesis, or an in-process bus.</li>
+          </ul>
+          <p>The trade-off is fundamental: EDA buys loose coupling, scalability, and resilience at the cost of <strong>eventual consistency, harder debugging, and complex operational semantics</strong> (ordering, duplication, replay, dead-letter queues). Every pattern below is best understood relative to that trade.</p>
+        </section>
+
+        <section id="structural-parallels">
+          <h2>Structural Parallels: Code Organization &amp; Splitting</h2>
+          <p>These patterns answer "how do I split and deploy the code?" They are frequently compared to EDA because several of them <em>use</em> events, but their primary concern is structure, not flow.</p>
+
+          <h3 id="modular-monolith">Modular Monolith</h3>
+          <p><strong>Mechanism:</strong> A single deployable unit whose internal modules are strictly bounded and communicate through well-defined interfaces or in-process events. The modules enforce separation without paying the network cost of microservices.</p>
+          <p><strong>Real-world use case:</strong> A mid-size SaaS billing product keeps invoicing, subscriptions, and tax in separate modules that exchange domain events through an in-process bus (e.g., MediatR, Spring ApplicationEvent). It evolves cleanly without premature distribution.</p>
+          <p><strong>Trade-off:</strong> Simplicity and transactional integrity versus a hard ceiling on independent scaling and team autonomy. Scaling the whole monolith to scale one hot module is wasteful.</p>
+          <p><strong>Relation to EDA:</strong> Complementary. The monolith can be internally event-driven while remaining one deployment. EDA gives decoupling <em>within</em> the process; it does not force distribution.</p>
+
+          <h3 id="soa">Service-Oriented Architecture (SOA)</h3>
+          <p><strong>Mechanism:</strong> Coarse-grained services exposing contract-based interfaces (classically SOAP/WSDL, later REST), integrated through an Enterprise Service Bus (ESB) that handles routing, transformation, and orchestration.</p>
+          <p><strong>Real-world use case:</strong> A bank integrates a core banking system, a CRM, and a fraud engine through an ESB that mediates message formats and centralizes governance — common in large, regulated enterprises with heavy vendor software.</p>
+          <p><strong>Trade-off:</strong> Strong governance and reuse versus a centralized bus that becomes a bottleneck and a single point of failure. SOA's central orchestration is the opposite of EDA's decentralized choreography.</p>
+          <p><strong>Relation to EDA:</strong> Cousin, not twin. Both decouple consumers, but SOA classically relies on request/response and a central bus, whereas EDA favors asynchronous choreography. Many "modern SOA" shops layer EDA onto the bus to reduce coupling.</p>
+
+          <h3 id="serverless">Serverless (FaaS)</h3>
+          <p><strong>Mechanism:</strong> Event-triggered, ephemeral functions (Lambda, Azure Functions, Cloud Functions) that run on demand and scale to zero. The unit of deployment is a single function, not a service.</p>
+          <p><strong>Real-world use case:</strong> An image-upload pipeline triggers a thumbnail function on S3 `ObjectCreated` events, a moderation function, and a metadata function — each independently scaled and billed per invocation.</p>
+          <p><strong>Trade-off:</strong> Operational zero-management and per-use cost versus cold starts, execution limits, and fragmented observability across many small functions.</p>
+          <p><strong>Relation to EDA:</strong> Serverless is the most EDA-native structural pattern — functions are frequently wired directly to event sources. But serverless is a <em>deployment</em> model; EDA is the <em>flow</em> model that makes it shine.</p>
+
+          <h3 id="microkernel">Microkernel (Plug-in) Architecture</h3>
+          <p><strong>Mechanism:</strong> A minimal core system plus independent plug-in modules that extend functionality through defined extension points. The core provides the runtime; plug-ins add features without modifying the core.</p>
+          <p><strong>Real-world use case:</strong> An IDE (VS Code, IntelliJ) or a data platform where connectors, transforms, and destinations are plug-ins registered against a stable core — new sources ship without core changes.</p>
+          <p><strong>Trade-off:</strong> Extensibility and isolation versus the complexity of designing stable extension contracts and managing plug-in lifecycle/versioning.</p>
+          <p><strong>Relation to EDA:</strong> Frequently combined — plug-ins subscribe to core events (e.g., "DocumentSaved") to react. EDA is the natural communication mechanism between core and plug-ins, but the pattern's essence is structural extensibility.</p>
+
+          <h3 id="micro-frontends">Micro Frontends</h3>
+          <p><strong>Mechanism:</strong> The frontend analog of microservices — a web application composed of independently developed and deployed UI fragments, integrated at build time (composition) or runtime (web components, iframes, module federation).</p>
+          <p><strong>Real-world use case:</strong> A large e-commerce site where the catalog, cart, and checkout teams ship independently, integrated by a shell app that composes their bundles and shares a design system.</p>
+          <p><strong>Trade-off:</strong> Team autonomy and independent release versus integration overhead, duplicated dependencies, and inconsistent UX if governance is weak.</p>
+          <p><strong>Relation to EDA:</strong> Mostly structural, but increasingly event-driven in the browser — fragments communicate via a shared event bus or custom events to stay decoupled at runtime.</p>
+        </section>
+
+        <section id="operational-parallels">
+          <h2>Operational Parallels: Data Flow &amp; Decoupled Processing</h2>
+          <p>These patterns answer "how does information move and get processed?" This is EDA's home turf, and the distinctions here are subtle but decisive.</p>
+
+          <h3 id="pipe-and-filter">Pipe-and-Filter Architecture</h3>
+          <p><strong>Mechanism:</strong> A chain of processing steps (filters) connected by conduits (pipes). Each filter transforms data and passes it downstream; filters are independent and reusable. Classic Unix shell pipelines are the canonical example.</p>
+          <p><strong>Real-world use case:</strong> A log-processing pipeline: `collect → parse → enrich → index`, where each stage is a replaceable filter (Fluentd/Logstash, Apache Flink operators, AWS Data Pipeline).</p>
+          <p><strong>Trade-off:</strong> Composability and incremental processing versus limited support for complex interaction patterns and the overhead of serializing between stages.</p>
+          <p><strong>Relation to EDA:</strong> Pipe-and-Filter is EDA's simpler, more structured sibling. Filters can be event consumers, but classic pipes are often synchronous and one-directional. EDA generalizes this with a broker, many-to-many subscriptions, and temporal decoupling.</p>
+
+          <h3 id="space-based">Space-Based Architecture</h3>
+          <p><strong>Mechanism:</strong> Processing units share an in-memory data grid ("space") rather than a central database. Data is partitioned and replicated across nodes; work is done where the data lives to avoid scaling the database.</p>
+          <p><strong>Real-world use case:</strong> A high-volume trading or ticketing platform uses a distributed cache (Hazelcast, Apache Ignite, GigaSpaces) to hold state in-memory, scaling linearly by adding nodes to handle extreme concurrency.</p>
+          <p><strong>Trade-off:</strong> Elastic scalability and low latency versus the complexity of maintaining consistency and durability across an in-memory, replicated state.</p>
+          <p><strong>Relation to EDA:</strong> Space-Based is often event-driven internally — nodes react to data changes in the grid. EDA supplies the change-notification flow; Space-Based supplies the data locality and state distribution.</p>
+
+          <h3 id="actor-model">Actor Model (Reactive Systems)</h3>
+          <p><strong>Mechanism:</strong> The unit of computation is the actor — an entity with private state and a mailbox that processes messages one at a time. Actors communicate only via asynchronous messages and can create child actors. No shared memory; location transparency enables distribution.</p>
+          <p><strong>Real-world use case:</strong> A massively concurrent chat or IoT system (Akka, Erlang/OTP, Orleans) where millions of stateful actors each manage a session or device, processing messages without locks.</p>
+          <p><strong>Trade-off:</strong> Superb concurrency and fault isolation (let-it-crash supervision) versus the mental shift of message-passing and the difficulty of reasoning about global state.</p>
+          <p><strong>Relation to EDA:</strong> The Actor Model is arguably the purest form of EDA at the computation level — actors are event-driven by construction. The difference is granularity: actors are fine-grained, in-memory, and often single-process, while EDA typically implies a durable, distributed broker.</p>
+
+          <h3 id="cqrs-event-sourcing">CQRS &amp; Event Sourcing</h3>
+          <p><strong>Mechanism:</strong> CQRS separates the write model (commands) from the read model (queries), allowing independent scaling and optimization. Event Sourcing goes further: instead of storing current state, it persists the <em>sequence of events</em> as the source of truth, from which any read model can be rebuilt by replay.</p>
+          <p><strong>Real-world use case:</strong> A banking ledger or audit-critical system stores every transaction as an immutable event; read-optimized projections serve dashboards, while the event log provides a perfect audit trail and temporal queries ("state as of last Tuesday").</p>
+          <p><strong>Trade-off:</strong> Powerful auditability, replay, and read/write scaling versus eventual consistency, projection maintenance, and the difficulty of evolving event schemas over time.</p>
+          <p><strong>Relation to EDA:</strong> Event Sourcing is EDA taken to its logical conclusion — events are not just notifications but the canonical data model. CQRS is the read/write split that EDA naturally enables. They are the deepest expression of the operational axis.</p>
+        </section>
+
+        <section id="summary-table">
+          <h2>Summary Comparison Table</h2>
+          <p>Use this as a quick reference when an architect asks "which pattern, and how does it relate to EDA?"</p>
+          <div class="cloud-compare-wrap">
+            <table class="cloud-compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Pattern</th>
+                  <th scope="col">Axis</th>
+                  <th scope="col">Closest Cousin</th>
+                  <th scope="col">Best Use Case</th>
+                  <th scope="col">Main Trade-off</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Modular Monolith</th>
+                  <td>Structural</td>
+                  <td>In-process EDA</td>
+                  <td>Simplicity with clean module boundaries</td>
+                  <td>Ceiling on independent scaling</td>
+                </tr>
+                <tr>
+                  <th scope="row">SOA</th>
+                  <td>Structural</td>
+                  <td>EDA via central bus</td>
+                  <td>Governed integration of vendor systems</td>
+                  <td>ESB bottleneck / SPOF</td>
+                </tr>
+                <tr>
+                  <th scope="row">Serverless (FaaS)</th>
+                  <td>Structural</td>
+                  <td>EDA (event-triggered)</td>
+                  <td>Event-driven, scale-to-zero workloads</td>
+                  <td>Cold starts, fragmented ops</td>
+                </tr>
+                <tr>
+                  <th scope="row">Microkernel</th>
+                  <td>Structural</td>
+                  <td>EDA plug-in events</td>
+                  <td>Extensible platforms (IDE, data)</td>
+                  <td>Extension-contract complexity</td>
+                </tr>
+                <tr>
+                  <th scope="row">Micro Frontends</th>
+                  <td>Structural</td>
+                  <td>Browser event bus</td>
+                  <td>Independent UI team autonomy</td>
+                  <td>Integration / UX drift</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pipe-and-Filter</th>
+                  <td>Operational</td>
+                  <td>EDA (simpler sibling)</td>
+                  <td>Linear, staged data transformation</td>
+                  <td>Limited interaction patterns</td>
+                </tr>
+                <tr>
+                  <th scope="row">Space-Based</th>
+                  <td>Operational</td>
+                  <td>EDA + in-memory grid</td>
+                  <td>Extreme concurrency, low latency</td>
+                  <td>State consistency complexity</td>
+                </tr>
+                <tr>
+                  <th scope="row">Actor Model</th>
+                  <td>Operational</td>
+                  <td>EDA (purest form)</td>
+                  <td>Millions of stateful concurrent entities</td>
+                  <td>Message-passing reasoning shift</td>
+                </tr>
+                <tr>
+                  <th scope="row">CQRS &amp; Event Sourcing</th>
+                  <td>Operational</td>
+                  <td>EDA (deepest expression)</td>
+                  <td>Audit-critical, replayable systems</td>
+                  <td>Eventual consistency, schema evolution</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="choosing">
+          <h2>How to Choose: Decision Heuristics</h2>
+          <p>Choosing a pattern is not a loyalty contest; it is a fit function over constraints. A few heuristics that resolve the most common debates:</p>
+          <ul>
+            <li><strong>Choose a Modular Monolith over microservices</strong> when the domain is still being discovered, the team is small, and transactional consistency matters more than independent scaling. Add EDA <em>inside</em> the process to decouple modules without paying network costs.</li>
+            <li><strong>Choose the Actor Model over a Modular Monolith</strong> when you have high-concurrency, stateful, long-lived entities (sessions, devices, game objects) that would otherwise contend on locks. Actors give you isolation and location transparency that a monolith cannot.</li>
+            <li><strong>Choose Serverless over containers</strong> when demand is spiky or intermittent and ops headcount is scarce — and lean on EDA to wire functions to event sources. Avoid it for steady, high-throughput, latency-critical paths where cold starts and per-invocation cost dominate.</li>
+            <li><strong>Choose CQRS &amp; Event Sourcing over a CRUD service</strong> when auditability, temporal queries, or read/write asymmetry are first-class requirements (ledgers, compliance). Avoid it for simple CRUD where the added eventual-consistency complexity buys nothing.</li>
+            <li><strong>Choose Pipe-and-Filter over full EDA</strong> when the flow is linear and one-directional and you want simplicity; graduate to EDA when you need many-to-many subscriptions, temporal decoupling, and replay.</li>
+            <li><strong>Choose Space-Based over a sharded database</strong> when in-memory latency and linear scale-out under extreme concurrency outweigh the cost of managing replicated state.</li>
+          </ul>
+          <p>The recurring theme: <strong>structural patterns decide where the walls go; operational patterns decide how messages cross them.</strong> EDA is the connective tissue on the operational axis, and it composes with almost any structural choice.</p>
+        </section>
+
+        <section id="conclusion">
+          <h2>Conclusion: Patterns Compose</h2>
+          <p>The most important lesson is that these patterns are not mutually exclusive — they are layers. A modern, resilient platform routinely combines them: a <strong>Microservices</strong> architecture (structural) in which each service is a <strong>Modular Monolith</strong> internally, communicates via <strong>EDA</strong> over a durable log (operational), applies <strong>CQRS</strong> to separate reads from writes, uses <strong>Event Sourcing</strong> for the audit-critical core, scales hot paths with <strong>Serverless</strong> functions, and pushes extreme concurrency into an <strong>Actor Model</strong> or <strong>Space-Based</strong> tier.</p>
+          <p>Concretely: an order system might expose a <strong>Micro Frontend</strong> checkout that emits a `CheckoutSubmitted` event to a broker; a <strong>Serverless</strong> function validates inventory; a <strong>CQRS</strong> read model updates the catalog projection; the order aggregate is <strong>Event-Sourced</strong> so every state change is replayable; and a <strong>Pipe-and-Filter</strong> stream enriches events for analytics. Each pattern is doing the job it is best at, and EDA is the common language that lets them cooperate.</p>
+          <p>Architects who internalize the two-axis model stop asking "EDA or microservices?" — a category error — and start asking the right questions: <em>Where should the boundaries be, and how should information flow across them?</em> Answer those two questions deliberately, and the pattern vocabulary becomes a precision instrument rather than a source of confusion.</p>
+        </section>
+
+        <div class="blog-tags">
+          <div class="blog-tags-title">Topics &amp; Tags</div>
+          <div class="blog-tags-list">
+            <span class="blog-tag">Architecture</span>
+            <span class="blog-tag">Event-Driven</span>
+            <span class="blog-tag">EDA</span>
+            <span class="blog-tag">Microservices</span>
+            <span class="blog-tag">Serverless</span>
+            <span class="blog-tag">CQRS</span>
+            <span class="blog-tag">Event Sourcing</span>
+            <span class="blog-tag">Actor Model</span>
+            <span class="blog-tag">Design Patterns</span>
+            <span class="blog-tag">Distributed Systems</span>
+          </div>
+        </div>
+
+        <div class="blog-nav">
+          <a href="../index.html">← Back to All Posts</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="blog-contact-flag" id="blogContactFlag" hidden>
+    <div class="blog-contact-flag__body">
+      <span class="blog-contact-flag__label">Ideas or post requests?</span>
+      <form id="blogContactFlagForm" method="post" action="https://formsubmit.co/e91a6b67557e276576cf2b7d588d8fec">
+        <textarea class="blog-contact-flag__input" id="blogContactFlagMsg" name="message" rows="2" placeholder="Your message..." required></textarea>
+        <button class="blog-contact-flag__send" id="blogContactFlagSend" type="submit">Send</button>
+      </form>
+    </div>
+    <button class="blog-contact-flag__close" id="blogContactFlagClose" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <script src="../../script.js"></script>
+  <script src="../../js/contact-flag.js"></script>
+</body>
+</html>
