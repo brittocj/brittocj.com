@@ -9,6 +9,7 @@
 
 ## AI, Agents & Machine Learning
 
+- [From Python to Production AI Agents: A Complete Guide to Modern AI Engineering](https://brittocj.com/blog/from-python-to-production-ai-agents): From Python to Production AI Agents: A Complete Guide to Modern AI Engineering.
 - [AI Agents Setup: Best Open-Source & Paid Models with 3 Detailed Scenarios](https://brittocj.com/blog/ai-agents-setup-models): AI Agents Setup: Best Open-Source & Paid Models with 3 Detailed Scenarios.
 - [AI Agents & Automation: n8n, WhatsApp WAHA, LangChain, and Advanced Patterns](https://brittocj.com/blog/ai-agents-automation): AI Agents & Automation: n8n, WhatsApp WAHA, LangChain, and Advanced Patterns.
 - [Local Ollama + OpenCode Setup: A Clear Step-by-Step Guide (2026)](https://brittocj.com/blog/local-ollama-opencode-setup): Local Ollama + OpenCode Setup: A Clear Step-by-Step Guide (2026).

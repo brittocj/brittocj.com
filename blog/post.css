@@ -116,18 +116,28 @@
   padding: 20px 24px;
   margin: 24px 0;
   overflow-x: auto;
+  font-family: var(--font-mono);
+  tab-size: 2;
 }
 
 .blog-content pre code {
   background: none;
   padding: 0;
   color: var(--text-secondary);
+  font-family: var(--font-mono);
   font-size: 0.9rem;
   line-height: 1.7;
 }
 
 .blog-content ul {
   margin: 0 0 24px 20px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.blog-content ol {
+  margin: 0 0 24px 20px;
+  padding-left: 0;
   color: var(--text-secondary);
   line-height: 1.8;
 }
@@ -330,6 +340,20 @@
   color: var(--text-secondary);
   font-size: 1rem;
   line-height: 1.7;
+}
+
+.blog-content .blog-kicker {
+  display: inline-block;
+  margin: 84px 0 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+}
+
+.blog-kicker + h2 {
+  margin-top: 6px;
 }
 
 .leadership-section,
