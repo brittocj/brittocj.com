@@ -86,7 +86,7 @@
 
 ## Career & Leadership
 
-- [Leading Technical Teams: From IC to Manager](https://brittocj.com/blog/leading-technical-teams): Leading Technical Teams: From IC to Manager.
+- [Leading Technical Teams: From IC to a Practice Lead](https://brittocj.com/blog/leading-technical-teams): Leading Technical Teams: From IC to a Practice Lead.
 - [Growing Your Cloud Engineering Career: Skills and Mindset](https://brittocj.com/blog/growing-cloud-career): Growing Your Cloud Engineering Career: Skills and Mindset.
 - [Contributing to Open Source: A Guide for Cloud Engineers](https://brittocj.com/blog/contributing-open-source): Contributing to Open Source: A Guide for Cloud Engineers.
 

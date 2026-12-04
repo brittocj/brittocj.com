@@ -109,12 +109,6 @@ EXPANSIONS = {
         <h2>Service Mesh Decision</h2>
         <p>Do not adopt a service mesh because it is trendy. Adopt when you need mutual TLS everywhere, advanced traffic shaping, or consistent observability across polyglot services. Meshes add operational complexity that must be justified.</p>
 """,
-    "leading-technical-teams": """
-        <h2>One-on-Ones That Matter</h2>
-        <p>Ask about blockers, growth goals, and team health. Do not use one-on-ones for status updates that belong in standups. Protect this time. Engineers who feel heard stay longer and perform better.</p>
-        <h2>Technical Decision Records</h2>
-        <p>Document significant architecture decisions with context, options considered, and tradeoffs accepted. Future teams will thank you when they ask why something was built a certain way and you are not available to answer.</p>
-""",
     "microservices-on-aws-eks": """
         <h2>Implementation Checklist</h2>
         <p>Provision EKS with private API endpoints where possible. Enable IRSA for pod-level AWS permissions. Deploy the AWS Load Balancer Controller before exposing services. Configure cluster autoscaling and horizontal pod autoscaling per service. Set resource requests and limits on every deployment.</p>

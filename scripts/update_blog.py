@@ -130,9 +130,9 @@ ARTICLES = [
     {"slug": "technology-trends-2026", "tag": "Innovation", "title": "Technology Trends 2026: What's Shaping the Cloud Landscape",
      "excerpt": "AI integration, quantum computing, edge computing, and emerging architectural patterns.",
      "date_short": "Oct 28, 2025", "date_full": "October 28, 2025", "read_time": "4 min", "sort_key": 20251028},
-    {"slug": "leading-technical-teams", "tag": "Leadership", "title": "Leading Technical Teams: From IC to Manager",
+    {"slug": "leading-technical-teams", "tag": "Leadership", "title": "Leading Technical Teams: From IC to a Practice Lead",
      "excerpt": "Transitioning roles, mentoring, delegation, and building high-performing teams.",
-     "date_short": "Jun 12, 2025", "date_full": "June 12, 2025", "read_time": "5 min", "sort_key": 20250612},
+     "date_short": "Sep 12, 2026", "date_full": "September 12, 2026", "read_time": "6 min", "sort_key": 20260912},
 ]
 
 CLOUD_ARTICLES = {
