@@ -155,17 +155,33 @@
   font-size: 1.1rem !important;
 }
 
-.reckoner-toc ol {
-  margin: 0;
-  padding-left: 20px;
-  columns: 2;
-  column-gap: 32px;
-}
+  .reckoner-toc ol {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+    column-gap: 32px;
+  }
 
-.reckoner-toc li {
-  margin-bottom: 8px;
-  break-inside: avoid;
-}
+  .reckoner-toc ol ol {
+    columns: 1;
+    padding-left: 20px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+
+  .reckoner-toc li {
+    margin-bottom: 8px;
+    break-inside: avoid;
+  }
+
+  .reckoner-toc li::marker {
+    font-weight: 600;
+    color: var(--accent-light);
+  }
+
+  .reckoner-toc ol ol li::marker {
+    color: var(--text-secondary);
+  }
 
 .reckoner-toc a {
   color: var(--accent-light);
@@ -480,6 +496,10 @@
   }
 
   .reckoner-toc ol {
+    columns: 1;
+  }
+
+  .reckoner-toc ol ol {
     columns: 1;
   }
 
