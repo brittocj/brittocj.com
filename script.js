@@ -88,6 +88,7 @@
         .replace(/One Transcendent God/g, '<span class="google-us-gradient">One Transcendent God</span>')
         .replace(/Mahabharata/g, '<span class="google-us-gradient">Mahabharata</span>')
         .replace(/Architecture on Azure/g, '<span class="google-us-gradient">Architecture on Azure</span>')
+        .replace(/Architecture on Amazon EKS/g, '<span class="google-us-gradient">Architecture on Amazon EKS</span>')
         .replace(/DevOps Ready Reckoner/g, '<span class="google-us-gradient">DevOps Ready Reckoner</span>');
       item.appendChild(articleLink);
       tooltipList.appendChild(item);
