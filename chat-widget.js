@@ -159,7 +159,7 @@
   /* ------------------------------------------------------------------
    * Turnstile integration (matches reference behavior)
    * ------------------------------------------------------------------ */
-  var turnstileSitekey = '0x4AAAAAAGwRGIr2Eu_m2luS';
+  var turnstileSitekey = '0x4AAAAAAGwl-ZgL-Axh0nz9';
   var turnstileWidgetId = null;
   var turnstileToken = '';
 
