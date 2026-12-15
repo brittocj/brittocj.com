@@ -421,6 +421,7 @@
       turnstileWidgetId = window.turnstile.render(turnstileEl, {
         sitekey: turnstileSitekey,
         action: turnstileAction,
+        theme: "dark",
         callback: function (t) {
           token = t;
           sendBtn.disabled = !t;
@@ -490,10 +491,22 @@
         );
       }
       var data;
-      try {
-        data = await res.json();
-      } catch {
-        throw new Error("Response was not valid JSON");
+      if ((res.headers.get("content-type") || "").indexOf("text/event-stream") !== -1) {
+        // Streaming (SSE) response: accumulate the data: payloads.
+        var sseText = await res.text();
+        var sseParts = [];
+        sseText.split("\n").forEach(function (line) {
+          if (line.indexOf("data:") === 0) {
+            sseParts.push(line.slice(5).replace(/^ /, ""));
+          }
+        });
+        data = { reply: sseParts.join("\n") };
+      } else {
+        try {
+          data = await res.json();
+        } catch {
+          throw new Error("Response was not valid JSON");
+        }
       }
       if (!data || typeof data.reply !== "string") {
         throw new Error("Something went wrong.");
