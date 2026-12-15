@@ -149,6 +149,16 @@
       font-weight: 500;
       align-self: flex-start;
     }
+    .ak-chat-message--user {
+      align-self: flex-end;
+      background: rgba(59, 130, 246, 0.25);
+      color: var(--text-primary, #f1f5f9);
+    }
+    .ak-chat-message--bot {
+      align-self: flex-start;
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-primary, #f1f5f9);
+    }
     .ak-chat-turnstile {
       padding: 4px 8px;
       background: rgba(17, 24, 39, 0.9);
@@ -217,9 +227,6 @@
   // --- Turnstile configuration (matches ChatWidget.tsx exactly) ---
   var turnstileSitekey = "0x4AAAAAAGwRGIr2Eu_m2luS";
   var turnstileAction = "chat";
-  var turnstileWidgetId = null;
-  var turnstileLoadFailed = false;
-  var token = "";
 
   // --- DOM construction ---
   var root = document.createElement("div");
@@ -262,11 +269,11 @@
 
   var turnstileEl = document.createElement("div");
   turnstileEl.className = "ak-chat-turnstile";
+  turnstileEl.id = "ai-chat-turnstile";
 
   var sendBtn = document.createElement("button");
   sendBtn.className = "ak-chat-send";
   sendBtn.type = "submit";
-  sendBtn.disabled = true;
   sendBtn.textContent = "Send";
 
   form.appendChild(input);
@@ -282,6 +289,9 @@
   root.appendChild(toggle);
   root.appendChild(box);
   document.body.appendChild(root);
+
+  // Greeting message (matches the g9clouds.com reference).
+  addMessage("Hi! Ask me anything about this website or any general topic.", "ak-chat-message--bot");
 
   // --- Helpers ---
   function addMessage(text, className) {
@@ -412,172 +422,83 @@
   }
   loadKnowledgeBase();
 
-  // --- Turnstile rendering (explicit render, matches ChatWidget.tsx) ---
-  function renderTurnstile() {
-    // Only render while the chat box is visible; rendering into a
-    // display:none container produces a zero-size (invisible) widget.
-    if (window.turnstile && turnstileEl && turnstileWidgetId === null) {
-      if (box.style.display !== "flex") return;
-      turnstileWidgetId = window.turnstile.render(turnstileEl, {
+  // --- Turnstile initialization (matches the g9clouds.com reference) ---
+  var aiChatWidgetId = null;
+
+  function initAiChatTurnstile() {
+    if (window.turnstile && document.getElementById("ai-chat-turnstile")) {
+      aiChatWidgetId = window.turnstile.render(document.getElementById("ai-chat-turnstile"), {
         sitekey: turnstileSitekey,
         action: turnstileAction,
-        theme: "dark",
         callback: function (t) {
-          token = t;
-          sendBtn.disabled = !t;
+          window.aiChatToken = t;
         },
         "expired-callback": function () {
-          token = "";
-          sendBtn.disabled = true;
+          window.aiChatToken = "";
         },
         "error-callback": function () {
-          token = "";
-          sendBtn.disabled = true;
+          window.aiChatToken = "";
         },
       });
     }
   }
+  window.addEventListener("load", initAiChatTurnstile);
+  if (window.turnstile) initAiChatTurnstile();
 
-  // --- sendMessage: mirrors ChatWidget.tsx sendMessage exactly ---
-  async function sendMessage(userText, options) {
-    var text = typeof userText === "string" ? userText.trim() : "";
-    if (!text) return;
-    var ui = options.ui;
-    var inputEl = options.input;
-    var tok = options.token;
-    var container = ui.querySelector(".ak-chat-messages");
-    if (!container) {
-      throw new Error("Chat message container not found");
-    }
-
-    var originalDisabled = inputEl.disabled;
-    inputEl.disabled = true;
-    if (inputEl.setAttribute) inputEl.setAttribute("aria-busy", "true");
-
-    var loadingBubble = document.createElement("div");
-    loadingBubble.className = "ak-chat-message ak-chat-message--loading";
-    loadingBubble.setAttribute("role", "status");
-    loadingBubble.textContent = "Thinking…";
-    container.appendChild(loadingBubble);
-
-    try {
-      console.log("turnstile token:", tok);
-      var controller = new AbortController();
-      var timeoutId = setTimeout(function () {
-        controller.abort();
-      }, 15000);
-      var res;
-      try {
-        res = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: text, "cf-turnstile-response": tok }),
-          signal: controller.signal,
-        });
-      } catch (e) {
-        if (e && e.name === "AbortError") throw new Error("Request timed out");
-        throw e;
-      } finally {
-        clearTimeout(timeoutId);
-      }
-      if (!res.ok) {
-        throw new Error(
-          (
-            "Request failed with HTTP " +
-            res.status +
-            " " +
-            res.statusText
-          ).trim(),
-        );
-      }
-      var data;
-      if ((res.headers.get("content-type") || "").indexOf("text/event-stream") !== -1) {
-        // Streaming (SSE) response: accumulate the data: payloads.
-        var sseText = await res.text();
-        var sseParts = [];
-        sseText.split("\n").forEach(function (line) {
-          if (line.indexOf("data:") === 0) {
-            sseParts.push(line.slice(5).replace(/^ /, ""));
-          }
-        });
-        data = { reply: sseParts.join("\n") };
-      } else {
-        try {
-          data = await res.json();
-        } catch {
-          throw new Error("Response was not valid JSON");
-        }
-      }
-      if (!data || typeof data.reply !== "string") {
-        throw new Error("Something went wrong.");
-      }
-      var replyBubble = document.createElement("div");
-      replyBubble.className = "ak-chat-message ak-chat-message--reply";
-      replyBubble.textContent = data.reply;
-      container.appendChild(replyBubble);
-    } catch (err) {
-      var errorBubble = document.createElement("div");
-      errorBubble.className = "ak-chat-message ak-chat-message--error";
-      var message = err instanceof Error ? err.message : "unknown error";
-      errorBubble.textContent = "Sorry, something went wrong: " + message;
-      container.appendChild(errorBubble);
-    } finally {
-      container
-        .querySelectorAll(".ak-chat-message--loading")
-        .forEach(function (el) {
-          el.remove();
-        });
-      inputEl.disabled = originalDisabled;
-      if (inputEl.setAttribute) inputEl.setAttribute("aria-busy", "false");
-      messages.scrollTop = messages.scrollHeight;
-    }
-  }
-
-  // --- handleSubmit: mirrors ChatWidget.tsx handleSubmit exactly ---
+  // --- handleSubmit: mirrors the g9clouds.com reference ---
   function handleSubmit(e) {
     e.preventDefault();
     if (!input || !windowEl) return;
+    var token = window.aiChatToken || "";
     if (!token) {
-      var container = windowEl.querySelector(".ak-chat-messages");
-      if (container) {
-        var note = document.createElement("div");
-        note.className = "ak-chat-message ak-chat-message--error";
-        note.textContent =
-          "Please complete the Turnstile verification to send a message.";
-        container.appendChild(note);
-        messages.scrollTop = messages.scrollHeight;
-      }
+      addMessage(
+        "Please complete the Turnstile verification to send a message.",
+        "ak-chat-message--bot"
+      );
+      messages.scrollTop = messages.scrollHeight;
       return;
     }
     var text = input.value.trim();
     if (!text) return;
+    // Echo the user message.
+    addMessage(text, "ak-chat-message--user");
     input.value = "";
-    // Knowledge grounding: if the published knowledge base has a relevant
-    // fact for the question, answer strictly from it (no hallucinated links/details).
-    var ground = findKnowledgeAnswer(text);
-    if (ground) {
-      addMessage(ground, "ak-chat-message--reply");
-      // Tokens are single-use: clear the token and reset the widget for the next turn.
-      token = "";
-      if (
-        turnstileWidgetId !== undefined &&
-        window.turnstile &&
-        typeof window.turnstile.reset === "function"
-      ) {
-        window.turnstile.reset(turnstileWidgetId);
-      }
-      return;
-    }
+    // Loading indicator (matches the reference: "Thinking...").
+    var loadingDiv = addMessage("Thinking...", "ak-chat-message--bot");
     (async function () {
-      await sendMessage(text, { ui: windowEl, input: input, token: token });
+      try {
+        // Knowledge grounding, if available.
+        var ground = findKnowledgeAnswer(text);
+        if (ground) {
+          loadingDiv.textContent = ground;
+        } else {
+          var res = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: text, "cf-turnstile-response": token })
+          });
+          var data;
+          if ((res.headers.get("content-type") || "").indexOf("text/event-stream") !== -1) {
+            var sseText = await res.text();
+            var sseParts = [];
+            sseText.split("\n").forEach(function (line) {
+              if (line.indexOf("data:") === 0) {
+                sseParts.push(line.slice(5).replace(/^ /, ""));
+              }
+            });
+            data = { reply: sseParts.join("\n") };
+          } else {
+            data = await res.json();
+          }
+          loadingDiv.textContent = data.reply || data.error || "Something went wrong.";
+        }
+      } catch {
+        loadingDiv.textContent = "Network error. Please try again.";
+      }
       // Tokens are single-use: clear the token and reset the widget for the next turn.
-      token = "";
-      if (
-        turnstileWidgetId !== undefined &&
-        window.turnstile &&
-        typeof window.turnstile.reset === "function"
-      ) {
-        window.turnstile.reset(turnstileWidgetId);
+      window.aiChatToken = "";
+      if (aiChatWidgetId !== null && window.turnstile && typeof window.turnstile.reset === "function") {
+        window.turnstile.reset(aiChatWidgetId);
       }
     })();
   }
@@ -588,7 +509,6 @@
       box.style.display = "none";
     } else {
       box.style.display = "flex";
-      renderTurnstile();
     }
   };
   closeBtn.onclick = function () {
@@ -596,20 +516,12 @@
   };
   form.onsubmit = handleSubmit;
 
-  // --- Load Turnstile SDK (explicit render) ---
-  // Do not render eagerly: renderTurnstile() is invoked when the chat
-  // box is opened (toggle click), so the Turnstile widget is created
-  // inside a visible container.
+  // --- Load Turnstile SDK (auto mode; widget is initialized on load) ---
   if (!window.turnstile) {
     var script = document.createElement("script");
-    script.src =
-      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
     script.async = true;
     script.defer = true;
-    script.onload = renderTurnstile;
-    script.onerror = function () {
-      turnstileLoadFailed = true;
-    };
     document.head.appendChild(script);
   }
 })();
