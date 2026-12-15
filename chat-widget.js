@@ -253,7 +253,7 @@
   document.head.appendChild(style);
 
   // --- Turnstile configuration (matches ChatWidget.tsx exactly) ---
-  var turnstileSitekey = "0x4AAAAAAGwRGIr2Eu_m2luS";
+  var turnstileSitekey = "0x4AAAAAAGwl-ZgL-Axh0nz9";
   var turnstileAction = "chat";
 
   // --- DOM construction ---
