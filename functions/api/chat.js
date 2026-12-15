@@ -5,7 +5,7 @@ export async function onRequestPost(context) {
   try {
     body = await request.json();
   } catch {
-    return new Response("Bad Request", { status: 400 });
+    return Response.json({ error: "Bad Request" }, { status: 400 });
   }
 
   const token =
@@ -15,20 +15,15 @@ export async function onRequestPost(context) {
       : body.turnstileToken);
 
   if (typeof token !== "string" || token.length === 0 || token.length > 2048) {
-    return new Response("Forbidden", { status: 403 });
+    return Response.json({ error: "Missing security token" }, { status: 403 });
   }
 
-  const expectedAction = "chat";
   const expectedHostnames = new Set(
-    (env.TURNSTILE_HOSTNAMES ?? "")
+    (env.TURNSTILE_HOSTNAMES ?? "https://brittocj.com,brittocj.com")
       .split(",")
       .map((hostname) => hostname.trim())
       .filter(Boolean),
   );
-
-  if (expectedHostnames.size === 0) {
-    return new Response("Forbidden", { status: 403 });
-  }
 
   let result;
   try {
@@ -47,7 +42,10 @@ export async function onRequestPost(context) {
     if (!r.ok) throw new Error(`siteverify ${r.status}`);
     result = await r.json();
   } catch {
-    return new Response("Forbidden", { status: 403 });
+    return Response.json(
+      { error: "Turnstile verification error" },
+      { status: 403 },
+    );
   }
 
   console.log("siteverify outcome:", JSON.stringify(result));
@@ -55,28 +53,65 @@ export async function onRequestPost(context) {
   if (
     !result ||
     result.success !== true ||
-    result.action !== expectedAction ||
     !expectedHostnames.has(result.hostname)
   ) {
-    return new Response("Forbidden", { status: 403 });
+    return Response.json(
+      { error: `Verification failed (${result?.hostname || "invalid token"})` },
+      { status: 403 },
+    );
   }
 
-  const { message } = body;
+  // Support both messages array (from chat-widget.js) and single message string
+  const chatHistory = Array.isArray(body.messages)
+    ? body.messages.slice(-6)
+    : typeof body.message === "string"
+      ? [{ role: "user", content: body.message }]
+      : [];
 
-  // Runs natively on Cloudflare's GPUs using your free AI binding
+  if (chatHistory.length === 0) {
+    return Response.json({ error: "Empty message" }, { status: 400 });
+  }
+
+  const latestUserMessage = chatHistory[chatHistory.length - 1].content;
+
+  // Optional: Search your website pages if SITE_SEARCH (AI Search) is bound
+  let retrievedContext = "";
+  if (env.SITE_SEARCH) {
+    try {
+      const searchResults = await env.SITE_SEARCH.search({
+        query: latestUserMessage,
+        max_num_results: 4,
+        score_threshold: 0.4,
+      });
+      if (searchResults?.chunks?.length > 0) {
+        retrievedContext = searchResults.chunks
+          .map((c) => `Source (${c.metadata?.url || "Site"}):\n${c.text}`)
+          .join("\n\n---\n\n");
+      }
+    } catch (e) {
+      console.error("SITE_SEARCH error:", e);
+    }
+  }
+
+  const systemPrompt = retrievedContext
+    ? `You are a helpful AI assistant for Antony Britto C J's website (brittocj.com).
+Use the retrieved website content below to answer questions about his work, blog posts, and services accurately. If the question is general, answer helpfully as a general assistant. Keep answers concise.
+
+Retrieved Website Content:
+${retrievedContext}`
+    : "You are a helpful AI assistant for Antony Britto C J's website (brittocj.com). Keep answers concise.";
+
+  if (!env.AI) {
+    return Response.json(
+      { error: "AI binding missing in wrangler.toml" },
+      { status: 500 },
+    );
+  }
+
   const out = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
-    messages: [
-      {
-        role: "system",
-        content:
-          "You are a helpful assistant for this website. Keep answers concise.",
-      },
-      { role: "user", content: message },
-    ],
+    messages: [{ role: "system", content: systemPrompt }, ...chatHistory],
     max_tokens: 512,
   });
-
-  console.log("AI raw:", JSON.stringify(out).slice(0, 400));
 
   const reply =
     out?.response ??
@@ -85,13 +120,10 @@ export async function onRequestPost(context) {
     "";
 
   if (!reply) {
-    return Response.json(
-      {
-        reply:
-          "Sorry, I couldn't generate an answer. Please email info@g9clouds.com.",
-      },
-      { status: 200 },
-    );
+    return Response.json({
+      reply:
+        "Sorry, I couldn't generate an answer. Please email info@g9clouds.com.",
+    });
   }
 
   return Response.json({ reply });
