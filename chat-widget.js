@@ -40,9 +40,9 @@
       bottom: 80px;
       right: 20px;
       z-index: 9999;
-      width: 340px;
-      max-width: calc(100vw - 40px);
-      height: 500px;
+      width: 390px;
+      max-width: calc(100vw - 32px);
+      height: 540px;
       background: linear-gradient(135deg, rgba(26, 34, 52, 0.92), rgba(10, 14, 23, 0.95));
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -163,20 +163,34 @@
       padding: 4px 8px;
       background: rgba(17, 24, 39, 0.9);
       display: flex;
+      align-items: center;
       justify-content: center;
+      flex: 0 0 auto;
+      width: 64px;
+      min-width: 64px;
+      height: 72px;
+      overflow: hidden;
+      border-radius: 10px;
+      position: relative;
+      margin-left: -12px;
     }
     .ak-chat-form {
       display: flex;
+      align-items: stretch;
       border-top: 1px solid var(--border, rgba(148, 163, 184, 0.1));
-      padding: 0.5rem;
+      padding: 12px;
       background: rgba(17, 24, 39, 0.9);
-      gap: 0.5rem;
+      gap: 8px;
     }
     .ak-chat-input {
       flex: 1;
+      min-width: 0;
+      width: auto;
+      height: 72px;
+      resize: none;
       border: 1px solid var(--border, rgba(148, 163, 184, 0.1));
       border-radius: var(--radius, 12px);
-      padding: 0.5rem 0.75rem;
+      padding: 12px;
       font-size: 0.875rem;
       color: var(--text-primary, #f1f5f9);
       background: var(--bg-card, #1a2234);
@@ -197,11 +211,15 @@
       background: linear-gradient(135deg, #3b82f6, #6366f1);
       color: #ffffff;
       border: none;
-      border-radius: var(--radius, 12px);
+      border-radius: 10px;
       padding: 0 1rem;
       cursor: pointer;
       font-weight: 600;
       font-size: 0.875rem;
+      flex: 0 0 auto;
+      width: 76px;
+      min-width: 76px;
+      height: 72px;
       transition: var(--transition, 0.3s cubic-bezier(0.4, 0, 0.2, 1));
     }
     .ak-chat-send:disabled {
@@ -219,6 +237,16 @@
       .ak-chat-box {
         height: 70vh;
         max-height: calc(100vh - 100px);
+      }
+    }
+    @media (max-width: 640px) {
+      .ak-chat-form {
+        flex-wrap: wrap;
+      }
+      .ak-chat-turnstile {
+        flex-basis: 100%;
+        min-width: 0;
+        min-height: 0;
       }
     }
 `;
@@ -264,7 +292,7 @@
   var input = document.createElement("input");
   input.className = "ak-chat-input";
   input.type = "text";
-  input.placeholder = "Ask about on-premise hosting…";
+  input.placeholder = "Ask about AI, cloud, or projects...";
   input.setAttribute("aria-label", "Message");
 
   var turnstileEl = document.createElement("div");
