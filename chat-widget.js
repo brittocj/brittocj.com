@@ -93,6 +93,24 @@
   var chatInputEl = document.getElementById('ai-chat-input');
   var chatMessagesEl = document.getElementById('ai-chat-messages');
   var history = [];
+  var STORAGE_KEY = 'ai-chat-history';
+
+  function loadHistory() {
+    try {
+      var raw = sessionStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveHistory() {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    } catch (e) {}
+  }
 
   chatBtn.onclick = function () {
     chatBox.style.display = chatBox.style.display === 'flex' ? 'none' : 'flex';
@@ -109,6 +127,11 @@
     chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
     return div;
   }
+
+  history = loadHistory();
+  history.forEach(function (msg) {
+    addMessage(msg.content, msg.role === 'user');
+  });
 
   chatFormEl.onsubmit = async function (e) {
     e.preventDefault();
@@ -145,5 +168,6 @@
         window.turnstile.reset();
       }
     }
+    saveHistory();
   };
 })();
