@@ -60,11 +60,6 @@
 
   var turnstileWrap = document.createElement('div');
   turnstileWrap.id = 'ai-turnstile-wrap';
-  var turnstileWidget = document.createElement('div');
-  turnstileWidget.className = 'cf-turnstile';
-  turnstileWidget.setAttribute('data-sitekey', '0x4AAAAAAGwl-ZgL-Axh0nz9');
-  turnstileWidget.setAttribute('data-size', 'compact');
-  turnstileWrap.appendChild(turnstileWidget);
 
   var chatForm = document.createElement('form');
   chatForm.id = 'ai-chat-form';
@@ -112,8 +107,24 @@
     } catch (e) {}
   }
 
+  var turnstileSitekey = '0x4AAAAAAGwl-ZgL-Axh0nz9';
+  var turnstileWidgetId = null;
+
+  function renderTurnstile() {
+    if (window.turnstile && turnstileWrap && turnstileWidgetId === null) {
+      turnstileWidgetId = turnstile.render(turnstileWrap, {
+        sitekey: turnstileSitekey
+      });
+    }
+  }
+
   chatBtn.onclick = function () {
-    chatBox.style.display = chatBox.style.display === 'flex' ? 'none' : 'flex';
+    if (chatBox.style.display === 'flex') {
+      chatBox.style.display = 'none';
+    } else {
+      chatBox.style.display = 'flex';
+      renderTurnstile();
+    }
   };
   chatClose.onclick = function () {
     chatBox.style.display = 'none';
@@ -142,6 +153,8 @@
     var turnstileToken = tokenInput ? tokenInput.value : '';
 
     if (!turnstileToken) {
+      chatBox.style.display = 'flex';
+      renderTurnstile();
       addMessage('Please wait a moment for security verification to finish.', false);
       return;
     }
