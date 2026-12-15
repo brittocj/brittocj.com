@@ -28,6 +28,7 @@
   .ai-user { background: #111827; color: #fff; align-self: flex-end; }
   .ai-bot { background: #e5e7eb; color: #111827; align-self: flex-start; }
   #ai-turnstile-wrap { padding: 4px 8px 0; background: #fff; display: flex; justify-content: center; }
+  #ai-turnstile-status { padding: 4px 8px 0; background: #fff; font-size: 12px; text-align: center; }
   #ai-chat-form { display: flex; border-top: 1px solid #e5e7eb; padding: 8px; background: #fff; }
   #ai-chat-input { flex: 1; border: 1px solid #d1d5db; border-radius: 6px; padding: 8px; font-size: 14px; outline: none; }
   #ai-chat-send { margin-left: 6px; background: #111827; color: #fff; border: none; border-radius: 6px; padding: 0 14px; cursor: pointer; }
@@ -61,6 +62,10 @@
   var turnstileWrap = document.createElement('div');
   turnstileWrap.id = 'ai-turnstile-wrap';
 
+  var turnstileStatus = document.createElement('div');
+  turnstileStatus.id = 'ai-turnstile-status';
+  turnstileStatus.textContent = 'Pending';
+
   var chatForm = document.createElement('form');
   chatForm.id = 'ai-chat-form';
   var chatInput = document.createElement('input');
@@ -78,6 +83,7 @@
   chatBox.appendChild(chatHeader);
   chatBox.appendChild(chatMessages);
   chatBox.appendChild(turnstileWrap);
+  chatBox.appendChild(turnstileStatus);
   chatBox.appendChild(chatForm);
 
   document.body.appendChild(chatBtn);
@@ -158,6 +164,8 @@
       addMessage('Please wait a moment for security verification to finish.', false);
       return;
     }
+
+    turnstileStatus.textContent = 'Verified';
 
     addMessage(text, true);
     history.push({ role: 'user', content: text });
