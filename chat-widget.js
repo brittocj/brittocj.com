@@ -414,7 +414,10 @@
 
   // --- Turnstile rendering (explicit render, matches ChatWidget.tsx) ---
   function renderTurnstile() {
+    // Only render while the chat box is visible; rendering into a
+    // display:none container produces a zero-size (invisible) widget.
     if (window.turnstile && turnstileEl && turnstileWidgetId === null) {
+      if (box.style.display !== "flex") return;
       turnstileWidgetId = window.turnstile.render(turnstileEl, {
         sitekey: turnstileSitekey,
         action: turnstileAction,
@@ -581,9 +584,10 @@
   form.onsubmit = handleSubmit;
 
   // --- Load Turnstile SDK (explicit render) ---
-  if (window.turnstile) {
-    renderTurnstile();
-  } else {
+  // Do not render eagerly: renderTurnstile() is invoked when the chat
+  // box is opened (toggle click), so the Turnstile widget is created
+  // inside a visible container.
+  if (!window.turnstile) {
     var script = document.createElement("script");
     script.src =
       "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
