@@ -19,7 +19,7 @@ export async function onRequestPost(context) {
   }
 
   const expectedHostnames = new Set(
-    (env.TURNSTILE_HOSTNAMES ?? "brittocj.com, www.brittocj.com")
+    (env.TURNSTILE_HOSTNAMES ?? "brittocj.com, www.brittocj.com, localhost")
       .split(",")
       .map((hostname) => hostname.trim())
       .filter(Boolean),
