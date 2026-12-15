@@ -1,582 +1,1075 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Antony Britto C J - AI Solutions Architect, Cloud & Platform Architecture leader with 27+ years of IT and 14+ years of cloud expertise.">
-  <meta name="author" content="Antony Britto C J">
-  <title>Antony Britto C J — AI SOLUTIONS ARCHITECT</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="preload" as="image" href="assets/profile.webp" fetchpriority="high">
-  <link rel="ard" href="/.well-known/ard.json" type="application/json">
-</head>
-<body>
-  <nav class="nav" id="nav">
-    <div class="nav__inner container">
-      <a href="#hero" class="nav__logo">AB<span class="nav__logo-accent">.</span></a>
-      <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav__links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#expertise">Expertise</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#certifications">Certifications</a></li>
-        <li><a href="blog/index.html">Blog</a></li>
-        <li><a href="#contact" class="nav__cta">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Antony Britto C J - AI Solutions Architect, Cloud & Platform Engineering leader with 27+ years of IT and 14+ years of cloud expertise."
+    />
+    <meta name="author" content="Antony Britto C J" />
+    <title>Antony Britto C J — AI SOLUTIONS ARCHITECT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/profile.webp"
+      fetchpriority="high"
+    />
+    <link rel="ard" href="/.well-known/ard.json" type="application/json" />
+  </head>
+  <body>
+    <nav class="nav" id="nav">
+      <div class="nav__inner container">
+        <a href="#hero" class="nav__logo"
+          >AB<span class="nav__logo-accent">.</span></a
+        >
+        <button
+          class="nav__toggle"
+          id="navToggle"
+          aria-label="Toggle navigation"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav__links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="blog/index.html">Blog</a></li>
+          <li><a href="#contact" class="nav__cta">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
 
-  <header class="hero" id="hero">
-    <div class="hero__bg"></div>
-    <div class="container hero__content">
-      <div class="hero__text">
-        <p class="hero__greeting">Hello, I'm</p>
-        <h1 class="hero__name">Antony Britto C J</h1>
-        <p class="hero__title">
-          <span class="hero__title-line">AI SOLUTIONS ARCHITECT</span>
-          <span class="hero__title-sep">·</span>
-          <span class="hero__title-line">CLOUD & PLATFORM ARCHITECTURE</span>
+    <header class="hero" id="hero">
+      <div class="hero__bg"></div>
+      <div class="container hero__content">
+        <div class="hero__text">
+          <p class="hero__greeting">Hello, I'm</p>
+          <h1 class="hero__name">Antony Britto C J</h1>
+          <p class="hero__title">
+            <span class="hero__title-line">AI SOLUTIONS ARCHITECT</span>
+            <span class="hero__title-sep">·</span>
+            <span class="hero__title-line">CLOUD & PLATFORM ENGINEERING</span>
+          </p>
+          <p class="hero__subtitle">
+            AI Solutions Architect delivering intelligent cloud platforms —
+            scalable, resilient, AI-native systems that drive business
+            transformation.
+          </p>
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--primary">Let's Connect</a>
+            <a
+              href="https://www.linkedin.com/in/brittocj/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline"
+              >LinkedIn</a
+            >
+          </div>
+          <div class="hero__stats">
+            <div class="hero__stat">
+              <span class="hero__stat-value">6+</span>
+              <span class="hero__stat-label">Years AI Solutions</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-value">14+</span>
+              <span class="hero__stat-label">Years Cloud Expertise</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-value">260+</span>
+              <span class="hero__stat-label">Servers Migrated</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-value">40–60%</span>
+              <span class="hero__stat-label">Cost Reduction</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero__image-wrap">
+          <div class="hero__image-ring"></div>
+          <img
+            src="assets/profile.webp"
+            alt="Antony Britto C J"
+            class="hero__image"
+            width="320"
+            height="320"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+      </div>
+      <a
+        href="#about"
+        class="hero__scroll"
+        aria-label="Scroll to about section"
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+      </a>
+    </header>
+
+    <main>
+      <section class="section about" id="about">
+        <div class="container">
+          <div class="section__header">
+            <span class="section__tag">About Me</span>
+            <h2 class="section__title">
+              Architecting Intelligent, Enterprise-Scale Cloud & AI Platforms
+            </h2>
+          </div>
+          <div class="about__grid">
+            <div class="about__content">
+              <p>
+                AI Solutions & Cloud Architect - Multi-Cloud, Platform
+                Engineering, Kubernetes & MLOps
+              </p>
+              <p>
+                With over 27 years in IT and 14+ years of dedicated cloud
+                expertise, I design and deliver production-grade AI and
+                multi-cloud architectures across AWS, Azure, GCP, and OCI. I
+                specialize in translating complex business challenges into
+                scalable AI ecosystems—architecting end-to-end machine learning
+                pipelines, Generative AI workflows, and resilient cloud-native
+                platforms.
+              </p>
+              <p>
+                Leading high-performing engineering teams, I drive enterprise
+                cloud modernization through Infrastructure as Code, DevSecOps,
+                and automated MLOps. Passionate about bridging AI innovation
+                with operational excellence, I build secure, cost-optimized
+                foundations that accelerate intelligent digital transformation.
+              </p>
+              <div class="about__info">
+                <div class="about__info-item">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span>Kochi, Kerala, India</span>
+                </div>
+                <div class="about__info-item">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                  <a href="mailto:hello@brittocj.com">hello@brittocj.com</a>
+                </div>
+                <div class="about__info-item">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"
+                    />
+                  </svg>
+                  <a href="tel:+918050582288">+91 80505 82288</a>
+                </div>
+              </div>
+            </div>
+            <div class="about__highlights">
+              <h3>Career Highlights</h3>
+              <ul class="highlights__list">
+                <li>
+                  Architected and deployed production-grade Generative AI and
+                  conversational platforms using RAG, LangChain, OpenAI, and
+                  Rasa
+                </li>
+                <li>
+                  Designed scalable MLOps pipelines, vector search
+                  architectures, and GPU-accelerated Kubernetes infrastructure
+                  across multi-cloud environments
+                </li>
+                <li>
+                  Led cloud and AI platform engineering teams of 5–8 engineers
+                  to deliver enterprise solutions across AWS, Azure, GCP, and
+                  OCI
+                </li>
+                <li>
+                  Migrated 260+ production workloads with minimal downtime and
+                  standardized deployments via IaC, GitOps, CI/CD, and DevSecOps
+                </li>
+                <li>
+                  Reduced cloud and AI compute costs by 40–60% through FinOps
+                  governance and automated resource optimization
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section expertise" id="expertise">
+        <div class="container">
+          <div class="section__header">
+            <span class="section__tag">Expertise</span>
+            <h2 class="section__title">Core Skills & Technologies</h2>
+          </div>
+          <div class="expertise__grid">
+            <div class="expertise__card">
+              <div class="expertise__icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z" />
+                </svg>
+              </div>
+              <h3>AI Solutions Architecture & GenAI</h3>
+              <p>
+                End-to-end Generative AI systems, RAG pipelines, autonomous AI
+                agents, LLM orchestration, and conversational AI integration.
+              </p>
+              <div class="expertise__tags">
+                <span>LangChain</span><span>OpenAI</span><span>Rasa</span
+                ><span>Vector DBs</span><span>Guardrails & Evaluation</span>
+              </div>
+            </div>
+            <div class="expertise__card">
+              <div class="expertise__icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8M12 17v4" />
+                </svg>
+              </div>
+              <h3>MLOps & AI Infrastructure</h3>
+              <p>
+                Automated ML lifecycle management, model serving, GPU cluster
+                orchestration, and scalable AI inference pipelines.
+              </p>
+              <div class="expertise__tags">
+                <span>Kubeflow / MLflow</span><span>KServe / vLLM</span
+                ><span>GPU Orchestration</span><span>Feature Stores</span
+                ><span>Model Monitoring</span>
+              </div>
+            </div>
+            <div class="expertise__card">
+              <div class="expertise__icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <h3>Multi-Cloud Architecture</h3>
+              <p>
+                Enterprise AI and cloud solution design, workload migration,
+                FinOps, and governance across major cloud providers.
+              </p>
+              <div class="expertise__tags">
+                <span>AWS (Bedrock / SageMaker)</span
+                ><span>Azure (AI Foundry / OpenAI)</span
+                ><span>GCP (Vertex AI)</span><span>OCI</span>
+              </div>
+            </div>
+            <div class="expertise__card">
+              <div class="expertise__icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"
+                  />
+                </svg>
+              </div>
+              <h3>Platform Engineering & Containers</h3>
+              <p>
+                Cloud-native deployment platforms, GitOps workflows, and
+                high-availability container orchestration for AI and
+                microservices.
+              </p>
+              <div class="expertise__tags">
+                <span>Kubernetes</span><span>Docker</span><span>Helm</span
+                ><span>OpenShift</span><span>ArgoCD</span>
+              </div>
+            </div>
+            <div class="expertise__card">
+              <div class="expertise__icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </div>
+              <h3>DevSecOps & CI/CD Automation</h3>
+              <p>
+                Automated build-test-deploy pipelines, AI/cloud security
+                compliance, and continuous delivery workflows.
+              </p>
+              <div class="expertise__tags">
+                <span>GitHub Actions</span><span>GitLab CI</span
+                ><span>Azure DevOps</span><span>Jenkins</span>
+              </div>
+            </div>
+            <div class="expertise__card">
+              <div class="expertise__icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M12 2a4 4 0 014 4c0 1.95-1.4 3.58-3.25 3.93L12 22l-.75-12.07A4.001 4.001 0 0112 2z"
+                  />
+                  <path d="M8.5 8.5L2 15M15.5 8.5L22 15" />
+                </svg>
+              </div>
+              <h3>Infrastructure as Code (IaC)</h3>
+              <p>
+                Declarative, repeatable provisioning for multi-cloud
+                infrastructure and AI compute environments.
+              </p>
+              <div class="expertise__tags">
+                <span>Terraform</span><span>Ansible</span><span>Bicep</span
+                ><span>CloudFormation</span>
+              </div>
+            </div>
+            <div class="expertise__card">
+              <div class="expertise__icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z" />
+                </svg>
+              </div>
+              <h3>Observability, LLMOps & SRE</h3>
+              <p>
+                Full-stack telemetry, token/latency tracking, drift detection,
+                and reliability engineering for mission-critical systems.
+              </p>
+              <div class="expertise__tags">
+                <span>OpenTelemetry</span><span>Prometheus</span
+                ><span>Grafana</span><span>ELK</span>
+              </div>
+            </div>
+            <div class="expertise__card">
+              <div class="expertise__icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2v20M2 12h20" />
+                </svg>
+              </div>
+              <h3>AI & MLOps Frameworks</h3>
+              <p>
+                Build intelligent systems with leading AI and machine learning
+                frameworks.
+              </p>
+              <div class="expertise__tags">
+                <span>LangChain</span><span>LlamaIndex</span
+                ><span>Hugging Face</span><span>PyTorch</span><span>MLflow</span
+                ><span>OpenAI API</span><span>Rasa</span><span>Ollama</span
+                ><span>AI Models</span><span>OpenCode</span>
+              </div>
+            </div>
+            <div class="expertise__card">
+              <div class="expertise__icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M10 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"
+                  />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+              </div>
+              <h3>Languages & Scripting</h3>
+              <p>
+                Polyglot programming across AI, backend, automation, and
+                enterprise stacks.
+              </p>
+              <div class="expertise__tags">
+                <span>Python</span><span>Go</span><span>Bash</span
+                ><span>TypeScript</span><span>JavaScript</span><span>Java</span
+                ><span>C#</span><span>PHP</span><span>Perl</span>
+              </div>
+            </div>
+            <div class="expertise__card">
+              <div class="expertise__icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path
+                    d="M5.12 1L12 4l6.88 3L19 12l-6.88 3L12 20l-6.88-3L5.12 12z"
+                  />
+                </svg>
+              </div>
+              <h3>API, Web & Platform Frameworks</h3>
+              <p>
+                Ship APIs, microservices, and frontend experiences with modern
+                frameworks.
+              </p>
+              <div class="expertise__tags">
+                <span>FastAPI</span><span>Flask</span><span>Django</span
+                ><span>Spring Boot</span><span>React</span><span>Angular</span
+                ><span>Wagtail</span><span>WordPress</span><span>Terraform</span
+                ><span>Prometheus</span><span>Grafana</span
+                ><span>New Relic</span>
+              </div>
+            </div>
+            <div class="expertise__card">
+              <div class="expertise__icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path
+                    d="M3 5c0 4.714 0 8.543 9 8.543s9-3.829 9-8.543-3-8.543-9-8.543-9 3.829-9 8.543z"
+                  />
+                  <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9" />
+                </svg>
+              </div>
+              <h3>Databases, Vector Stores & Streaming</h3>
+              <p>
+                Store, index, and stream data across relational, vector, and
+                event systems.
+              </p>
+              <div class="expertise__tags">
+                <span>PostgreSQL pgvector</span><span>Neo4j</span
+                ><span>Redis</span><span>Elasticsearch</span><span>MongoDB</span
+                ><span>AWS RDS</span><span>Azure SQL</span><span>DynamoDB</span
+                ><span>MySQL</span><span>Apache Kafka</span><span>Twilio</span
+                ><span>SendGrid</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section experience" id="experience">
+        <div class="container">
+          <div class="section__header">
+            <span class="section__tag">Experience</span>
+            <h2 class="section__title">Professional Journey</h2>
+          </div>
+          <div class="timeline">
+            <article class="timeline__item">
+              <div class="timeline__marker"></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <div>
+                    <h3>Lead Solutions Architect</h3>
+                    <p class="timeline__company">VF Interactive · Kochi</p>
+                  </div>
+                  <span class="timeline__date">2016 – Present</span>
+                </div>
+                <p>
+                  Lead AI and cloud platform architecture, DevOps
+                  transformation, platform engineering, and multi-cloud
+                  initiatives using Ollama, AI models, and OpenCode.
+                </p>
+                <ul>
+                  <li>
+                    Deploy open source AI with Ollama, AI models, AI Agents,
+                    MCP,and OpenCode across enterprise workloads
+                  </li>
+                  <li>
+                    Develop AI/ML solutions including conversational AI
+                    platforms using Rasa
+                  </li>
+                  <li>
+                    Architect multi-cloud environments across AWS, Azure, GCP,
+                    and OCI
+                  </li>
+                  <li>
+                    Drive Kubernetes adoption, cloud migration, and
+                    infrastructure modernization
+                  </li>
+                  <li>
+                    Establish DevSecOps, CI/CD, GitOps, and Infrastructure as
+                    Code standards
+                  </li>
+                  <li>
+                    Provide technical leadership, presales support, and
+                    architecture governance
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="timeline__item">
+              <div class="timeline__marker"></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <div>
+                    <h3>AI Solutions Architect</h3>
+                    <p class="timeline__company">NTT Emerio · Singapore</p>
+                  </div>
+                  <span class="timeline__date">2015 – 2016</span>
+                </div>
+                <p>
+                  Designed and delivered AI-driven infrastructure and
+                  intelligent automation solutions across enterprise
+                  environments.
+                </p>
+                <ul>
+                  <li>
+                    Architected AI/ML-ready infrastructure supporting
+                    intelligent workloads at scale
+                  </li>
+                  <li>
+                    Built automated deployment pipelines reducing provisioning
+                    time by 40%
+                  </li>
+                  <li>
+                    Implemented AI-assisted observability and security best
+                    practices across workloads
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="timeline__item">
+              <div class="timeline__marker"></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <div>
+                    <h3>Senior Solutions Architect</h3>
+                    <p class="timeline__company">VF Interactive · Kochi</p>
+                  </div>
+                  <span class="timeline__date">2014 – 2015</span>
+                </div>
+                <p>
+                  Led a technical team in solving complex business problems with
+                  cloud-native solutions.
+                </p>
+                <ul>
+                  <li>
+                    Developed Python web applications using monolithic and
+                    microservices architectures
+                  </li>
+                  <li>
+                    Implemented Docker and Kubernetes for standardized
+                    deployment processes
+                  </li>
+                  <li>Mentored junior engineers and conducted code reviews</li>
+                </ul>
+              </div>
+            </article>
+            <article class="timeline__item">
+              <div class="timeline__marker"></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <div>
+                    <h3>Linux DevOps Engineer</h3>
+                    <p class="timeline__company">IBM India · Chennai</p>
+                  </div>
+                  <span class="timeline__date">2013 – 2014</span>
+                </div>
+                <p>
+                  Provided Level 3 support for Linux systems following ITIL, Six
+                  Sigma, and Lean practices.
+                </p>
+                <ul>
+                  <li>
+                    Configured and maintained RHEL servers and Satellite server
+                    for patch management
+                  </li>
+                  <li>
+                    Automated routine tasks using Bash, Python, and Perl
+                    scripting
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="timeline__item">
+              <div class="timeline__marker"></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <div>
+                    <h3>Linux/AWS DevOps Engineer</h3>
+                    <p class="timeline__company">Manorama Online · Kottayam</p>
+                  </div>
+                  <span class="timeline__date">2012</span>
+                </div>
+                <p>
+                  Designed and implemented AWS cloud architecture for web
+                  servers and managed production infrastructure.
+                </p>
+                <ul>
+                  <li>
+                    Administered Amazon cloud services and collaborated with
+                    Akamai CDN team
+                  </li>
+                  <li>
+                    Managed production Linux and Windows servers including
+                    Apache, Nginx, and DNS
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="timeline__item">
+              <div class="timeline__marker"></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <div>
+                    <h3>Technology Consultant</h3>
+                    <p class="timeline__company">
+                      McCann Erickson India · Chennai
+                    </p>
+                  </div>
+                  <span class="timeline__date">2008 – 2011</span>
+                </div>
+                <p>
+                  Resolved IT problems in heterogeneous environments and led
+                  technology migration projects.
+                </p>
+              </div>
+            </article>
+            <article class="timeline__item">
+              <div class="timeline__marker"></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <div>
+                    <h3>System Administrator</h3>
+                    <p class="timeline__company">
+                      Fullmoon Advertising · Kochi
+                    </p>
+                  </div>
+                  <span class="timeline__date">2004 – 2008</span>
+                </div>
+                <p>
+                  Managed Linux and Windows installations, implemented proxy
+                  server with firewall, and provided technical support.
+                </p>
+              </div>
+            </article>
+            <article class="timeline__item">
+              <div class="timeline__marker"></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <div>
+                    <h3>Technical Support Engineer</h3>
+                    <p class="timeline__company">Focuz Computers · Kochi</p>
+                  </div>
+                  <span class="timeline__date">1999 – 2004</span>
+                </div>
+                <p>
+                  Managed Linux and Windows installations, provided hardware
+                  troubleshooting, and conducted training programs.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section projects" id="projects">
+        <div class="container">
+          <div class="section__header">
+            <span class="section__tag">Projects</span>
+            <h2 class="section__title">Key Initiatives</h2>
+          </div>
+          <div class="projects__grid">
+            <article class="project__card">
+              <div class="project__number">01</div>
+              <h3>Sovereign Edge Cloud Appliance</h3>
+              <p>
+                Designed a sovereign edge cloud solution enabling secure,
+                compliant cloud workloads at the edge with full data residency
+                control.
+              </p>
+              <div class="project__tags">
+                <span>Edge Computing</span><span>Multi-Cloud</span
+                ><span>Security</span>
+              </div>
+            </article>
+            <article class="project__card">
+              <div class="project__number">02</div>
+              <h3>Agentic DevOps Automation Platform</h3>
+              <p>
+                Built an AI-powered DevOps automation platform leveraging
+                agentic workflows to streamline infrastructure operations and
+                deployments.
+              </p>
+              <div class="project__tags">
+                <span>AI Agents</span><span>DevOps</span><span>Automation</span>
+              </div>
+            </article>
+            <article class="project__card">
+              <div class="project__number">03</div>
+              <h3>Enterprise AI Chatbot Platform</h3>
+              <p>
+                Developed a conversational AI platform using Rasa, LangChain,
+                and RAG pipelines for enterprise knowledge management and
+                customer support.
+              </p>
+              <div class="project__tags">
+                <span>RAG</span><span>LangChain</span><span>Rasa</span>
+              </div>
+            </article>
+            <article class="project__card">
+              <div class="project__number">04</div>
+              <h3>Multi-Cloud Marketplace Platform</h3>
+              <p>
+                Architected a unified marketplace platform spanning AWS, Azure,
+                GCP, and OCI with standardized deployment and governance.
+              </p>
+              <div class="project__tags">
+                <span>AWS</span><span>Azure</span><span>GCP</span
+                ><span>OCI</span>
+              </div>
+            </article>
+            <article class="project__card">
+              <div class="project__number">05</div>
+              <h3>Large-Scale Cloud Migration</h3>
+              <p>
+                Led migration of 200+ production servers and enterprise
+                workloads across cloud platforms with minimal downtime and zero
+                data loss.
+              </p>
+              <div class="project__tags">
+                <span>Migration</span><span>AWS</span><span>Azure</span>
+              </div>
+            </article>
+            <article class="project__card">
+              <div class="project__number">06</div>
+              <h3>Enterprise Kubernetes Modernization</h3>
+              <p>
+                Delivered standardized Kubernetes platforms with GitOps
+                workflows, enabling cloud-native deployments at enterprise
+                scale.
+              </p>
+              <div class="project__tags">
+                <span>Kubernetes</span><span>GitOps</span><span>Helm</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section certifications" id="certifications">
+        <div class="container">
+          <div class="section__header">
+            <span class="section__tag">Credentials</span>
+            <h2 class="section__title">Certifications & Education</h2>
+          </div>
+          <div class="certs__grid">
+            <div class="certs__section">
+              <h3>Certifications</h3>
+              <ul class="certs__list">
+                <li>
+                  <span class="certs__badge">IBM</span>
+                  <div>
+                    <strong
+                      >Cybersecurity Fundamentals (IBM SkillsBuild)</strong
+                    >
+                    <span>2026</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="certs__badge">IBM</span>
+                  <div>
+                    <strong>AI Literacy (IBM SkillsBuild)</strong>
+                    <span>2026</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="certs__badge">IBM</span>
+                  <div>
+                    <strong
+                      >AI Fundamentals: Foundations for Understanding AI (IBM
+                      SkillsBuild)</strong
+                    >
+                    <span>2026</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="certs__badge">Google Cloud</span>
+                  <div>
+                    <strong
+                      >Build Real World AI Applications with Gemini and Imagen
+                      (Google Cloud)</strong
+                    >
+                    <span>2025</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="certs__badge">AWS</span>
+                  <div>
+                    <strong>AWS Partner: Technical Accredited</strong>
+                    <span>2021</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="certs__badge">AWS</span>
+                  <div>
+                    <strong>AWS Partner: SAP on AWS (Technical)</strong>
+                    <span>2021</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="certs__badge">AWS</span>
+                  <div>
+                    <strong>AWS Partner: Accreditation (Business)</strong>
+                    <span>2021</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="certs__section">
+              <h3>Education</h3>
+              <ul class="certs__list">
+                <li>
+                  <span class="certs__badge edu">CS</span>
+                  <div>
+                    <strong>AMIETE (B.Tech Equivalent)</strong>
+                    <span>Computer Science & Engineering</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="certs__badge edu">Dip</span>
+                  <div>
+                    <strong
+                      >Diploma in Electronics and Computer Hardware
+                      Technology</strong
+                    >
+                    <span>72%</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="container">
+          <div class="contact__wrapper">
+            <div class="contact__text">
+              <span class="section__tag">Contact</span>
+              <h2 class="section__title">Let's Build Something Great</h2>
+              <p>
+                Whether you're looking for cloud architecture expertise,
+                platform engineering leadership, or AI-enabled infrastructure -
+                I'd love to connect.
+              </p>
+              <div class="contact__links">
+                <a href="mailto:hello@brittocj.com" class="contact__link">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                  hello@brittocj.com
+                </a>
+                <a href="tel:+918050582288" class="contact__link">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"
+                    />
+                  </svg>
+                  +91 80505 82288
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/brittocj/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact__link"
+                >
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 114.127 0 2.063 2.063 0 01-2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                    />
+                  </svg>
+                  linkedin.com/in/brittocj
+                </a>
+              </div>
+            </div>
+            <form
+              class="contact__form"
+              id="contactForm"
+              method="post"
+              action="https://formsubmit.co/e91a6b67557e276576cf2b7d588d8fec"
+            >
+              <div class="form__group">
+                <label for="name">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  maxlength="100"
+                  autocomplete="name"
+                  placeholder="Your name"
+                />
+              </div>
+              <div class="form__group">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  maxlength="254"
+                  autocomplete="email"
+                  placeholder="your@email.com"
+                />
+              </div>
+              <div class="form__group">
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  maxlength="2000"
+                  placeholder="Tell me about your project..."
+                ></textarea>
+              </div>
+              <input
+                type="text"
+                name="_honey"
+                class="form__honey"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+              />
+              <p
+                class="form__status"
+                id="formStatus"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
+              <button
+                type="submit"
+                class="btn btn--primary btn--full"
+                id="formSubmit"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>&copy; 2026 Antony Britto C J. All rights reserved.</p>
+        <p class="footer__tagline">
+          AI SOLUTIONS ARCHITECT · CLOUD & PLATFORM ENGINEERING
         </p>
-        <p class="hero__subtitle">AI Solutions Architect delivering intelligent cloud platforms — scalable, resilient, AI-native systems that drive business transformation.</p>
-        <div class="hero__actions">
-<a href="#contact" class="btn btn--primary">Let's Connect</a>
-          <a href="https://www.linkedin.com/in/brittocj/" target="_blank" rel="noopener noreferrer" class="btn btn--outline">LinkedIn</a>
-        </div>
-        <div class="hero__stats">
-          <div class="hero__stat">
-            <span class="hero__stat-value">6+</span>
-            <span class="hero__stat-label">Years AI Solutions</span>
-          </div>
-          <div class="hero__stat">
-            <span class="hero__stat-value">14+</span>
-            <span class="hero__stat-label">Years Cloud Expertise</span>
-          </div>
-          <div class="hero__stat">
-            <span class="hero__stat-value">260+</span>
-            <span class="hero__stat-label">Servers Migrated</span>
-          </div>
-          <div class="hero__stat">
-            <span class="hero__stat-value">40–60%</span>
-            <span class="hero__stat-label">Cost Reduction</span>
-          </div>
-        </div>
       </div>
-      <div class="hero__image-wrap">
-        <div class="hero__image-ring"></div>
-        <img src="assets/profile.webp" alt="Antony Britto C J" class="hero__image" width="320" height="320" fetchpriority="high" decoding="async">
-      </div>
-    </div>
-    <a href="#about" class="hero__scroll" aria-label="Scroll to about section">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-    </a>
-  </header>
+    </footer>
 
-  <main>
-    <section class="section about" id="about">
-      <div class="container">
-        <div class="section__header">
-          <span class="section__tag">About Me</span>
-          <h2 class="section__title">Architecting Intelligent, Enterprise-Scale Cloud & AI Platforms</h2>
-        </div>
-        <div class="about__grid">
-          <div class="about__content">
-            <p>AI Solutions & Cloud Architect - Multi-Cloud, Platform Engineering, Kubernetes & MLOps</p>
-            <p>With over 27 years in IT and 14+ years of dedicated cloud expertise, I design and deliver production-grade AI and multi-cloud architectures across AWS, Azure, GCP, and OCI. I specialize in translating complex business challenges into scalable AI ecosystems—architecting end-to-end machine learning pipelines, Generative AI workflows, and resilient cloud-native platforms.</p>
-            <p>Leading high-performing engineering teams, I drive enterprise cloud modernization through Infrastructure as Code, DevSecOps, and automated MLOps. Passionate about bridging AI innovation with operational excellence, I build secure, cost-optimized foundations that accelerate intelligent digital transformation.</p>
-            <div class="about__info">
-              <div class="about__info-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span>Kochi, Kerala, India</span>
-              </div>
-              <div class="about__info-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                <a href="mailto:hello@brittocj.com">hello@brittocj.com</a>
-              </div>
-              <div class="about__info-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                <a href="tel:+918050582288">+91 80505 82288</a>
-              </div>
-            </div>
-          </div>
-          <div class="about__highlights">
-            <h3>Career Highlights</h3>
-            <ul class="highlights__list">
-              <li>Architected and deployed production-grade Generative AI and conversational platforms using RAG, LangChain, OpenAI, and Rasa</li>
-              <li>Designed scalable MLOps pipelines, vector search architectures, and GPU-accelerated Kubernetes infrastructure across multi-cloud environments</li>
-              <li>Led cloud and AI platform engineering teams of 5–8 engineers to deliver enterprise solutions across AWS, Azure, GCP, and OCI</li>
-              <li>Migrated 260+ production workloads with minimal downtime and standardized deployments via IaC, GitOps, CI/CD, and DevSecOps</li>
-              <li>Reduced cloud and AI compute costs by 40–60% through FinOps governance and automated resource optimization</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+    <script src="script.js"></script>
 
-    <section class="section expertise" id="expertise">
-      <div class="container">
-        <div class="section__header">
-          <span class="section__tag">Expertise</span>
-          <h2 class="section__title">Core Skills & Technologies</h2>
-        </div>
-        <div class="expertise__grid">
-          <div class="expertise__card">
-            <div class="expertise__icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>
-            </div>
-            <h3>AI Solutions Architecture & GenAI</h3>
-            <p>End-to-end Generative AI systems, RAG pipelines, autonomous AI agents, LLM orchestration, and conversational AI integration.</p>
-            <div class="expertise__tags">
-              <span>LangChain</span><span>OpenAI</span><span>Rasa</span><span>Vector DBs</span><span>Guardrails & Evaluation</span>
-            </div>
-          </div>
-          <div class="expertise__card">
-            <div class="expertise__icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            </div>
-            <h3>MLOps & AI Infrastructure</h3>
-            <p>Automated ML lifecycle management, model serving, GPU cluster orchestration, and scalable AI inference pipelines.</p>
-            <div class="expertise__tags">
-              <span>Kubeflow / MLflow</span><span>KServe / vLLM</span><span>GPU Orchestration</span><span>Feature Stores</span><span>Model Monitoring</span>
-            </div>
-          </div>
-          <div class="expertise__card">
-            <div class="expertise__icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <h3>Multi-Cloud Architecture</h3>
-            <p>Enterprise AI and cloud solution design, workload migration, FinOps, and governance across major cloud providers.</p>
-            <div class="expertise__tags">
-              <span>AWS (Bedrock / SageMaker)</span><span>Azure (AI Foundry / OpenAI)</span><span>GCP (Vertex AI)</span><span>OCI</span>
-            </div>
-          </div>
-          <div class="expertise__card">
-            <div class="expertise__icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
-            </div>
-            <h3>Platform Engineering & Containers</h3>
-            <p>Cloud-native deployment platforms, GitOps workflows, and high-availability container orchestration for AI and microservices.</p>
-            <div class="expertise__tags">
-              <span>Kubernetes</span><span>Docker</span><span>Helm</span><span>OpenShift</span><span>ArgoCD</span>
-            </div>
-          </div>
-          <div class="expertise__card">
-            <div class="expertise__icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            </div>
-            <h3>DevSecOps & CI/CD Automation</h3>
-            <p>Automated build-test-deploy pipelines, AI/cloud security compliance, and continuous delivery workflows.</p>
-            <div class="expertise__tags">
-              <span>GitHub Actions</span><span>GitLab CI</span><span>Azure DevOps</span><span>Jenkins</span>
-            </div>
-          </div>
-          <div class="expertise__card">
-            <div class="expertise__icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a4 4 0 014 4c0 1.95-1.4 3.58-3.25 3.93L12 22l-.75-12.07A4.001 4.001 0 0112 2z"/><path d="M8.5 8.5L2 15M15.5 8.5L22 15"/></svg>
-            </div>
-            <h3>Infrastructure as Code (IaC)</h3>
-            <p>Declarative, repeatable provisioning for multi-cloud infrastructure and AI compute environments.</p>
-            <div class="expertise__tags">
-              <span>Terraform</span><span>Ansible</span><span>Bicep</span><span>CloudFormation</span>
-            </div>
-          </div>
-          <div class="expertise__card">
-            <div class="expertise__icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>
-            </div>
-            <h3>Observability, LLMOps & SRE</h3>
-            <p>Full-stack telemetry, token/latency tracking, drift detection, and reliability engineering for mission-critical systems.</p>
-            <div class="expertise__tags">
-              <span>OpenTelemetry</span><span>Prometheus</span><span>Grafana</span><span>ELK</span>
-            </div>
-          </div>
-          <div class="expertise__card">
-            <div class="expertise__icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
-            </div>
-            <h3>AI & MLOps Frameworks</h3>
-            <p>Build intelligent systems with leading AI and machine learning frameworks.</p>
-            <div class="expertise__tags">
-              <span>LangChain</span><span>LlamaIndex</span><span>Hugging Face</span><span>PyTorch</span><span>MLflow</span><span>OpenAI API</span><span>Rasa</span><span>Ollama</span><span>AI Models</span><span>OpenCode</span>
-            </div>
-          </div>
-          <div class="expertise__card">
-            <div class="expertise__icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            </div>
-            <h3>Languages & Scripting</h3>
-            <p>Polyglot programming across AI, backend, automation, and enterprise stacks.</p>
-            <div class="expertise__tags">
-              <span>Python</span><span>Go</span><span>Bash</span><span>TypeScript</span><span>JavaScript</span><span>Java</span><span>C#</span><span>PHP</span><span>Perl</span>
-            </div>
-          </div>
-          <div class="expertise__card">
-            <div class="expertise__icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M5.12 1L12 4l6.88 3L19 12l-6.88 3L12 20l-6.88-3L5.12 12z"/></svg>
-            </div>
-            <h3>API, Web & Platform Frameworks</h3>
-            <p>Ship APIs, microservices, and frontend experiences with modern frameworks.</p>
-            <div class="expertise__tags">
-              <span>FastAPI</span><span>Flask</span><span>Django</span><span>Spring Boot</span><span>React</span><span>Angular</span><span>Wagtail</span><span>WordPress</span><span>Terraform</span><span>Prometheus</span><span>Grafana</span><span>New Relic</span>
-            </div>
-          </div>
-          <div class="expertise__card">
-            <div class="expertise__icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5c0 4.714 0 8.543 9 8.543s9-3.829 9-8.543-3-8.543-9-8.543-9 3.829-9 8.543z"/><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9"/></svg>
-            </div>
-            <h3>Databases, Vector Stores & Streaming</h3>
-            <p>Store, index, and stream data across relational, vector, and event systems.</p>
-            <div class="expertise__tags">
-              <span>PostgreSQL pgvector</span><span>Neo4j</span><span>Redis</span><span>Elasticsearch</span><span>MongoDB</span><span>AWS RDS</span><span>Azure SQL</span><span>DynamoDB</span><span>MySQL</span><span>Apache Kafka</span><span>Twilio</span><span>SendGrid</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section experience" id="experience">
-      <div class="container">
-        <div class="section__header">
-          <span class="section__tag">Experience</span>
-          <h2 class="section__title">Professional Journey</h2>
-        </div>
-        <div class="timeline">
-          <article class="timeline__item">
-            <div class="timeline__marker"></div>
-            <div class="timeline__content">
-              <div class="timeline__header">
-                <div>
-                  <h3>Lead Solutions Architect</h3>
-                  <p class="timeline__company">VF Interactive · Kochi</p>
-                </div>
-                <span class="timeline__date">2016 – Present</span>
-              </div>
-              <p>Lead AI and cloud platform architecture, DevOps transformation, platform engineering, and multi-cloud initiatives using Ollama, AI models, and OpenCode.</p>
-              <ul>
-                <li>Deploy open source AI with Ollama, AI models, AI Agents, MCP,and OpenCode across enterprise workloads</li>
-                <li>Develop AI/ML solutions including conversational AI platforms using Rasa</li>
-                <li>Architect multi-cloud environments across AWS, Azure, GCP, and OCI</li>
-                <li>Drive Kubernetes adoption, cloud migration, and infrastructure modernization</li>
-                <li>Establish DevSecOps, CI/CD, GitOps, and Infrastructure as Code standards</li>
-                <li>Provide technical leadership, presales support, and architecture governance</li>
-              </ul>
-            </div>
-          </article>
-          <article class="timeline__item">
-            <div class="timeline__marker"></div>
-            <div class="timeline__content">
-              <div class="timeline__header">
-                <div>
-                  <h3>AI Solutions Architect</h3>
-                  <p class="timeline__company">NTT Emerio · Singapore</p>
-                </div>
-                <span class="timeline__date">2015 – 2016</span>
-              </div>
-              <p>Designed and delivered AI-driven infrastructure and intelligent automation solutions across enterprise environments.</p>
-              <ul>
-                <li>Architected AI/ML-ready infrastructure supporting intelligent workloads at scale</li>
-                <li>Built automated deployment pipelines reducing provisioning time by 40%</li>
-                <li>Implemented AI-assisted observability and security best practices across workloads</li>
-              </ul>
-            </div>
-          </article>
-          <article class="timeline__item">
-            <div class="timeline__marker"></div>
-            <div class="timeline__content">
-              <div class="timeline__header">
-                <div>
-                  <h3>Senior Solutions Architect</h3>
-                  <p class="timeline__company">VF Interactive · Kochi</p>
-                </div>
-                <span class="timeline__date">2014 – 2015</span>
-              </div>
-              <p>Led a technical team in solving complex business problems with cloud-native solutions.</p>
-              <ul>
-                <li>Developed Python web applications using monolithic and microservices architectures</li>
-                <li>Implemented Docker and Kubernetes for standardized deployment processes</li>
-                <li>Mentored junior engineers and conducted code reviews</li>
-              </ul>
-            </div>
-          </article>
-          <article class="timeline__item">
-            <div class="timeline__marker"></div>
-            <div class="timeline__content">
-              <div class="timeline__header">
-                <div>
-                  <h3>Linux DevOps Engineer</h3>
-                  <p class="timeline__company">IBM India · Chennai</p>
-                </div>
-                <span class="timeline__date">2013 – 2014</span>
-              </div>
-              <p>Provided Level 3 support for Linux systems following ITIL, Six Sigma, and Lean practices.</p>
-              <ul>
-                <li>Configured and maintained RHEL servers and Satellite server for patch management</li>
-                <li>Automated routine tasks using Bash, Python, and Perl scripting</li>
-              </ul>
-            </div>
-          </article>
-          <article class="timeline__item">
-            <div class="timeline__marker"></div>
-            <div class="timeline__content">
-              <div class="timeline__header">
-                <div>
-                  <h3>Linux/AWS DevOps Engineer</h3>
-                  <p class="timeline__company">Manorama Online · Kottayam</p>
-                </div>
-                <span class="timeline__date">2012</span>
-              </div>
-              <p>Designed and implemented AWS cloud architecture for web servers and managed production infrastructure.</p>
-              <ul>
-                <li>Administered Amazon cloud services and collaborated with Akamai CDN team</li>
-                <li>Managed production Linux and Windows servers including Apache, Nginx, and DNS</li>
-              </ul>
-            </div>
-          </article>
-          <article class="timeline__item">
-            <div class="timeline__marker"></div>
-            <div class="timeline__content">
-              <div class="timeline__header">
-                <div>
-                  <h3>Technology Consultant</h3>
-                  <p class="timeline__company">McCann Erickson India · Chennai</p>
-                </div>
-                <span class="timeline__date">2008 – 2011</span>
-              </div>
-              <p>Resolved IT problems in heterogeneous environments and led technology migration projects.</p>
-            </div>
-          </article>
-          <article class="timeline__item">
-            <div class="timeline__marker"></div>
-            <div class="timeline__content">
-              <div class="timeline__header">
-                <div>
-                  <h3>System Administrator</h3>
-                  <p class="timeline__company">Fullmoon Advertising · Kochi</p>
-                </div>
-                <span class="timeline__date">2004 – 2008</span>
-              </div>
-              <p>Managed Linux and Windows installations, implemented proxy server with firewall, and provided technical support.</p>
-            </div>
-          </article>
-          <article class="timeline__item">
-            <div class="timeline__marker"></div>
-            <div class="timeline__content">
-              <div class="timeline__header">
-                <div>
-                  <h3>Technical Support Engineer</h3>
-                  <p class="timeline__company">Focuz Computers · Kochi</p>
-                </div>
-                <span class="timeline__date">1999 – 2004</span>
-              </div>
-              <p>Managed Linux and Windows installations, provided hardware troubleshooting, and conducted training programs.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section projects" id="projects">
-      <div class="container">
-        <div class="section__header">
-          <span class="section__tag">Projects</span>
-          <h2 class="section__title">Key Initiatives</h2>
-        </div>
-        <div class="projects__grid">
-          <article class="project__card">
-            <div class="project__number">01</div>
-            <h3>Sovereign Edge Cloud Appliance</h3>
-            <p>Designed a sovereign edge cloud solution enabling secure, compliant cloud workloads at the edge with full data residency control.</p>
-            <div class="project__tags">
-              <span>Edge Computing</span><span>Multi-Cloud</span><span>Security</span>
-            </div>
-          </article>
-          <article class="project__card">
-            <div class="project__number">02</div>
-            <h3>Agentic DevOps Automation Platform</h3>
-            <p>Built an AI-powered DevOps automation platform leveraging agentic workflows to streamline infrastructure operations and deployments.</p>
-            <div class="project__tags">
-              <span>AI Agents</span><span>DevOps</span><span>Automation</span>
-            </div>
-          </article>
-          <article class="project__card">
-            <div class="project__number">03</div>
-            <h3>Enterprise AI Chatbot Platform</h3>
-            <p>Developed a conversational AI platform using Rasa, LangChain, and RAG pipelines for enterprise knowledge management and customer support.</p>
-            <div class="project__tags">
-              <span>RAG</span><span>LangChain</span><span>Rasa</span>
-            </div>
-          </article>
-          <article class="project__card">
-            <div class="project__number">04</div>
-            <h3>Multi-Cloud Marketplace Platform</h3>
-            <p>Architected a unified marketplace platform spanning AWS, Azure, GCP, and OCI with standardized deployment and governance.</p>
-            <div class="project__tags">
-              <span>AWS</span><span>Azure</span><span>GCP</span><span>OCI</span>
-            </div>
-          </article>
-          <article class="project__card">
-            <div class="project__number">05</div>
-            <h3>Large-Scale Cloud Migration</h3>
-            <p>Led migration of 200+ production servers and enterprise workloads across cloud platforms with minimal downtime and zero data loss.</p>
-            <div class="project__tags">
-              <span>Migration</span><span>AWS</span><span>Azure</span>
-            </div>
-          </article>
-          <article class="project__card">
-            <div class="project__number">06</div>
-            <h3>Enterprise Kubernetes Modernization</h3>
-            <p>Delivered standardized Kubernetes platforms with GitOps workflows, enabling cloud-native deployments at enterprise scale.</p>
-            <div class="project__tags">
-              <span>Kubernetes</span><span>GitOps</span><span>Helm</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section certifications" id="certifications">
-      <div class="container">
-        <div class="section__header">
-          <span class="section__tag">Credentials</span>
-          <h2 class="section__title">Certifications & Education</h2>
-        </div>
-        <div class="certs__grid">
-          <div class="certs__section">
-            <h3>Certifications</h3>
-            <ul class="certs__list">
-              <li>
-                <span class="certs__badge">IBM</span>
-                <div>
-                  <strong>Cybersecurity Fundamentals (IBM SkillsBuild)</strong>
-                  <span>2026</span>
-                </div>
-              </li>
-              <li>
-                <span class="certs__badge">IBM</span>
-                <div>
-                  <strong>AI Literacy (IBM SkillsBuild)</strong>
-                  <span>2026</span>
-                </div>
-              </li>
-              <li>
-                <span class="certs__badge">IBM</span>
-                <div>
-                  <strong>AI Fundamentals: Foundations for Understanding AI (IBM SkillsBuild)</strong>
-                  <span>2026</span>
-                </div>
-              </li>
-              <li>
-                <span class="certs__badge">Google Cloud</span>
-                <div>
-                  <strong>Build Real World AI Applications with Gemini and Imagen (Google Cloud)</strong>
-                  <span>2025</span>
-                </div>
-              </li>
-              <li>
-                <span class="certs__badge">AWS</span>
-                <div>
-                  <strong>AWS Partner: Technical Accredited</strong>
-                  <span>2021</span>
-                </div>
-              </li>
-              <li>
-                <span class="certs__badge">AWS</span>
-                <div>
-                  <strong>AWS Partner: SAP on AWS (Technical)</strong>
-                  <span>2021</span>
-                </div>
-              </li>
-              <li>
-                <span class="certs__badge">AWS</span>
-                <div>
-                  <strong>AWS Partner: Accreditation (Business)</strong>
-                  <span>2021</span>
-                </div>
-              </li>
-            </ul>
-          </div>
-          <div class="certs__section">
-            <h3>Education</h3>
-            <ul class="certs__list">
-              <li>
-                <span class="certs__badge edu">CS</span>
-                <div>
-                  <strong>AMIETE (B.Tech Equivalent)</strong>
-                  <span>Computer Science & Engineering</span>
-                </div>
-              </li>
-              <li>
-                <span class="certs__badge edu">Dip</span>
-                <div>
-                  <strong>Diploma in Electronics and Computer Hardware Technology</strong>
-                  <span>72%</span>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact">
-      <div class="container">
-        <div class="contact__wrapper">
-          <div class="contact__text">
-            <span class="section__tag">Contact</span>
-            <h2 class="section__title">Let's Build Something Great</h2>
-            <p>Whether you're looking for cloud architecture expertise, platform engineering leadership, or AI-enabled infrastructure - I'd love to connect.</p>
-            <div class="contact__links">
-              <a href="mailto:hello@brittocj.com" class="contact__link">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                hello@brittocj.com
-              </a>
-              <a href="tel:+918050582288" class="contact__link">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                +91 80505 82288
-              </a>
-              <a href="https://www.linkedin.com/in/brittocj/" target="_blank" rel="noopener noreferrer" class="contact__link">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 114.127 0 2.063 2.063 0 01-2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                linkedin.com/in/brittocj
-              </a>
-            </div>
-          </div>
-<form class="contact__form" id="contactForm" method="post" action="https://formsubmit.co/e91a6b67557e276576cf2b7d588d8fec">
-  <div class="form__group">
-    <label for="name">Name</label>
-    <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" placeholder="Your name">
-  </div>
-  <div class="form__group">
-    <label for="email">Email</label>
-    <input type="email" id="email" name="email" required maxlength="254" autocomplete="email" placeholder="your@email.com">
-  </div>
-  <div class="form__group">
-    <label for="message">Message</label>
-    <textarea id="message" name="message" rows="4" required maxlength="2000" placeholder="Tell me about your project..."></textarea>
-  </div>
-  <input type="text" name="_honey" class="form__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <p class="form__status" id="formStatus" role="status" aria-live="polite" hidden></p>
-  <button type="submit" class="btn btn--primary btn--full" id="formSubmit">Send Message</button>
-</form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer__inner">
-      <p>&copy; 2026 Antony Britto C J. All rights reserved.</p>
-      <p class="footer__tagline">AI SOLUTIONS ARCHITECT · CLOUD & PLATFORM ARCHITECTURE</p>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-
-  <script src="chat-widget.js" defer></script>
-</body>
+    <script src="chat-widget.js" defer></script>
+  </body>
 </html>
