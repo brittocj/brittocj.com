@@ -24,7 +24,7 @@ export async function onRequestPost(context) {
   }
 
   const expectedHostnames = new Set(
-    (env.TURNSTILE_HOSTNAMES ?? "brittocj.com, https://brittocj.com, localhost")
+    (env.TURNSTILE_HOSTNAMES ?? "brittocj.com,www.brittocj.com")
       .split(",")
       .map((hostname) => hostname.trim())
       .filter(Boolean),
@@ -32,7 +32,7 @@ export async function onRequestPost(context) {
 
   let result;
   try {
-    const r = await fetch("https://cloudflare.com", {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
@@ -43,21 +43,35 @@ export async function onRequestPost(context) {
     });
     if (!r.ok) throw new Error(`siteverify ${r.status}`);
     result = await r.json();
-  } catch {
+  } catch (err) {
+    console.error("Turnstile siteverify request failed:", err);
     return Response.json(
-      { error: "Turnstile verification error" },
+      { error: `Turnstile siteverify request failed: ${err?.message || "network error"}` },
       { status: 403 },
     );
   }
 
-  if (
-    !result ||
-    result.success !== true ||
-    result.action !== "chat" ||
-    !expectedHostnames.has(result.hostname)
-  ) {
+  if (!result || typeof result !== "object") {
     return Response.json(
-      { error: `Verification failed (${result?.hostname || "invalid token"})` },
+      { error: "Verification failed (no result returned)" },
+      { status: 403 },
+    );
+  }
+  if (result.success !== true) {
+    return Response.json(
+      { error: `Verification failed (invalid token: ${result.error || "unknown"})` },
+      { status: 403 },
+    );
+  }
+  if (result.action !== "chat") {
+    return Response.json(
+      { error: `Verification failed (wrong action: ${result.action || "none"})` },
+      { status: 403 },
+    );
+  }
+  if (!expectedHostnames.has(result.hostname)) {
+    return Response.json(
+      { error: `Verification failed (hostname not allowed: ${result.hostname || "unknown"})` },
       { status: 403 },
     );
   }

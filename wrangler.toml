@@ -9,7 +9,7 @@ binding = "VIEWS"
 id = "4cc0f1e93a034bfdac705b5541512bb2"
 
 [vars]
-TURNSTILE_HOSTNAMES = "brittocj.com, www.brittocj.com, localhost"
+TURNSTILE_HOSTNAMES = "brittocj.com,www.brittocj.com"
 
 [ai]
 binding = "AI"

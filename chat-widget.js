@@ -691,13 +691,14 @@
         }
       } catch {
         setBotMessageContent(loadingDiv, "Network error. Please try again later; for site information visit the Contact section (/#contact), call +91 80505 82288, or connect via LinkedIn (https://www.linkedin.com/in/brittocj).");
-      }
-      // Tokens are single-use: clear the token and reset the widget for the next turn.
-      window.aiChatToken = "";
-      updateSendButton();
-      updateTurnstileTooltip();
-      if (aiChatWidgetId !== null && window.turnstile && typeof window.turnstile.reset === "function") {
-        window.turnstile.reset(aiChatWidgetId);
+      } finally {
+        // Tokens are single-use: clear the token and reset the widget for the next turn.
+        window.aiChatToken = "";
+        updateSendButton();
+        updateTurnstileTooltip();
+        if (aiChatWidgetId !== null && window.turnstile && typeof window.turnstile.reset === "function") {
+          window.turnstile.reset(aiChatWidgetId);
+        }
       }
     })();
   }
