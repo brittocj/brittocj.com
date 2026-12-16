@@ -1,4 +1,5 @@
 reference-files/
+scripts/__pycache__/
 
 # Logs
 logs
