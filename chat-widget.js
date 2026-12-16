@@ -371,6 +371,9 @@
 
   var STOPWORDS = {
     what: 1,
+    who: 1,
+    whom: 1,
+    whose: 1,
     is: 1,
     the: 1,
     of: 1,
@@ -430,28 +433,47 @@
         return w && !STOPWORDS[w];
       });
     if (!q.length) return null;
-    var answers = [];
+    // Dedupe query keywords (preserve order).
+    q = q.filter(function (w, i) {
+      return q.indexOf(w) === i;
+    });
+    if (!q.length) return null;
+    var matches = [];
     var seen = {};
     knowledgeText.split("\n").forEach(function (line) {
       var t = line.trim();
-      if (!t) return;
+      // Skip empty lines, duplicates, and markdown heading/structure lines.
+      if (!t || seen[t] || t.charAt(0) === "#") return;
       var lineWords = t.toLowerCase().match(/[a-z0-9]+/g) || [];
       var hits = 0;
       q.forEach(function (w) {
         if (lineWords.indexOf(w) !== -1) hits++;
       });
-      if (hits > 0 && !seen[t]) {
+      if (hits > 0) {
         seen[t] = true;
-        answers.push(t);
+        matches.push({ line: t, hits: hits });
       }
     });
-    if (answers.length === 0) return null;
-    return answers.slice(0, 4).join("\n\n");
+    if (matches.length === 0) return null;
+    // Rank by number of matched query keywords; break ties by line
+    // length (shorter factual lines first), then original order.
+    matches.sort(function (a, b) {
+      if (b.hits !== a.hits) return b.hits - a.hits;
+      if (a.line.length !== b.line.length) return a.line.length - b.line.length;
+      return 0;
+    });
+    return matches.slice(0, 4).map(function (m) {
+      return m.line;
+    }).join("\n\n");
   }
   loadKnowledgeBase();
 
   // --- Turnstile initialization (matches the g9clouds.com reference) ---
   var aiChatWidgetId = null;
+
+  function updateSendButton() {
+    if (sendBtn) sendBtn.disabled = !(window.aiChatToken || "");
+  }
 
   function initAiChatTurnstile() {
     if (window.turnstile && document.getElementById("ai-chat-turnstile")) {
@@ -460,16 +482,20 @@
         action: turnstileAction,
         callback: function (t) {
           window.aiChatToken = t;
+          updateSendButton();
         },
         "expired-callback": function () {
           window.aiChatToken = "";
+          updateSendButton();
         },
         "error-callback": function () {
           window.aiChatToken = "";
+          updateSendButton();
         },
       });
     }
   }
+  updateSendButton();
   window.addEventListener("load", initAiChatTurnstile);
   if (window.turnstile) initAiChatTurnstile();
 
@@ -525,6 +551,7 @@
       }
       // Tokens are single-use: clear the token and reset the widget for the next turn.
       window.aiChatToken = "";
+      updateSendButton();
       if (aiChatWidgetId !== null && window.turnstile && typeof window.turnstile.reset === "function") {
         window.turnstile.reset(aiChatWidgetId);
       }

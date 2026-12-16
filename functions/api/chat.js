@@ -93,13 +93,56 @@ export async function onRequestPost(context) {
     }
   }
 
-  const systemPrompt = retrievedContext
-    ? `You are a helpful AI assistant for Antony Britto C J's website (brittocj.com).
-Use the retrieved website content below to answer questions about his work, blog posts, and services accurately. If the question is general, answer helpfully as a general assistant. Keep answers concise.
+  // Load the published knowledge base (llms.txt or SITE_KNOWLEDGE.md) from
+  // the site (root-relative so it works from / and /blog/ subpages) so that
+  // every answer can be grounded strictly in the published facts.
+  let knowledgeBaseText = "";
+  const knowledgeCandidates = [];
+  try {
+    knowledgeCandidates.push(new URL("/llms.txt", request.url).href);
+  } catch (e) {
+    // request.url unavailable; fall back to absolute URLs below
+  }
+  knowledgeCandidates.push("https://www.brittocj.com/llms.txt");
+  knowledgeCandidates.push("https://brittocj.com/llms.txt");
+  for (const candidate of knowledgeCandidates) {
+    try {
+      const kr = await fetch(candidate);
+      if (kr.ok) {
+        const text = await kr.text();
+        if (text && text.trim()) {
+          knowledgeBaseText = text;
+          break;
+        }
+      }
+    } catch (e) {
+      // try the next candidate
+    }
+  }
 
-Retrieved Website Content:
-${retrievedContext}`
-    : "You are a helpful AI assistant for Antony Britto C J's website (brittocj.com). Keep answers concise.";
+  let systemPrompt = [
+    "You are the official website assistant for Antony Britto C J's website (brittocj.com).",
+    "Answer ONLY using facts explicitly provided in the knowledge base and retrieved content below.",
+    "Never guess, invent, or assume any technology, role, certification, project, date, number, or any other fact that is not present in the provided content.",
+    "If the question cannot be answered from the provided content, politely state that the information is not listed on the site.",
+    "When the question is about a specific site section or content, direct the visitor to the relevant section anchor (e.g., /#projects or /#contact).",
+    "Note that the site hides the raw email address behind email protection; direct users to the /#contact form, phone number, or LinkedIn profile instead.",
+    "Do not invent consulting rates, availability windows, or unlisted projects.",
+    "Keep answers concise.",
+  ].join(" ");
+
+  const contextSections = [];
+  if (knowledgeBaseText) {
+    contextSections.push(
+      "Published Knowledge Base (SITE_KNOWLEDGE.md / llms.txt):\n" + knowledgeBaseText,
+    );
+  }
+  if (retrievedContext) {
+    contextSections.push("Retrieved Website Content:\n" + retrievedContext);
+  }
+  if (contextSections.length > 0) {
+    systemPrompt += "\n\n" + contextSections.join("\n\n---\n\n");
+  }
 
   if (!env.AI) {
     return Response.json(
