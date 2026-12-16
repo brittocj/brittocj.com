@@ -174,6 +174,41 @@
       position: relative;
       margin-left: -12px;
     }
+    .ak-chat-turnstile-wrap {
+      position: relative;
+      overflow: visible;
+      display: inline-flex;
+      flex: 0 0 auto;
+    }
+    .ak-chat-turnstile-tooltip {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 8px);
+      right: 0;
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.95), rgba(26, 34, 52, 0.95));
+      color: var(--text-primary, #f1f5f9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+      z-index: 10000;
+      transition: opacity 0.2s ease-out;
+    }
+    .ak-chat-turnstile-wrap[data-verified="false"]:hover .ak-chat-turnstile-tooltip,
+    .ak-chat-turnstile-wrap[data-verified="false"]:focus-within .ak-chat-turnstile-tooltip {
+      display: block;
+      animation: ak-chat-tooltip-in 0.2s ease-out;
+    }
+    .ak-chat-turnstile-wrap[data-verified="true"] .ak-chat-turnstile-tooltip {
+      display: none;
+    }
+    @keyframes ak-chat-tooltip-in {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .ak-chat-form {
       display: flex;
       align-items: stretch;
@@ -299,13 +334,25 @@
   turnstileEl.className = "ak-chat-turnstile";
   turnstileEl.id = "ai-chat-turnstile";
 
+  // Outer non-clipping wrapper for the Turnstile tile + tooltip.
+  var turnstileWrap = document.createElement("div");
+  turnstileWrap.className = "ak-chat-turnstile-wrap";
+  turnstileWrap.setAttribute("data-verified", "false");
+
+  var turnstileTooltip = document.createElement("div");
+  turnstileTooltip.className = "ak-chat-turnstile-tooltip";
+  turnstileTooltip.textContent = "Tick to verify";
+
+  turnstileWrap.appendChild(turnstileEl);
+  turnstileWrap.appendChild(turnstileTooltip);
+
   var sendBtn = document.createElement("button");
   sendBtn.className = "ak-chat-send";
   sendBtn.type = "submit";
   sendBtn.textContent = "Send";
 
   form.appendChild(input);
-  form.appendChild(turnstileEl);
+  form.appendChild(turnstileWrap);
   form.appendChild(sendBtn);
 
   windowEl.appendChild(messages);
