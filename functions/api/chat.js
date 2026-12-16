@@ -53,6 +53,7 @@ export async function onRequestPost(context) {
   if (
     !result ||
     result.success !== true ||
+    result.action !== "chat" ||
     !expectedHostnames.has(result.hostname)
   ) {
     return Response.json(
@@ -97,7 +98,7 @@ export async function onRequestPost(context) {
   // the site (root-relative so it works from / and /blog/ subpages) so that
   // every answer can be grounded strictly in the published facts.
   let knowledgeBaseText = "";
-  const knowledgeCandidates = [];
+  const knowledgeCandidates = ["https://www.brittocj.com/SITE_KNOWLEDGE.md"];
   try {
     knowledgeCandidates.push(new URL("/llms.txt", request.url).href);
   } catch (e) {

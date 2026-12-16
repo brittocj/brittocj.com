@@ -611,6 +611,7 @@
     }
   }
   updateSendButton();
+  updateTurnstileTooltip();
   window.addEventListener("load", initAiChatTurnstile);
   if (window.turnstile) initAiChatTurnstile();
 
