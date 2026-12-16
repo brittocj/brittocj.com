@@ -202,6 +202,10 @@
       display: block;
       animation: ak-chat-tooltip-in 0.2s ease-out;
     }
+    .ak-chat-turnstile-tooltip.ak-tooltip-visible {
+      display: block;
+      animation: ak-chat-tooltip-in 0.2s ease-out;
+    }
     .ak-chat-turnstile-wrap[data-verified="true"] .ak-chat-turnstile-tooltip {
       display: none;
     }
@@ -568,6 +572,7 @@
 
   // --- Turnstile initialization (matches the site assistant reference) ---
   var aiChatWidgetId = null;
+  var turnstileTooltipTimer = null;
 
   function updateSendButton() {
     if (sendBtn) sendBtn.disabled = !(window.aiChatToken || "");
@@ -585,6 +590,30 @@
         turnstileEl.setAttribute("aria-label", "Tick to verify");
       }
     }
+    if (verified) {
+      // Verification succeeded: immediately hide the auto tooltip.
+      if (turnstileTooltip) turnstileTooltip.classList.remove("ak-tooltip-visible");
+      clearTurnstileTooltipTimer();
+    }
+  }
+
+  function clearTurnstileTooltipTimer() {
+    if (turnstileTooltipTimer !== null) {
+      clearTimeout(turnstileTooltipTimer);
+      turnstileTooltipTimer = null;
+    }
+  }
+
+  function showTurnstileTooltipForSeconds(seconds) {
+    if (turnstileTooltip) turnstileTooltip.classList.add("ak-tooltip-visible");
+    clearTurnstileTooltipTimer();
+    turnstileTooltipTimer = setTimeout(function () {
+      if (turnstileTooltip) turnstileTooltip.classList.remove("ak-tooltip-visible");
+    }, seconds * 1000);
+  }
+
+  function hideTurnstileTooltip() {
+    if (turnstileTooltip) turnstileTooltip.classList.remove("ak-tooltip-visible");
   }
 
   function initAiChatTurnstile() {
@@ -679,12 +708,19 @@
   toggle.onclick = function () {
     if (box.style.display === "flex") {
       box.style.display = "none";
+      clearTurnstileTooltipTimer();
+      hideTurnstileTooltip();
     } else {
       box.style.display = "flex";
+      if (!(window.aiChatToken && window.aiChatToken.length > 0)) {
+        showTurnstileTooltipForSeconds(4);
+      }
     }
   };
   closeBtn.onclick = function () {
     box.style.display = "none";
+    clearTurnstileTooltipTimer();
+    hideTurnstileTooltip();
   };
   form.onsubmit = handleSubmit;
 
