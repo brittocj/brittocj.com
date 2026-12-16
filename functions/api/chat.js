@@ -134,7 +134,8 @@ export async function onRequestPost(context) {
   const contextSections = [];
   if (knowledgeBaseText) {
     contextSections.push(
-      "Published Knowledge Base (SITE_KNOWLEDGE.md / llms.txt):\n" + knowledgeBaseText,
+      "Published Knowledge Base (SITE_KNOWLEDGE.md / llms.txt):\n" +
+        knowledgeBaseText,
     );
   }
   if (retrievedContext) {
@@ -165,7 +166,7 @@ export async function onRequestPost(context) {
   if (!reply) {
     return Response.json({
       reply:
-        "Sorry, I couldn't generate an answer. Please email info@g9clouds.com.",
+        "Sorry, I couldn't generate an answer. Please email hello@@brittocj.com.",
     });
   }
 
