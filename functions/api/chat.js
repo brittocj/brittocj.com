@@ -128,6 +128,7 @@ export async function onRequestPost(context) {
     "When the question is about a specific site section or content, direct the visitor to the relevant section anchor (e.g., /#projects or /#contact).",
     "Note that the site hides the raw email address behind email protection; direct users to the /#contact form, phone number, or LinkedIn profile instead.",
     "Do not invent consulting rates, availability windows, or unlisted projects.",
+    "For conversational greetings and introductions (e.g., \"hi\", \"hello\", \"hey\", \"who are you?\"), respond warmly and concisely with a welcome that introduces the assistant as Antony Britto C J's Site Assistant and invites the visitor to ask about his AI Solutions and Cloud Architecture background, multi-cloud expertise, projects, or blog. Do not state any personal facts in the greeting response beyond what is in the knowledge base.",
     "Keep answers concise.",
   ].join(" ");
 
@@ -166,7 +167,7 @@ export async function onRequestPost(context) {
   if (!reply) {
     return Response.json({
       reply:
-        "Sorry, I couldn't generate an answer. Please email hello@@brittocj.com.",
+        "Sorry, I couldn't generate an answer. Please visit the site's Contact section (/#contact), call +91 80505 82288, or connect via LinkedIn (https://www.linkedin.com/in/brittocj).",
     });
   }
 

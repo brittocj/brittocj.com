@@ -318,14 +318,65 @@
   root.appendChild(box);
   document.body.appendChild(root);
 
-  // Greeting message (matches the g9clouds.com reference).
+  // Greeting message (matches the site assistant reference).
   addMessage("Hi! Ask me anything about this website or any general topic.", "ak-chat-message--bot");
 
   // --- Helpers ---
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function renderInlineMarkdown(line) {
+    return line
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  }
+
+  function renderMarkdownToHtml(text) {
+    var lines = String(text).split("\n");
+    var html = "";
+    var inList = false;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      var trimmed = line.trim();
+      if (/^-\s+/.test(trimmed)) {
+        if (!inList) {
+          html += "<ul>";
+          inList = true;
+        }
+        html += "<li>" + renderInlineMarkdown(escapeHtml(trimmed.replace(/^-\s+/, ""))) + "</li>";
+      } else {
+        if (inList && trimmed.length > 0) {
+          html += "</ul>";
+          inList = false;
+        }
+        if (trimmed.length > 0) {
+          html += renderInlineMarkdown(escapeHtml(trimmed)) + "<br>";
+        }
+      }
+    }
+    if (inList) html += "</ul>";
+    return html;
+  }
+
+  function setBotMessageContent(div, text) {
+    div.innerHTML = renderMarkdownToHtml(text);
+  }
+
   function addMessage(text, className) {
     var div = document.createElement("div");
     div.className = "ak-chat-message " + className;
-    div.textContent = text;
+    if (className && className.indexOf("--bot") !== -1) {
+      div.innerHTML = renderMarkdownToHtml(text);
+    } else {
+      div.textContent = text;
+    }
     messages.appendChild(div);
     messages.scrollTop = messages.scrollHeight;
     return div;
@@ -468,7 +519,7 @@
   }
   loadKnowledgeBase();
 
-  // --- Turnstile initialization (matches the g9clouds.com reference) ---
+  // --- Turnstile initialization (matches the site assistant reference) ---
   var aiChatWidgetId = null;
 
   function updateSendButton() {
@@ -499,7 +550,7 @@
   window.addEventListener("load", initAiChatTurnstile);
   if (window.turnstile) initAiChatTurnstile();
 
-  // --- handleSubmit: mirrors the g9clouds.com reference ---
+  // --- handleSubmit: mirrors the site assistant reference ---
   function handleSubmit(e) {
     e.preventDefault();
     if (!input || !windowEl) return;
@@ -524,7 +575,7 @@
         // Knowledge grounding, if available.
         var ground = findKnowledgeAnswer(text);
         if (ground) {
-          loadingDiv.textContent = ground;
+          setBotMessageContent(loadingDiv, ground);
         } else {
           var res = await fetch("/api/chat", {
             method: "POST",
@@ -544,10 +595,10 @@
           } else {
             data = await res.json();
           }
-          loadingDiv.textContent = data.reply || data.error || "Something went wrong.";
+          setBotMessageContent(loadingDiv, data.reply || data.error || "Something went wrong.");
         }
       } catch {
-        loadingDiv.textContent = "Network error. Please try again.";
+        setBotMessageContent(loadingDiv, "Network error. Please try again later; for site information visit the Contact section (/#contact), call +91 80505 82288, or connect via LinkedIn (https://www.linkedin.com/in/brittocj).");
       }
       // Tokens are single-use: clear the token and reset the widget for the next turn.
       window.aiChatToken = "";
