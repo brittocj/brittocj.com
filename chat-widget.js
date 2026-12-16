@@ -442,9 +442,7 @@
 
   var KNOWLEDGE_URLS = [
     "/llms.txt",
-    "llms.txt",
     "/SITE_KNOWLEDGE.md",
-    "SITE_KNOWLEDGE.md",
   ];
 
   function loadKnowledgeBase() {

@@ -1,3 +1,8 @@
+import { SYSTEM_PROMPT } from "./site-knowledge";
+
+const FALLBACK_REPLY =
+  "Sorry, I couldn't generate an answer. Please visit the site's Contact section (/#contact), call +91 80505 82288, or connect via LinkedIn (https://linkedin.com).";
+
 export async function onRequestPost(context) {
   const { request, env } = context;
 
@@ -19,7 +24,7 @@ export async function onRequestPost(context) {
   }
 
   const expectedHostnames = new Set(
-    (env.TURNSTILE_HOSTNAMES ?? "brittocj.com, www.brittocj.com, localhost")
+    (env.TURNSTILE_HOSTNAMES ?? "brittocj.com, https://brittocj.com, localhost")
       .split(",")
       .map((hostname) => hostname.trim())
       .filter(Boolean),
@@ -27,18 +32,15 @@ export async function onRequestPost(context) {
 
   let result;
   try {
-    const r = await fetch(
-      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({
-          secret: env.TURNSTILE_SECRET_KEY,
-          response: token,
-          remoteip: request.headers.get("cf-connecting-ip") || "127.0.0.1",
-        }),
-      },
-    );
+    const r = await fetch("https://cloudflare.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        secret: env.TURNSTILE_SECRET_KEY,
+        response: token,
+        remoteip: request.headers.get("cf-connecting-ip") || "127.0.0.1",
+      }),
+    });
     if (!r.ok) throw new Error(`siteverify ${r.status}`);
     result = await r.json();
   } catch {
@@ -47,8 +49,6 @@ export async function onRequestPost(context) {
       { status: 403 },
     );
   }
-
-  console.log("siteverify outcome:", JSON.stringify(result));
 
   if (
     !result ||
@@ -73,9 +73,23 @@ export async function onRequestPost(context) {
     return Response.json({ error: "Empty message" }, { status: 400 });
   }
 
-  const latestUserMessage = chatHistory[chatHistory.length - 1].content;
+  const latestUserMessage = String(
+    chatHistory[chatHistory.length - 1]?.content ?? "",
+  ).trim();
 
-  // Optional: Search your website pages if SITE_SEARCH (AI Search) is bound
+  if (!latestUserMessage) {
+    return Response.json({ error: "Empty message" }, { status: 400 });
+  }
+
+  // Instant fast-path for simple greetings (avoids reasoning token variance)
+  if (/^(hi|hello|hey|greetings|namaste)[!.,?]*$/i.test(latestUserMessage)) {
+    return Response.json({
+      reply:
+        "Hello! I am Antony Britto C J's Site Assistant. I'd be happy to help you learn about his background in AI Solutions and Cloud Architecture, his multi-cloud expertise, featured projects, or his blog. How can I assist you today?",
+    });
+  }
+
+  // Optional: Search website pages if SITE_SEARCH (AI Search) is bound
   let retrievedContext = "";
   if (env.SITE_SEARCH) {
     try {
@@ -94,58 +108,9 @@ export async function onRequestPost(context) {
     }
   }
 
-  // Load the published knowledge base (llms.txt or SITE_KNOWLEDGE.md) from
-  // the site (root-relative so it works from / and /blog/ subpages) so that
-  // every answer can be grounded strictly in the published facts.
-  let knowledgeBaseText = "";
-  const knowledgeCandidates = ["https://www.brittocj.com/SITE_KNOWLEDGE.md"];
-  try {
-    knowledgeCandidates.push(new URL("/llms.txt", request.url).href);
-  } catch (e) {
-    // request.url unavailable; fall back to absolute URLs below
-  }
-  knowledgeCandidates.push("https://www.brittocj.com/llms.txt");
-  knowledgeCandidates.push("https://brittocj.com/llms.txt");
-  for (const candidate of knowledgeCandidates) {
-    try {
-      const kr = await fetch(candidate);
-      if (kr.ok) {
-        const text = await kr.text();
-        if (text && text.trim()) {
-          knowledgeBaseText = text;
-          break;
-        }
-      }
-    } catch (e) {
-      // try the next candidate
-    }
-  }
-
-  let systemPrompt = [
-    "You are the official website assistant for Antony Britto C J's website (brittocj.com).",
-    "Answer ONLY using facts explicitly provided in the knowledge base and retrieved content below.",
-    "Never guess, invent, or assume any technology, role, certification, project, date, number, or any other fact that is not present in the provided content.",
-    "If the question cannot be answered from the provided content, politely state that the information is not listed on the site.",
-    "When the question is about a specific site section or content, direct the visitor to the relevant section anchor (e.g., /#projects or /#contact).",
-    "Note that the site hides the raw email address behind email protection; direct users to the /#contact form, phone number, or LinkedIn profile instead.",
-    "Do not invent consulting rates, availability windows, or unlisted projects.",
-    "For conversational greetings and introductions (e.g., \"hi\", \"hello\", \"hey\", \"who are you?\"), respond warmly and concisely with a welcome that introduces the assistant as Antony Britto C J's Site Assistant and invites the visitor to ask about his AI Solutions and Cloud Architecture background, multi-cloud expertise, projects, or blog. Do not state any personal facts in the greeting response beyond what is in the knowledge base.",
-    "Keep answers concise.",
-  ].join(" ");
-
-  const contextSections = [];
-  if (knowledgeBaseText) {
-    contextSections.push(
-      "Published Knowledge Base (SITE_KNOWLEDGE.md / llms.txt):\n" +
-        knowledgeBaseText,
-    );
-  }
-  if (retrievedContext) {
-    contextSections.push("Retrieved Website Content:\n" + retrievedContext);
-  }
-  if (contextSections.length > 0) {
-    systemPrompt += "\n\n" + contextSections.join("\n\n---\n\n");
-  }
+  const systemContent = retrievedContext
+    ? `${SYSTEM_PROMPT}\n\nADDITIONAL RETRIEVED SITE CONTENT\n${retrievedContext}`
+    : SYSTEM_PROMPT;
 
   if (!env.AI) {
     return Response.json(
@@ -154,23 +119,31 @@ export async function onRequestPost(context) {
     );
   }
 
-  const out = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
-    messages: [{ role: "system", content: systemPrompt }, ...chatHistory],
-    max_tokens: 512,
-  });
-
-  const reply =
-    out?.response ??
-    out?.result?.response ??
-    out?.choices?.[0]?.message?.content ??
-    "";
-
-  if (!reply) {
-    return Response.json({
-      reply:
-        "Sorry, I couldn't generate an answer. Please visit the site's Contact section (/#contact), call +91 80505 82288, or connect via LinkedIn (https://www.linkedin.com/in/brittocj).",
+  try {
+    const out = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
+      messages: [{ role: "system", content: systemContent }, ...chatHistory],
+      max_tokens: 2048,
+      temperature: 0.2,
     });
-  }
 
-  return Response.json({ reply });
+    const reply = (
+      out?.response ??
+      out?.result?.response ??
+      out?.choices?.[0]?.message?.content ??
+      ""
+    ).trim();
+
+    if (!reply) {
+      console.warn(
+        "Empty AI reply payload:",
+        JSON.stringify(out).slice(0, 500),
+      );
+      return Response.json({ reply: FALLBACK_REPLY });
+    }
+
+    return Response.json({ reply });
+  } catch (err) {
+    console.error("Workers AI error:", err);
+    return Response.json({ reply: FALLBACK_REPLY });
+  }
 }
