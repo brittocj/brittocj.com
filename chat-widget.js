@@ -573,6 +573,20 @@
     if (sendBtn) sendBtn.disabled = !(window.aiChatToken || "");
   }
 
+  function updateTurnstileTooltip() {
+    var verified = !!(window.aiChatToken && window.aiChatToken.length > 0);
+    if (turnstileWrap) {
+      turnstileWrap.setAttribute("data-verified", verified ? "true" : "false");
+    }
+    if (turnstileEl) {
+      if (verified) {
+        turnstileEl.removeAttribute("aria-label");
+      } else {
+        turnstileEl.setAttribute("aria-label", "Tick to verify");
+      }
+    }
+  }
+
   function initAiChatTurnstile() {
     if (window.turnstile && document.getElementById("ai-chat-turnstile")) {
       aiChatWidgetId = window.turnstile.render(document.getElementById("ai-chat-turnstile"), {
@@ -581,14 +595,17 @@
         callback: function (t) {
           window.aiChatToken = t;
           updateSendButton();
+          updateTurnstileTooltip();
         },
         "expired-callback": function () {
           window.aiChatToken = "";
           updateSendButton();
+          updateTurnstileTooltip();
         },
         "error-callback": function () {
           window.aiChatToken = "";
           updateSendButton();
+          updateTurnstileTooltip();
         },
       });
     }
@@ -650,6 +667,7 @@
       // Tokens are single-use: clear the token and reset the widget for the next turn.
       window.aiChatToken = "";
       updateSendButton();
+      updateTurnstileTooltip();
       if (aiChatWidgetId !== null && window.turnstile && typeof window.turnstile.reset === "function") {
         window.turnstile.reset(aiChatWidgetId);
       }
