@@ -160,19 +160,26 @@
       color: var(--text-primary, #f1f5f9);
     }
     .ak-chat-turnstile {
-      padding: 4px 8px;
-      background: rgba(17, 24, 39, 0.9);
+      padding: 0;
+      background: #1a2234;
       display: flex;
       align-items: center;
       justify-content: center;
       flex: 0 0 auto;
       width: 64px;
       min-width: 64px;
-      height: 72px;
-      overflow: hidden;
+      max-width: 64px;
+      height: 64px;
+      box-sizing: border-box;
+      border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 10px;
+      overflow: hidden;
       position: relative;
-      margin-left: -12px;
+    }
+    .ak-chat-turnstile iframe {
+      width: 56px;
+      max-width: 56px;
+      overflow: hidden;
     }
     .ak-chat-turnstile-wrap {
       position: relative;
@@ -225,7 +232,8 @@
       flex: 1;
       min-width: 0;
       width: auto;
-      height: 72px;
+      height: 64px;
+      box-sizing: border-box;
       resize: none;
       border: 1px solid var(--border, rgba(148, 163, 184, 0.1));
       border-radius: var(--radius, 12px);
@@ -258,7 +266,7 @@
       flex: 0 0 auto;
       width: 76px;
       min-width: 76px;
-      height: 72px;
+      height: 64px;
       transition: var(--transition, 0.3s cubic-bezier(0.4, 0, 0.2, 1));
     }
     .ak-chat-send:disabled {
@@ -634,8 +642,7 @@
         {
           sitekey: turnstileSitekey,
           action: turnstileAction,
-          // theme: "dark",
-          // size: "flexible",
+          theme: "dark",
           callback: function (t) {
             window.aiChatToken = t;
             updateSendButton();
