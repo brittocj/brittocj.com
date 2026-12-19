@@ -634,7 +634,7 @@
         {
           sitekey: turnstileSitekey,
           action: turnstileAction,
-          theme: "dark",
+          // theme: "dark",
           // size: "flexible",
           callback: function (t) {
             window.aiChatToken = t;
